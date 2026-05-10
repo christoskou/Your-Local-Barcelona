@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attractions — Your Local Barcelona</title>
+  <meta name="description" content="A local guide to Barcelona's must-see Gaudí landmarks and official booking strategy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --terracotta: #C4602A;
+      --terracotta-light: #D97A45;
+      --cream: #F5EFE0;
+      --parchment: #EDE4CE;
+      --sand: #D9C9A8;
+      --ink: #1C1A17;
+      --ink-soft: #3D3830;
+      --tile-blue: #3A6B8A;
+      --blue-soft: #D9E6EA;
+      --white: #FDFAF4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+    body.modal-open { overflow: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
+    .nav-logo img { height: 64px; width: auto; display: block; }
+    .nav-right { display: flex; align-items: center; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 8px 20px; border-radius: 2px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .nav-links a.nav-cta::after { display: none; }
+    .nav-links a.nav-cta:hover { background: var(--ink); }
+
+    .page-hero { margin-top: 92px; background: var(--ink); padding: 72px 48px 62px; }
+    .page-hero-inner { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: 1fr 380px; gap: 54px; align-items: center; }
+    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 18px; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 78px); font-weight: 300; line-height: 1.04; color: var(--white); margin-bottom: 22px; }
+    .page-title em { color: var(--sand); font-style: italic; }
+    .intro { font-size: 16px; font-weight: 300; color: rgba(253,250,244,0.75); line-height: 1.82; }
+    .video-thumb { position: relative; border-radius: 10px; overflow: hidden; cursor: pointer; box-shadow: 0 24px 54px rgba(0,0,0,0.5); aspect-ratio: 16/9; background: #000; }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.34s ease, opacity 0.34s ease; opacity: 0.85; }
+    .video-thumb:hover img { transform: scale(1.04); opacity: 1; }
+    .video-thumb-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .play-btn { width: 64px; height: 64px; border-radius: 50%; background: rgba(196,96,42,0.92); display: flex; align-items: center; justify-content: center; transition: transform 0.2s, background 0.2s; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .video-thumb:hover .play-btn { transform: scale(1.1); background: var(--terracotta); }
+    .play-btn svg { width: 24px; height: 24px; fill: white; margin-left: 4px; }
+    .video-label { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(253,250,244,0.75); }
+    .video-lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .video-lightbox.active { display: flex; }
+    .video-lightbox-inner { position: relative; width: min(900px, 100%); aspect-ratio: 16/9; }
+    .video-lightbox-inner iframe { width: 100%; height: 100%; border: none; border-radius: 8px; }
+    .video-lightbox-close { position: absolute; top: -44px; right: 0; background: none; border: none; color: white; font-size: 32px; cursor: pointer; line-height: 1; opacity: 0.7; transition: opacity 0.2s; }
+    .video-lightbox-close:hover { opacity: 1; }
+
+    main { background: var(--cream); }
+    .section-wrap { max-width: 1060px; margin: 0 auto; padding: 72px 40px 86px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 30px; padding-bottom: 18px; border-bottom: 1px solid var(--sand); }
+    .section-heading h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4vw, 52px); font-weight: 300; color: var(--ink); line-height: 1.08; }
+    .section-note { font-size: 13px; line-height: 1.7; color: var(--ink-soft); max-width: 330px; }
+
+    .landmark-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease; }
+    .landmark-card:hover, .landmark-card:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 46px rgba(28,26,23,0.16); outline: none; }
+    .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; }
+    .card-image img { width: 100%; height: 238px; display: block; object-fit: cover; transition: transform 0.34s ease; }
+    .landmark-card:hover .card-image img, .landmark-card:focus-visible .card-image img { transform: scale(1.035); }
+    .status-badge { position: absolute; top: 14px; right: 14px; background: var(--ink); color: var(--white); border-radius: 999px; padding: 7px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 8px 18px rgba(28,26,23,0.18); }
+    .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 29px; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.08; }
+    .card-summary { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; margin-bottom: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .strategy-link { margin-top: auto; align-self: center; border: 0; background: transparent; color: var(--terracotta); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; cursor: pointer; padding: 6px 0 2px; }
+    .strategy-link .arrow { display: inline-block; transition: transform 0.22s ease; }
+    .landmark-card:hover .strategy-link .arrow, .landmark-card:focus-visible .strategy-link .arrow { transform: translateX(5px); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(28,26,23,0.68); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-backdrop.active { display: flex; }
+    .modal { width: min(860px, 100%); max-height: min(84vh, 860px); overflow: hidden; background: var(--white); border-radius: 12px; box-shadow: 0 28px 80px rgba(0,0,0,0.34); display: flex; flex-direction: column; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 26px 30px 18px; border-bottom: 1px solid var(--sand); background: var(--parchment); }
+    .modal-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 8px; }
+    .modal-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 5vw, 46px); font-weight: 400; color: var(--ink); line-height: 1.05; }
+    .modal-close { width: 42px; height: 42px; border: 1px solid var(--sand); border-radius: 50%; background: var(--white); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+    .modal-body { padding: 28px 30px 0; overflow-y: auto; }
+    .insider-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .insider-gallery img { width: 100%; aspect-ratio: 4 / 3; display: block; object-fit: cover; border-radius: 8px; border: 1px solid var(--sand); background: var(--parchment); }
+    .modal-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 600; color: var(--ink); margin: 28px 0 12px; }
+    .modal-body h3:first-child { margin-top: 0; }
+    .modal-body p { font-size: 15px; line-height: 1.82; color: var(--ink-soft); margin-bottom: 18px; }
+    .modal-body strong { font-weight: 600; color: var(--ink); }
+    .modal-body em { font-style: italic; }
+    .modal-body a.inline-link { color: var(--terracotta); text-decoration: none; border-bottom: 1px solid rgba(196,96,42,0.38); }
+    .modal-body a.inline-link:hover { border-bottom-color: var(--terracotta); }
+    .modal-footer { padding: 22px 30px 30px; border-top: 1px solid var(--sand); background: var(--white); }
+    .booking-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; border-radius: 4px; background: var(--ink); color: var(--white); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; transition: all 0.2s; }
+    .booking-btn:hover { background: var(--terracotta); transform: translateY(-2px); }
+    .toolbox-row { display: flex; gap: 12px; margin-top: 12px; }
+    .toolbox-link { flex: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--sand); border-radius: 4px; background: var(--parchment); color: var(--ink); text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; }
+    .toolbox-link:hover { border-color: var(--terracotta); color: var(--terracotta); transform: translateY(-2px); }
+    .toolbox-link[hidden] { display: none; }
+
+    footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(253,250,244,0.08); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .footer-logo img { height: 40px; width: auto; filter: brightness(0) invert(1); }
+    .footer-links { display: flex; gap: 24px; align-items: center; }
+    .footer-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--terracotta); }
+    .footer-links a.footer-about { color: rgba(253,250,244,0.8); border: 1px solid rgba(253,250,244,0.2); padding: 6px 16px; border-radius: 2px; }
+    .footer-links a.footer-about:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .footer-divider { height: 1px; background: rgba(253,250,244,0.08); margin-bottom: 20px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
+    .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
+
+    /* Attraction tabs */
+    .attr-tabs { display: flex; gap: 8px; margin-bottom: 36px; border-bottom: 1px solid var(--sand); padding-bottom: 0; }
+    .attr-tab { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border: none; border-bottom: 2px solid transparent; background: none; color: var(--ink-soft); cursor: pointer; transition: all 0.2s; margin-bottom: -1px; }
+    .attr-tab:hover { color: var(--terracotta); }
+    .attr-tab.active { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+    .attr-panel { display: none; }
+    .attr-panel.active { display: block; }
+    /* Pairing tip */
+    .local-pairing-tip { background: var(--ink); border-radius: 4px; padding: 20px 24px; margin: 28px 0; display: flex; gap: 14px; align-items: flex-start; font-size: 14px; font-weight: 300; color: rgba(253,250,244,0.85); line-height: 1.75; }
+    .pairing-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .local-pairing-tip strong { color: var(--white); font-weight: 500; display: block; margin-bottom: 4px; }
+    @media (max-width: 860px) {
+      .page-hero-inner { grid-template-columns: 1fr !important; }
+      .video-thumb { display: none !important; }
+      .mobile-watch-btn { display: inline-flex !important; }
+    }
+    .mobile-watch-btn { display: none; align-items: center; gap: 12px; margin-top: 24px; background: rgba(196,96,42,0.18); border: 1px solid rgba(196,96,42,0.6); border-radius: 4px; padding: 13px 20px; cursor: pointer; width: 100%; }
+    .mobile-watch-btn-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--terracotta); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mobile-watch-btn-icon svg { width: 14px; height: 14px; fill: white; margin-left: 3px; }
+    .mobile-watch-btn-text { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(253,250,244,0.9); }
+    @media (max-width: 768px) {
+      nav { padding: 12px 16px; }
+      .nav-logo img { height: 52px; }
+      .nav-divider { margin: 0 12px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 10px; }
+      .nav-links a.nav-cta { padding: 7px 12px; font-size: 10px; }
+      .page-hero { margin-top: 77px; padding: 54px 24px 46px; }
+      .section-wrap { padding: 52px 24px 62px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .landmark-grid { grid-template-columns: 1fr; gap: 20px; }
+      .card-image img { height: 210px; }
+      .modal-backdrop { padding: 12px; align-items: flex-end; }
+      .modal { max-height: 92vh; border-radius: 12px 12px 0 0; }
+      .modal-header { padding: 22px 22px 16px; }
+      .modal-body { padding: 24px 22px 0; }
+      .insider-gallery { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+      .insider-gallery img { min-width: 82%; scroll-snap-align: start; }
+      .modal-footer { padding: 20px 22px 24px; }
+      .toolbox-row { flex-direction: column; }
+      .footer-inner { flex-direction: column; gap: 20px; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2WR2FY18P');
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
+    <div class="nav-right">
+      <div class="nav-divider"></div>
+      <ul class="nav-links">
+        <li><a href="getting-around.html">Getting Around</a></li>
+        <li><a href="attractions.html" class="active">Attractions</a></li>
+        <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="page-hero-inner">
+      <div class="hero-text-col">
+        <p class="eyebrow" id="hero-eyebrow">Barcelona's Must-See Attractions</p>
+        <h1 class="page-title" id="hero-title">Gaudí,<br><em>before anything else.</em></h1>
+        <p class="intro" id="hero-intro">There's one name you need to know before you visit Barcelona: Antoni Gaudí. Visionary, genius, artist — but above all, an architect who was so far ahead of his time that the city is still catching up with him. His fingerprints are all over Barcelona, but nothing comes close to his magnum opus: the Sagrada Família.</p>
+        <button class="mobile-watch-btn" id="mobile-watch-btn" onclick="openVideoLightbox()" aria-label="Watch the Gaudí Story">
+          <div class="mobile-watch-btn-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="mobile-watch-btn-text">Watch the Gaudí Story</span>
+        </button>
+      </div>
+      <div class="video-thumb" id="hero-video" onclick="openVideoLightbox()" role="button" tabindex="0" aria-label="Watch documentary about Antoni Gaudí">
+        <img src="https://img.youtube.com/vi/RLvq8WLDQbE/maxresdefault.jpg" alt="Antoni Gaudí documentary">
+        <div class="video-thumb-overlay">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="video-lightbox" id="video-lightbox">
+    <div class="video-lightbox-inner">
+      <button class="video-lightbox-close" onclick="closeVideoLightbox()" aria-label="Close video">×</button>
+      <iframe id="video-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <main>
+    <section class="section-wrap" aria-labelledby="landmarks-title">
+      <!-- Attraction Tabs -->
+      <div class="attr-tabs" role="tablist">
+        <button class="attr-tab active" onclick="showAttrTab(event,'gaudi')" role="tab">🏛️ Gaudí</button>
+        <button class="attr-tab" onclick="showAttrTab(event,'culture')" role="tab">🎨 Culture & Museums</button>
+      </div>
+
+      <!-- GAUDI TAB -->
+      <div id="attr-gaudi" class="attr-panel active">
+      <div class="section-heading">
+        <h2 id="landmarks-title">Gaudí's Barcelona</h2>
+        <p class="section-note">Four Gaudí stops worth planning properly. Use the strategy notes before booking anything.</p>
+      </div>
+
+      <div class="landmark-grid">
+        <article class="landmark-card" role="button" tabindex="0" onclick="openModal('sagrada')" onkeydown="handleCardKey(event,'sagrada')">
+          <div class="status-badge">Book Early</div>
+          <div class="card-image"><img src="assets/images/landmarks/sagrada-0.webp" alt="Sagrada Família"></div>
+          <div class="card-body">
+            <h3 class="card-title">Sagrada Família</h3>
+            <p class="card-summary">Gaudí's unfinished masterpiece, now the tallest church in the world and the city's essential booking.</p>
+            <span class="strategy-link">Plan this stop now <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+        <article class="landmark-card" role="button" tabindex="0" onclick="openModal('guell')" onkeydown="handleCardKey(event,'guell')">
+          <div class="status-badge">Timed Entry</div>
+          <div class="card-image"><img src="assets/images/landmarks/guell-0.webp" alt="Park Güell"></div>
+          <div class="card-body">
+            <h3 class="card-title">Park Güell</h3>
+            <p class="card-summary">More than the mosaic lizard: book the Monumental Zone and leave time for the free forest paths.</p>
+            <span class="strategy-link">See the strategy <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+        <article class="landmark-card" role="button" tabindex="0" onclick="openModal('batllo')" onkeydown="handleCardKey(event,'batllo')">
+          <div class="status-badge">Morning Slot</div>
+          <div class="card-image"><img src="assets/images/landmarks/batllo-0.webp" alt="Casa Batlló"></div>
+          <div class="card-body">
+            <h3 class="card-title">Casa Batlló</h3>
+            <p class="card-summary">A compact, visual, immersive Gaudí experience right on Passeig de Gràcia.</p>
+            <span class="strategy-link">Step inside the dream <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+        <article class="landmark-card" role="button" tabindex="0" onclick="openModal('pedrera')" onkeydown="handleCardKey(event,'pedrera')">
+          <div class="status-badge">Weather Check</div>
+          <div class="card-image"><img src="assets/images/landmarks/pedrera-0.webp" alt="La Pedrera"></div>
+          <div class="card-body">
+            <h3 class="card-title">La Pedrera</h3>
+            <p class="card-summary">The deeper architectural visit: apartment, attic, and the warrior-chimney rooftop.</p>
+            <span class="strategy-link">Explore the architecture <span class="arrow">→</span></span>
+          </div>
+        </article>
+      </div>
+      </div><!-- end attr-gaudi -->
+
+      <!-- CULTURE TAB -->
+      <div id="attr-culture" class="attr-panel">
+        <div class="section-heading">
+          <h2>Culture & Museums</h2>
+          <p class="section-note">Two of El Born's best — next door to each other, perfect for the same afternoon.</p>
+        </div>
+        <div class="landmark-grid">
+
+          <article class="landmark-card" role="button" tabindex="0" onclick="openModal('moco')" onkeydown="handleCardKey(event,'moco')">
+            <div class="status-badge">CONTEMPORARY ART</div>
+            <div class="card-image"><img src="assets/images/landmarks/moco-0.webp" alt="MOCO Museum Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+            <div class="card-body">
+              <h3 class="card-title">Moco Museum</h3>
+              <p class="card-summary">Contemporary art, street art and digital installations inside a 16th-century palace in El Born. More energy than your average gallery.</p>
+              <span class="strategy-link">See what's inside <span class="arrow">→</span></span>
+            </div>
+          </article>
+
+          <article class="landmark-card" role="button" tabindex="0" onclick="openModal('picasso')" onkeydown="handleCardKey(event,'picasso')">
+            <div class="status-badge">CUBISM</div>
+            <div class="card-image"><img src="assets/images/landmarks/picasso-0.webp" alt="Picasso Museum Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+            <div class="card-body">
+              <h3 class="card-title">Picasso Museum</h3>
+              <p class="card-summary">Not what you're expecting — and that's exactly the point. Five Gothic palaces, 4,000 works, and the story of how a genius learned to break the rules.</p>
+              <span class="strategy-link">Read before you go <span class="arrow">→</span></span>
+            </div>
+          </article>
+
+        </div>
+        <div class="local-pairing-tip">
+          <span class="pairing-icon">💡</span>
+          <div>
+            <strong>Local Tip — The Perfect Pairing</strong><br>
+            The Picasso Museum and MOCO are a one-minute walk apart in El Born. Both take around 1.5 hours each — do them back to back for a full but very rewarding afternoon. Start with Picasso, finish with MOCO.
+          </div>
+        </div>
+      </div><!-- end attr-culture -->
+
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Local Perspective</div>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close modal" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <a class="booking-btn" id="booking-link" href="#" target="_blank" rel="noopener">Official Booking</a>
+        <div class="toolbox-row">
+          <a class="toolbox-link" id="maps-link" href="#" target="_blank" rel="noopener">⌖ Open in Google Maps</a>
+          <a class="toolbox-link" id="tour-link" href="#" target="_blank" rel="noopener" hidden>◎ 360° Visual Tour</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo"><img src="logo.png" alt="Your Local Barcelona" /></div>
+      <div class="footer-links">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="work-with-me.html">Work With Me</a>
+        <a href="about.html" class="footer-about">About Me →</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="footer-tagline">Honest advice. No algorithms.</span>
+      <span class="footer-copy">© 2025 Your Local Barcelona</span>
+    </div>
+  </footer>
+
+  <script>
+    const attractionDetails = {
+      sagrada: {
+        title: "Sagrada Família — Gaudí's Unfinished Masterpiece",
+        url: "https://sagradafamilia.org",
+        mapUrl: "https://maps.app.goo.gl/TNXkZe9BH2oyLx869",
+        gallery: [
+          "assets/images/landmarks/sagrada-1.webp",
+          "assets/images/landmarks/sagrada-2.webp",
+          "assets/images/landmarks/sagrada-3.webp"
+        ],
+        body: `
+          <p>There's one name you need to know before you visit Barcelona: <strong>Antoni Gaudí</strong>. Visionary, genius, artist — but above all, an architect who was so far ahead of his time that the city is still catching up with him. His fingerprints are all over Barcelona, but nothing comes close to his magnum opus: the <strong>Sagrada Família</strong>.</p>
+          <p>It is, without question, the most visited and most photographed spot in the city — and once you see it in person, you'll understand why.</p>
+          <p>Construction began in <strong>1882</strong> under the original architect, <strong>Francisco de Paula del Villar</strong>. Gaudí took over just a year later, in 1883, and dedicated the next <strong>43 years of his life</strong> to the project. He knew he would never see it finished — and he was right. He died in 1926 with the church still far from complete.</p>
+          <p>That date matters for another reason too: <strong>February 2026 marked exactly 100 years since Gaudí's death</strong> — and it's also the moment the Sagrada Família officially became the <strong>tallest church in the world</strong>, standing at <strong>172 metres</strong>. Deliberately one metre shorter than <strong>Montjuïc mountain</strong>, which peaks at 173 metres. Gaudí believed no work of man should surpass the work of nature.</p>
+          <h3>The Facades — Three Stories in Stone</h3>
+          <p>Walk around the outside of the church and you're already getting a history lesson. There are two completed facades to admire, and a third still on its way.</p>
+          <p><strong>The Nativity Facade</strong> (East) — This is the one Gaudí got to see during his lifetime, and it shows. Every surface is alive with detail — rounded, organic figures that feel like they've grown out of the stone rather than been carved into it. The whole facade is a celebration of the birth and early life of Jesus, wrapped in heavy inspiration from the natural world. It's joyful, warm, and endlessly intricate.</p>
+          <p><strong>The Passion Facade</strong> (West) — Completed in <strong>1982</strong> to mark 100 years since construction began, this side tells a very different story. Designed by sculptor <strong>Josep Maria Subirachs</strong>, the figures here are angular, skeletal, and deliberately stark. This is the suffering and death of Christ — the scenes walk you through the Passion Week, and the mood is exactly as heavy as that sounds. The contrast with the Nativity Facade is striking and entirely intentional.</p>
+          <p><strong>The Glory Facade</strong> (South) — Still under construction, this will eventually be the main entrance to the church. It's designed to represent the path to God — the most ambitious of the three, and the one Gaudí considered the most important.</p>
+          <h3>Visiting — What You Need to Know</h3>
+          <p><strong>Book early. Like, really early.</strong> Tickets sell out at least two weeks in advance, sometimes more. The moment your travel dates are confirmed, this should be the very first thing you book. Not the hotel. Not the flights. This.</p>
+          <p>Head straight to the <a class="inline-link" href="https://sagradafamilia.org" target="_blank" rel="noopener"><strong>official website</strong></a> or the official app. The internet is full of "Skip the Line" offers from third-party resellers — ignore all of them. Every single ticket holder enters through the same queue regardless of where they bought their ticket, so you'd just be paying more for the privilege of feeling organised.</p>
+          <p><strong>The Towers</strong> — A lift takes you up, but the only way back down is a narrow, winding stone staircase. Worth knowing before you commit. That said, many people find the real magic is actually at ground level: standing inside what feels like a forest made of stone, with kaleidoscopic light pouring through the stained glass. That alone is worth every cent of the ticket.</p>
+        `
+      },
+      guell: {
+        title: "Park Güell — More Than Just a View",
+        url: "https://parkguell.barcelona",
+        mapUrl: "https://maps.app.goo.gl/k1cXc7zQErs7bNSBA",
+        tourUrl: "https://parkguell.barcelona/visitavirtual/",
+        gallery: [
+          "assets/images/landmarks/guell-1.webp",
+          "assets/images/landmarks/guell-2.webp",
+          "assets/images/landmarks/guell-3.webp"
+        ],
+        body: `
+          <p>Most people come for the famous mosaic lizard and the sweeping city views. What they don't always expect is just how much there is to explore beyond the Instagram spots.</p>
+          <p>The park is home to one of the longest decorative benches in the world, and some of the best perspectives over Barcelona you'll find anywhere. But the real gem — the <strong>Monumental Zone</strong>, where all the Gaudí-designed elements live — requires a timed entry ticket booked in advance.</p>
+          <p><strong>Don't just show up.</strong> Walk-in availability is rare and unreliable. Book through the <a class="inline-link" href="https://parkguell.barcelona" target="_blank" rel="noopener">official portal</a> and choose your time slot before you travel.</p>
+          <p>And yes — "Skip the Line" here is also just marketing. All ticket holders use the same entrance.</p>
+          <p>The good news: the forest paths surrounding the Monumental Zone are completely free to wander. So even if you're not going in, it's a lovely spot to spend a relaxed afternoon without spending a cent.</p>
+        `
+      },
+      batllo: {
+        title: "Casa Batlló — The Immersive Dream",
+        url: "https://casabatllo.es",
+        mapUrl: "https://maps.app.goo.gl/DPKMLagoPQGGfcTL9",
+        gallery: [
+          "assets/images/landmarks/batllo-1.webp",
+          "assets/images/landmarks/batllo-2.webp",
+          "assets/images/landmarks/batllo-3.webp"
+        ],
+        body: `
+          <p>Right on the <strong>Passeig de Gràcia</strong>, Casa Batlló is hard to miss — its dragon-scale roof and organic, skeletal balconies look like nothing else on the street. Or the planet, really.</p>
+          <p>The experience inside leans heavily into augmented reality, bringing Gaudí's underwater-inspired vision to life in a way that's genuinely surprising. If you're after something magical and visual rather than purely architectural, this is your pick.</p>
+          <p>One thing to keep in mind: the interior is on the smaller side, which means it can get crowded fast. Book the earliest morning slot you can — the architecture hits differently when you're not shoulder to shoulder with a tour group. Tickets at <a class="inline-link" href="https://casabatllo.es" target="_blank" rel="noopener">the official Casa Batlló site</a>.</p>
+        `
+      },
+      moco: {
+        title: "Moco Museum — Art That Actually Has Something to Say",
+        url: "https://www.mocomuseum.com/tickets/barcelona/",
+        mapUrl: "https://maps.app.goo.gl/henEeRndY8UaCj5S8",
+        gallery: [
+          "assets/images/landmarks/moco-1.webp",
+          "assets/images/landmarks/moco-2.webp",
+          "assets/images/landmarks/moco-3.webp"
+        ],
+        body: `
+          <p>The Moco is one of the newer additions to the Barcelona cultural scene and it's earned its place quickly. Contemporary art, street art, digital installations — but nothing like the hushed, slightly intimidating gallery experience you might be dreading. This place has energy. It's colourful, it's surprising, and it genuinely entertains.</p>
+          <p>It sits inside a <strong>16th-century palace in El Born</strong>, which sounds like it shouldn't work — ancient stone walls covered in modern and digital art — and yet somehow the contrast makes both things better.</p>
+          <p>Plan for around <strong>1.5 hours</strong>. The space is compact but well-curated, and that's honestly enough time to see everything properly without rushing. If traditional museums have ever felt a bit too stiff for your taste, this is your answer.</p>
+        `
+      },
+      picasso: {
+        title: "Picasso Museum — Not What You're Expecting (In the Best Way)",
+        url: "https://tickets.museupicassobcn.cat:4443/muslinkIV/index.jsp?nom_cache=PICASSO&property=PICASSO&lang=3",
+        mapUrl: "https://maps.app.goo.gl/HqR1YLbRpTzbDx5Q8",
+        gallery: [
+          "assets/images/landmarks/picasso-1.webp",
+          "assets/images/landmarks/picasso-2.webp",
+          "assets/images/landmarks/picasso-3.webp"
+        ],
+        body: `
+          <p>Here's something most visitors get wrong: they arrive expecting Cubism, bold colour, and iconic masterpieces. What they find instead is something far more interesting — <strong>the story of how one of the greatest artists in history actually learned to paint.</strong></p>
+          <p>The museum holds over <strong>4,000 works</strong>, and the focus is almost entirely on Picasso's early years. School notebooks, traditional oil paintings, classical studies — you get to watch, piece by piece, as a technically brilliant teenager slowly starts to break every rule he was taught. It's a rare and genuinely fascinating thing to witness.</p>
+          <p>The building itself is worth the visit too — <strong>five connected Gothic palaces</strong> in the heart of El Born, with the kind of architecture that makes you stop mid-sentence to look up.</p>
+          <p style="background:var(--parchment);border-radius:4px;padding:12px 16px;font-size:13px;color:var(--ink-soft);margin-top:8px;"><strong>Just to set expectations:</strong> Guernica is in Madrid. It's not here. Worth knowing before you go looking for it.</p>
+        `
+      },
+      palauguell: {
+        title: "Palau Güell — Where It All Began",
+        url: "https://palauguell.cat/en/visits",
+        mapUrl: "https://maps.app.goo.gl/YtZbk9XFZ5z5z5z5A",
+        gallery: [
+          "assets/images/landmarks/palauguell-1.webp",
+          "assets/images/landmarks/palauguell-2.webp",
+          "assets/images/landmarks/palauguell-3.webp"
+        ],
+        body: `
+          <p>Before the Sagrada Família, before Park Güell, before the iconic buildings on Passeig de Gràcia — there was this. A mansion tucked into the narrow streets of El Raval, and the project that started one of the most remarkable partnerships in architectural history.</p>
+          <p>The client was <strong>Eusebi Güell</strong> — 32 years old, from one of the wealthiest families in the world, and clearly someone with an eye for talent. The architect was a young Antoni Gaudí, still early in his career and not yet the legend everyone knows today. Güell essentially handed him a blank cheque and told him to get on with it.</p>
+          <p>He did.</p>
+          <h3>The Build — No Detail Left Untouched</h3>
+          <p>The finest stone, the finest wood, elaborate wrought iron throughout. But what makes Palau Güell genuinely special is the scale of Gaudí's involvement. He did not just design the building — he <strong>designed the furniture, the lighting, and virtually every interior detail</strong> down to the smallest decorative element. It is a complete vision, top to bottom.</p>
+          <p>The atmosphere is nothing like his later work. If you have already seen the bright, organic curves of Casa Batlló or La Pedrera, this will surprise you. Palau Güell is darker, heavier, and steeped in <strong>Gothic and Moorish influence</strong>. It is Gaudí before he fully became Gaudí — and that is exactly what makes it fascinating.</p>
+          <h3>The Human Story</h3>
+          <p>Local stories suggest Güell's wife <strong>Isabel López Bru</strong> never quite took to it. The streets of the old city were narrow, the mood inside was atmospheric bordering on brooding, and eventually the family packed up and moved to the sunnier, more open hillside that would later become Park Güell.</p>
+          <p>Isabel reportedly described the house as feeling more like a mausoleum than a family home — and to make matters worse, while all of her wealthy peers were building bright, fashionable mansions in the newly developed Eixample district, she found herself living in working class El Raval. You can hardly blame her for leaving.</p>
+          <h3>Visiting — What to Know</h3>
+          <p>The <strong>audio guide is included in your ticket</strong>. You can pick up a device at the entrance or load it directly onto your phone. Given how much detail there is to take in, it is worth using.</p>
+          <p>More than any other stop on the Gaudí trail, this is the one that gives you context. Seeing where he started — and then standing later in front of the Sagrada Família — is the only way to truly understand how far he travelled as an artist.</p>
+        `
+      },
+      pedrera: {
+        title: "La Pedrera (Casa Milà) — The Architectural Deep-Dive",
+        url: "https://lapedrera.com",
+        mapUrl: "https://maps.app.goo.gl/DPKMLagoPQGGfcTL9",
+        gallery: [
+          "assets/images/landmarks/pedrera-1.webp",
+          "assets/images/landmarks/pedrera-2.webp",
+          "assets/images/landmarks/pedrera-3.webp"
+        ],
+        body: `
+          <p>A few blocks up from Casa Batlló, La Pedrera ripples along the street like a wave frozen in stone. Where Casa Batlló is dreamlike and sensory, La Pedrera is for those who want to understand how Gaudí's genius actually worked in practice.</p>
+          <p>You can walk through a beautifully preserved early 20th-century apartment, fully furnished, and get a real sense of what it meant to <em>live</em> inside one of his buildings. Then there's the attic, with its famous arch structure, and the rooftop — home to the iconic warrior chimney sculptures that look like they belong in a sci-fi film.</p>
+          <p><strong>Weather note:</strong> the rooftop is exposed to the elements and can close if conditions are poor. Check the forecast before you book, or at least before you go. Tickets at <a class="inline-link" href="https://lapedrera.com" target="_blank" rel="noopener">the official La Pedrera site</a>.</p>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const detail = attractionDetails[key];
+      const backdrop = document.getElementById('modal-backdrop');
+      const gallery = `
+        <div class="insider-gallery" aria-label="Insider gallery">
+          ${detail.gallery.map((src, index) => `<img src="${src}" alt="${detail.title} photo ${index + 1}" loading="lazy">`).join('')}
+        </div>
+      `;
+      document.getElementById('modal-title').textContent = detail.title;
+      document.getElementById('modal-body').innerHTML = gallery + detail.body;
+      document.getElementById('booking-link').href = detail.url;
+      document.getElementById('maps-link').href = detail.mapUrl;
+      const tourLink = document.getElementById('tour-link');
+      if (detail.tourUrl) {
+        tourLink.href = detail.tourUrl;
+        tourLink.hidden = false;
+      } else {
+        tourLink.hidden = true;
+        tourLink.removeAttribute('href');
+      }
+      backdrop.classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    const heroContent = {
+      gaudi: {
+        eyebrow: "Barcelona's Must-See Attractions",
+        title: 'Gaudí,<br><em>before anything else.</em>',
+        intro: "There's one name you need to know before you visit Barcelona: Antoni Gaudí. Visionary, genius, artist — but above all, an architect who was so far ahead of his time that the city is still catching up with him. His fingerprints are all over Barcelona, but nothing comes close to his magnum opus: the Sagrada Família.",
+        showVideo: true
+      },
+      culture: {
+        eyebrow: "Culture & Museums",
+        title: 'El Born,<br><em>beautifully curated.</em>',
+        intro: "Two of Barcelona's most rewarding museum experiences, side by side in one of the city's most atmospheric neighbourhoods. Whether you're drawn to the origins of a genius or the energy of contemporary art — El Born delivers both in an afternoon.",
+        showVideo: false
+      }
+    };
+
+    function showAttrTab(e, id) {
+      document.querySelectorAll('.attr-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.attr-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('attr-' + id).classList.add('active');
+      e.currentTarget.classList.add('active');
+      const h = heroContent[id];
+      document.getElementById('hero-eyebrow').textContent = h.eyebrow;
+      document.getElementById('hero-title').innerHTML = h.title;
+      document.getElementById('hero-intro').textContent = h.intro;
+      document.getElementById('hero-video').style.display = h.showVideo ? '' : 'none';
+      document.getElementById('mobile-watch-btn').style.display = h.showVideo ? '' : 'none';
+    }
+
+    function handleCardKey(event, key) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openModal(key);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    document.getElementById('modal-backdrop').addEventListener('click', event => {
+      if (event.target.id === 'modal-backdrop') closeModal();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeModal();
+        closeVideoLightbox();
+      }
+    });
+
+    function openVideoLightbox() {
+      document.getElementById('video-iframe').src = 'https://www.youtube.com/embed/RLvq8WLDQbE?autoplay=1';
+      document.getElementById('video-lightbox').classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeVideoLightbox() {
+      document.getElementById('video-iframe').src = '';
+      document.getElementById('video-lightbox').classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    document.getElementById('video-lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeVideoLightbox();
+    });
+  </script>
+</body>
+</html>

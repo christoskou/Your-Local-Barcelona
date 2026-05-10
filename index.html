@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Local Barcelona</title>
+  <meta name="description" content="Your insider guide to Barcelona — written by someone who actually lives here.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2WR2FY18P');
+  </script>
+  <style>
+    :root {
+      --terracotta: #C4602A;
+      --terracotta-light: #D97A45;
+      --cream: #F5EFE0;
+      --parchment: #EDE4CE;
+      --sand: #D9C9A8;
+      --ink: #1C1A17;
+      --ink-soft: #3D3830;
+      --tile-blue: #3A6B8A;
+      --white: #FDFAF4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
+    .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; }
+    .nav-right { display: flex; align-items: center; }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.nav-cta { background: var(--terracotta); color: var(--white); padding: 8px 20px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .nav-links a.nav-cta::after { display: none; }
+    .nav-links a.nav-cta:hover { background: var(--ink); color: var(--white); }
+
+    /* HERO */
+    .hero { position: relative; height: 100vh; min-height: 600px; display: flex; align-items: flex-end; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('hero.jpg'); background-size: cover; background-position: center top; transform: scale(1.03); transition: transform 8s ease; }
+    .hero:hover .hero-bg { transform: scale(1.0); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,26,23,0.82) 0%, rgba(28,26,23,0.35) 50%, rgba(28,26,23,0.1) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 0 80px 72px; width: 100%; max-width: 780px; }
+    .hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 20px; opacity: 0; animation: fadeUp 0.8s 0.3s forwards; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 7vw, 88px); font-weight: 300; line-height: 1.02; color: var(--white); margin-bottom: 24px; opacity: 0; animation: fadeUp 0.8s 0.5s forwards; }
+    .hero-title em { font-style: italic; color: var(--sand); }
+    .hero-tagline { font-size: 16px; font-weight: 300; line-height: 1.75; color: rgba(253,250,244,0.8); max-width: 500px; margin-bottom: 36px; opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
+    .hero-buttons { display: flex; gap: 14px; align-items: center; opacity: 0; animation: fadeUp 0.8s 0.9s forwards; }
+    .btn-primary { background: var(--terracotta); color: var(--white); padding: 13px 30px; font-size: 12px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.25s; display: inline-block; }
+    .btn-primary:hover { background: var(--white); color: var(--ink); transform: translateY(-2px); }
+    .btn-secondary { color: rgba(253,250,244,0.85); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(253,250,244,0.35); padding: 13px 30px; border-radius: 2px; transition: all 0.25s; display: inline-block; }
+    .btn-secondary:hover { border-color: var(--white); color: var(--white); transform: translateY(-2px); }
+    .hero-scroll { position: absolute; bottom: 30px; right: 48px; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeIn 1s 1.5s forwards; }
+    .hero-scroll span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(253,250,244,0.4); writing-mode: vertical-rl; }
+    .hero-scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, rgba(253,250,244,0.4), transparent); animation: scrollPulse 2s infinite; }
+
+    /* CARDS */
+    .cards-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--sand); border-bottom: 1px solid var(--sand); }
+    .card { padding: 36px 32px; border-right: 1px solid var(--sand); background: var(--cream); text-decoration: none; display: block; transition: background 0.25s; position: relative; overflow: hidden; }
+    .card:last-child { border-right: none; }
+    .card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--terracotta); transition: width 0.4s; }
+    .card:hover { background: var(--parchment); }
+    .card:hover::before { width: 100%; }
+    .card-icon { font-size: 26px; margin-bottom: 16px; display: block; }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+    .card-desc { font-size: 13px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; margin-bottom: 18px; }
+    .card-link { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); }
+
+    /* BOTTOM */
+    .bottom-section { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--sand); }
+    .about-panel { padding: 56px 52px; background: var(--ink); }
+    .panel-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 16px; }
+    .panel-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--white); line-height: 1.15; margin-bottom: 18px; }
+    .panel-title em { font-style: italic; color: var(--terracotta-light); }
+    .panel-body { font-size: 14px; font-weight: 300; color: rgba(253,250,244,0.65); line-height: 1.85; margin-bottom: 28px; }
+    .btn-panel { display: inline-block; background: var(--terracotta); color: var(--white); padding: 11px 26px; font-size: 11px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: background 0.2s; }
+    .btn-panel:hover { background: var(--terracotta-light); }
+    .for-panel { padding: 56px 48px; background: var(--parchment); }
+    .for-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 24px; }
+    .audience { padding: 22px 0; border-bottom: 1px solid var(--sand); }
+    .audience:last-child { border-bottom: none; padding-bottom: 0; }
+    .audience-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .audience-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .audience-dot.traveller { background: var(--terracotta); }
+    .audience-dot.agency { background: var(--tile-blue); }
+    .audience-label { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--ink); }
+    .audience-desc { font-size: 13px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; margin-bottom: 12px; padding-left: 22px; }
+    .audience-link { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding-left: 22px; display: block; }
+    .audience-link.terracotta { color: var(--terracotta); }
+    .audience-link.blue { color: var(--tile-blue); }
+
+    /* FOOTER */
+    footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(253,250,244,0.08); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .footer-logo img { height: 72px; width: 72px; object-fit: contain; filter: brightness(0) invert(1); }
+    .footer-links { display: flex; gap: 24px; align-items: center; }
+    .footer-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--terracotta); }
+    .footer-links a.footer-about { color: rgba(253,250,244,0.8); border: 1px solid rgba(253,250,244,0.2); padding: 6px 16px; border-radius: 2px; transition: all 0.2s; }
+    .footer-links a.footer-about:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .footer-divider { height: 1px; background: rgba(253,250,244,0.08); margin-bottom: 20px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
+    .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 12px 20px; }
+      .nav-logo img { height: 62px; width: 62px; }
+      .nav-divider { margin: 0 16px; }
+      .nav-links { gap: 16px; }
+      .hero-content { padding: 0 24px 56px; }
+      .cards-strip { grid-template-columns: 1fr; }
+      .card { border-right: none; border-bottom: 1px solid var(--sand); }
+      .bottom-section { grid-template-columns: 1fr; }
+      .about-panel { padding: 40px 28px; }
+      .for-panel { padding: 40px 28px; }
+      .footer-inner { flex-direction: column; gap: 20px; }
+      .footer-logo img { height: 58px; width: 58px; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Your Local Barcelona" />
+    </a>
+    <div class="nav-right">
+      <div class="nav-divider"></div>
+      <ul class="nav-links">
+        <li><a href="getting-around.html">Getting Around</a></li>
+        <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">One city. No fluff. Just the truth.</p>
+      <h1 class="hero-title">Barcelona,<br><em>as a local</em><br>sees it.</h1>
+      <p class="hero-tagline">Not a travel algorithm. Not a tourist blog. Just the honest, practical knowledge a well-travelled friend who calls Barcelona home would give you.</p>
+      <div class="hero-buttons">
+        <a href="getting-around.html" class="btn-primary">Explore the City</a>
+        <a href="work-with-me.html" class="btn-secondary">Work With Me</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <section class="cards-strip">
+    <a href="getting-around.html" class="card">
+      <span class="card-icon">🚇</span>
+      <div class="card-title">Getting Around</div>
+      <p class="card-desc">Metro, buses, airport transfers — what locals actually use and what to avoid.</p>
+      <span class="card-link">Read the guide →</span>
+    </a>
+    <a href="attractions.html" class="card">
+      <span class="card-icon">🏛️</span>
+      <div class="card-title">Attractions</div>
+      <p class="card-desc">Book direct, skip the queues, and stop overpaying third-party platforms.</p>
+      <span class="card-link">Read the guide →</span>
+    </a>
+    <a href="work-with-me.html" class="card">
+      <span class="card-icon">🤝</span>
+      <div class="card-title">Work With Me</div>
+      <p class="card-desc">Trip planning, ticket booking, hotel negotiation — your local expert on the ground.</p>
+      <span class="card-link">Get in touch →</span>
+    </a>
+  </section>
+
+  <section class="bottom-section">
+    <div class="about-panel">
+      <p class="panel-tag">About this guide</p>
+      <h2 class="panel-title">Not a tourist.<br><em>A resident.</em></h2>
+      <p class="panel-body">The insights found here are rooted in years of living and working at the heart of Barcelona’s travel scene. Having spent a career navigating the city's major travel and corporate booking hubs, the platform offers a perspective that goes beyond the typical tourist path—sharing the Barcelona that locals actually know and love.</p>
+      <a href="about.html" class="btn-panel">Read my story →</a>
+    </div>
+    <div class="for-panel">
+      <p class="for-tag">Who is this for?</p>
+      <div class="audience">
+        <div class="audience-head">
+          <div class="audience-dot traveller"></div>
+          <div class="audience-label">Travellers visiting Barcelona</div>
+        </div>
+        <p class="audience-desc">First-timers or repeat visitors who want honest local knowledge — transport tips, attraction bookings, personalised itineraries, or someone to show them around.</p>
+        <a href="getting-around.html" class="audience-link terracotta">Explore the city guides →</a>
+      </div>
+      <div class="audience">
+        <div class="audience-head">
+          <div class="audience-dot agency"></div>
+          <div class="audience-label">Travel agencies & businesses</div>
+        </div>
+        <p class="audience-desc">Agencies — particularly from Cyprus and Greece — looking for a trusted Barcelona contact to negotiate hotel packages, lead groups, or provide ground expertise.</p>
+        <a href="work-with-me.html" class="audience-link blue">Get in touch about partnerships →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="logo.png" alt="Your Local Barcelona" />
+      </div>
+      <div class="footer-links">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="work-with-me.html">Work With Me</a>
+        <a href="about.html" class="footer-about">About Me →</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="footer-tagline">Honest advice. No algorithms.</span>
+      <span class="footer-copy">© 2025 Your Local Barcelona</span>
+    </div>
+  </footer>
+
+</body>
+</html>

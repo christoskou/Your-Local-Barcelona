@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Getting Around Barcelona — Your Local Barcelona</title>
+  <meta name="description" content="How to get around Barcelona like a local — airport transfers, metro, taxis, bikes and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --terracotta: #C4602A; --terracotta-light: #D97A45;
+      --cream: #F5EFE0; --parchment: #EDE4CE; --sand: #D9C9A8;
+      --ink: #1C1A17; --ink-soft: #3D3830; --tile-blue: #3A6B8A; --white: #FDFAF4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
+    .nav-logo img { height: 64px; width: auto; display: block; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
+    .nav-right { display: flex; align-items: center; }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 8px 20px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .nav-links a.nav-cta::after { display: none; }
+    .nav-links a.nav-cta:hover { background: var(--ink); }
+
+    /* PAGE HERO */
+    .page-hero { margin-top: 92px; padding: 72px 80px 56px; background: var(--ink); position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; top: -40px; right: -40px; width: 320px; height: 320px; border-radius: 50%; background: var(--terracotta); opacity: 0.06; }
+    .page-hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 16px; }
+    .page-hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 78px); font-weight: 300; color: var(--white); line-height: 1.04; margin-bottom: 20px; }
+    .page-hero-title em { font-style: italic; color: var(--sand); }
+    .page-hero-intro { font-size: 16px; font-weight: 300; color: rgba(253,250,244,0.7); line-height: 1.8; max-width: 620px; }
+
+    /* TAB NAV */
+    .tab-nav { background: var(--parchment); border-bottom: 1px solid var(--sand); padding: 0 48px; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .tab-nav::-webkit-scrollbar { display: none; }
+    .tab-btn { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; border-bottom: 2px solid transparent; padding: 16px 18px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+    .tab-btn:hover { color: var(--terracotta); }
+    .tab-btn.active { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+
+    /* CONTENT PANELS */
+    .tab-content { display: none; max-width: 820px; margin: 0 auto; padding: 64px 40px 80px; }
+    .tab-content.active { display: block; }
+
+    /* SHARED */
+    .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--sand); }
+    .section-icon { font-size: 32px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; color: var(--ink); line-height: 1; }
+    .body-text { font-size: 15px; font-weight: 300; color: var(--ink-soft); line-height: 1.85; margin-bottom: 18px; }
+    .body-text strong { font-weight: 500; color: var(--ink); }
+
+    /* LOCAL TIP — all text forced white */
+    .local-tip { background: var(--ink); border-radius: 4px; padding: 24px 28px; margin: 28px 0; display: flex; gap: 16px; align-items: flex-start; }
+    .local-tip-icon { font-size: 22px; flex-shrink: 0; }
+    .local-tip-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 6px; }
+    .local-tip-text { font-size: 14px; font-weight: 300; color: #FFFFFF; line-height: 1.75; }
+    .local-tip-text * { color: #FFFFFF !important; }
+    .local-tip-text strong { font-weight: 500; color: #FFFFFF; }
+
+    .warning-box { background: var(--parchment); border-left: 3px solid var(--terracotta); border-radius: 0 4px 4px 0; padding: 20px 24px; margin: 24px 0; }
+    .warning-box p { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; margin: 0; }
+    .warning-box strong { color: var(--terracotta); font-weight: 500; }
+
+    /* SUB TABS */
+    .sub-tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+    .sub-tab-btn { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 18px; border-radius: 20px; border: 1px solid var(--sand); background: var(--cream); color: var(--ink-soft); cursor: pointer; transition: all 0.2s; }
+    .sub-tab-btn:hover { background: var(--parchment); }
+    .sub-tab-btn.active { background: var(--terracotta); color: var(--white); border-color: var(--terracotta); }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    /* TRANSFER RULE */
+    .transfer-rule { background: var(--tile-blue); color: var(--white); border-radius: 4px; padding: 20px 24px; margin: 24px 0; }
+    .transfer-rule-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .transfer-rule-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.85); line-height: 1.7; }
+
+    /* MAP VAULT */
+    .map-vault { background: var(--parchment); border: 1px solid var(--sand); border-radius: 4px; padding: 24px; margin: 28px 0; }
+    .map-vault-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .map-vault-text { font-size: 13px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; margin-bottom: 18px; }
+    .map-toggle-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .map-toggle-btn { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px; border-radius: 2px; border: 1px solid var(--terracotta); background: var(--cream); color: var(--terracotta); cursor: pointer; transition: all 0.2s; }
+    .map-toggle-btn:hover, .map-toggle-btn.active { background: var(--terracotta); color: var(--white); }
+    .map-panel { display: none; border: 1px solid var(--sand); border-radius: 4px; overflow: hidden; background: var(--cream); }
+    .map-panel.active { display: block; }
+    .map-link { display: block; text-decoration: none; color: inherit; }
+    .map-link img { display: block; width: 100%; max-height: 520px; object-fit: contain; background: var(--white); }
+    .map-caption { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 12px 16px; font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); border-top: 1px solid var(--sand); }
+    .map-caption strong { color: var(--terracotta); font-weight: 500; }
+
+    /* TICKET TABLE */
+    .ticket-table-wrap { overflow-x: auto; margin: 28px 0; border-radius: 4px; overflow: hidden; border: 1px solid var(--sand); }
+    .ticket-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .ticket-table th { background: var(--ink); color: var(--white); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; padding: 12px 14px; text-align: left; }
+    .ticket-table td { padding: 12px 14px; border-bottom: 1px solid var(--sand); color: var(--ink-soft); font-weight: 300; vertical-align: top; line-height: 1.5; }
+    .ticket-table tr:last-child td { border-bottom: none; }
+    .ticket-table tr:nth-child(even) td { background: var(--parchment); }
+    .ticket-table .yes { color: #2E7D32; font-weight: 500; }
+    .ticket-table .no { color: var(--terracotta); font-weight: 500; }
+    .ticket-table .best td { background: rgba(196,96,42,0.06) !important; }
+    .ticket-name-cell { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: var(--ink); }
+
+    /* AEROBUS */
+    .aerobus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .aerobus-card { border-radius: 4px; overflow: hidden; border: 1px solid var(--sand); display: flex; flex-direction: column; }
+    .aerobus-card-header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; }
+    .aerobus-card-header.a1 { background: var(--terracotta); }
+    .aerobus-card-header.a2 { background: var(--tile-blue); }
+    .aerobus-badge { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--white); background: rgba(0,0,0,0.15); padding: 2px 10px; border-radius: 3px; }
+    .aerobus-card-title { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: rgba(253,250,244,0.9); text-transform: uppercase; }
+    .aerobus-card-body { padding: 18px 20px; background: var(--parchment); flex: 1; }
+    .aerobus-schedule-title { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+    .aerobus-schedule { display: flex; flex-direction: column; gap: 4px; }
+    .schedule-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 300; color: var(--ink-soft); padding: 5px 8px; border-radius: 2px; }
+    .schedule-row.highlight { background: var(--cream); font-weight: 500; color: var(--ink); }
+    .aerobus-stops-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; }
+    .astop { font-size: 11px; color: var(--ink); background: var(--cream); border: 1px solid var(--sand); padding: 3px 8px; border-radius: 12px; white-space: nowrap; }
+    .astop-arrow { font-size: 11px; color: var(--sand); }
+
+    /* THINGS TO KNOW */
+    .things-to-know { background: var(--parchment); border: 1px solid var(--sand); border-radius: 4px; padding: 24px; margin: 24px 0; }
+    .ttk-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--ink); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--sand); }
+    .ttk-item { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--sand); }
+    .ttk-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .ttk-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .ttk-item-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+    .ttk-item-desc { font-size: 13px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; }
+    .ttk-list { margin: 8px 0 0 16px; display: flex; flex-direction: column; gap: 4px; }
+    .ttk-list li { font-size: 13px; font-weight: 300; color: var(--ink-soft); line-height: 1.6; }
+    .ttk-list a { color: var(--terracotta); text-decoration: none; }
+    .ttk-list a:hover { text-decoration: underline; }
+
+    /* PRICE CARDS */
+    .price-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 24px 0; }
+    .price-card { background: var(--parchment); border: 1px solid var(--sand); border-radius: 4px; padding: 20px; text-align: center; }
+    .price-card-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+    .price-card-route { font-size: 12px; font-weight: 400; color: var(--ink-soft); margin-bottom: 8px; }
+    .price-card-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--terracotta); margin-bottom: 6px; }
+    .price-card-note { font-size: 11px; font-weight: 300; color: var(--ink-soft); line-height: 1.5; }
+
+    /* INSIDER GRID */
+    .insider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; }
+    .insider-card { background: var(--ink); border-radius: 4px; padding: 22px; }
+    .insider-card-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .insider-card-body { font-size: 13px; font-weight: 300; color: rgba(253,250,244,0.75); line-height: 1.7; }
+    .insider-card-body strong { color: var(--white); font-weight: 500; }
+
+    /* APP GRID */
+    .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
+    .app-item { background: var(--parchment); border: 1px solid var(--sand); border-radius: 4px; padding: 18px; text-align: center; display: flex; flex-direction: column; align-items: center; min-height: 178px; }
+    .app-emoji { font-size: 28px; margin-bottom: 8px; display: block; }
+    .app-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .app-desc { font-size: 12px; font-weight: 300; color: var(--ink-soft); line-height: 1.5; margin-bottom: 14px; }
+    .app-button { margin-top: auto; width: 100%; height: 44px; min-height: 44px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: var(--white); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 20px rgba(28,26,23,0.16); transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
+    .app-button::after { content: 'Get the App'; }
+    .app-button:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(28,26,23,0.22); }
+    .app-button.freenow { background: #E62E2E; }
+    .app-button.freenow:hover { background: #B91F1F; }
+    .app-button.cabify { background: #6F35FF; }
+    .app-button.cabify:hover { background: #5424C9; }
+    .app-button.uber { background: #000000; }
+    .app-button.uber:hover { background: #2B2B2B; }
+    .app-button.bolt { background: #34C759; color: var(--ink); }
+    .app-button.bolt:hover { background: #27A947; color: var(--white); }
+
+    /* BIKE MAP */
+    .bike-map-card { position: relative; border-radius: 4px; overflow: hidden; border: 1px solid var(--sand); margin: 24px 0; background: var(--ink); min-height: 260px; display: flex; align-items: center; justify-content: center; }
+    .bike-map-cover { width: 100%; height: 100%; min-height: 260px; max-height: 420px; object-fit: cover; opacity: 0.7; display: block; }
+    .bike-map-overlay { position: absolute; inset: 0; background: rgba(28,26,23,0.48); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 32px; }
+    .bike-map-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--white); }
+    .bike-map-sub { font-size: 13px; color: rgba(255,255,255,0.75); }
+    .bike-map-btn { display: inline-block; background: var(--terracotta); color: var(--white); padding: 11px 24px; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 2px; margin-top: 8px; transition: background 0.2s; }
+    .bike-map-btn:hover { background: var(--terracotta-light); }
+    .bike-map-bg { font-size: 100px; opacity: 0.12; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+    /* INFO CARDS */
+    .info-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .info-card { background: var(--parchment); border: 1px solid var(--sand); border-radius: 4px; padding: 24px; }
+    .info-card-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .info-card-body { font-size: 13px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; }
+
+    /* ACCORDION */
+    .accordion { margin: 24px 0; border: 1px solid var(--sand); border-radius: 4px; overflow: hidden; }
+    .accordion-item { border-bottom: 1px solid var(--sand); }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; background: var(--parchment); border: none; cursor: pointer; text-align: left; transition: background 0.2s; }
+    .accordion-btn:hover { background: var(--cream); }
+    .accordion-btn.open { background: var(--cream); }
+    .accordion-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--ink); }
+    .accordion-icon { font-size: 20px; color: var(--terracotta); transition: transform 0.3s; flex-shrink: 0; margin-left: 16px; }
+    .accordion-btn.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-body { display: none; padding: 20px 22px; background: var(--cream); font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.75; }
+    .accordion-body.open { display: block; }
+
+    /* SECTION SUBHEAD */
+    .subhead { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--ink); margin: 32px 0 16px; }
+
+    /* FOOTER */
+    footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(253,250,244,0.08); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .footer-logo img { height: 40px; width: auto; filter: brightness(0) invert(1); }
+    .footer-links { display: flex; gap: 24px; align-items: center; }
+    .footer-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--terracotta); }
+    .footer-links a.footer-about { color: rgba(253,250,244,0.8); border: 1px solid rgba(253,250,244,0.2); padding: 6px 16px; border-radius: 2px; }
+    .footer-links a.footer-about:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .footer-divider { height: 1px; background: rgba(253,250,244,0.08); margin-bottom: 20px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
+    .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 12px 16px; }
+      .nav-divider { margin: 0 12px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 10px; }
+      .nav-links a.nav-cta { padding: 7px 12px; font-size: 10px; }
+      .page-hero { padding: 48px 24px 40px; }
+      .tab-nav { padding: 0 12px; }
+      .tab-content { padding: 40px 20px 60px; }
+      .aerobus-grid { grid-template-columns: 1fr; }
+      .price-cards { grid-template-columns: 1fr; }
+      .insider-grid { grid-template-columns: 1fr; }
+      .app-grid { grid-template-columns: 1fr 1fr; }
+      .info-cards { grid-template-columns: 1fr; }
+      .map-vault { padding: 18px; }
+      .map-toggle-btn { flex: 1 1 100%; }
+      .map-caption { align-items: flex-start; flex-direction: column; }
+      .map-link img { max-height: 360px; }
+      .bike-map-cover { min-height: 300px; }
+      .footer-inner { flex-direction: column; gap: 20px; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+  </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2WR2FY18P');
+  </script>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
+  <div class="nav-right">
+    <div class="nav-divider"></div>
+    <ul class="nav-links">
+      <li><a href="getting-around.html">Getting Around</a></li>
+      <li><a href="attractions.html">Attractions</a></li>
+      <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <p class="page-hero-eyebrow">The Local's Guide</p>
+  <h1 class="page-hero-title">Getting Around<br><em>Barcelona</em></h1>
+  <p class="page-hero-intro">No rental car needed. No expensive transfers. Just the honest, practical knowledge of someone who navigates this city every single day — on foot, on the metro, and occasionally on a bike.</p>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab(event,'walking')">🚶 Walking</button>
+  <button class="tab-btn" onclick="showTab(event,'transport')">🚇 Public Transport</button>
+  <button class="tab-btn" onclick="showTab(event,'airport')">✈️ Airport to City</button>
+  <button class="tab-btn" onclick="showTab(event,'taxis')">🚕 Taxis</button>
+  <button class="tab-btn" onclick="showTab(event,'bikes')">🚲 Bikes & Scooters</button>
+  <button class="tab-btn" onclick="showTab(event,'mistakes')">⚠️ Common Mistakes</button>
+</div>
+
+<!-- WALKING -->
+<div id="tab-walking" class="tab-content active">
+  <div class="section-header"><span class="section-icon">🚶</span><h2 class="section-title">Walking — The Best Way to Feel the City</h2></div>
+  <p class="body-text">Honestly? Barcelona was made to be walked. You might clock up kilometres without even realising it, because the city just pulls you forward. The buildings never get tall enough to block the sun, the streets are lined with trees, and every corner has something worth stopping for.</p>
+  <p class="body-text">A walk from <strong>Plaça Espanya to the Sagrada Família</strong>, for example, is just beautiful from start to finish. And if you need a breather, there are drinking fountains dotted all over the city where you can stop, cool down, and refill your bottle — because yes, bring a water bottle. And if you're visiting in summer, a pocket fan is not a bad idea either.</p>
+  <p class="body-text">The old city neighbourhoods — <strong>El Raval</strong>, <strong>El Gòtic</strong>, and <strong>El Born</strong> — are almost entirely pedestrian. Cars only sneak through on a handful of main roads. Same goes for <strong>Barceloneta</strong>, with its narrow winding streets that really don't lend themselves to anything with four wheels.</p>
+  <div class="local-tip">
+    <span class="local-tip-icon">💡</span>
+    <div>
+      <div class="local-tip-label">Local Tip — Superilles</div>
+      <div class="local-tip-text">The city has been rolling out its <strong>Superilles (Superblocks)</strong> project — clusters of nine city blocks where the streets in between are being pedestrianised. You'll notice them as you explore: people spilling out onto the street, kids playing, neighbours chatting. It's one of those things that makes you feel like a local just by walking through it.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PUBLIC TRANSPORT -->
+<div id="tab-transport" class="tab-content">
+  <div class="section-header"><span class="section-icon">🚇</span><h2 class="section-title">Public Transport — Thorough, Reliable, Easy</h2></div>
+  <div class="sub-tabs">
+    <button class="sub-tab-btn active" onclick="showSubTab(event,'overview')">Overview</button>
+    <button class="sub-tab-btn" onclick="showSubTab(event,'tickets')">Tickets & Fares</button>
+  </div>
+  <div id="sub-overview" class="sub-panel active">
+    <p class="body-text">Barcelona's public transport system is one of those things that just <em>works</em>. Whether you're heading to the beach, a museum, or a neighbourhood you stumbled across on Instagram, chances are there's a metro stop or a bus that'll get you there without breaking a sweat.</p>
+    <p class="body-text">The network covers metro lines L1 through L8, plus L9 North, L9 South, L10 North, and L10 South — along with buses, trams, the Ferrocarril, and several train lines all folded into the same system. It's thorough, well-signed, and surprisingly easy to navigate even on your first day. Most bus stops display real-time arrival info, so you're never just standing there wondering.</p>
+    <div class="map-vault">
+      <div class="map-vault-title">Official TMB Map Vault</div>
+      <p class="map-vault-text">Use these for a quick visual check, then click the open map image for the full high-resolution TMB source.</p>
+      <div class="map-toggle-row" role="group" aria-label="Transport map options">
+        <button class="map-toggle-btn" onclick="toggleMapVault(event,'metro')">🚇 View Metro Map</button>
+        <button class="map-toggle-btn" onclick="toggleMapVault(event,'bus')">🚌 View Bus Map</button>
+      </div>
+      <div id="map-metro" class="map-panel">
+        <a class="map-link" href="https://www.tmb.cat/documents/20182/45206/Mapa+xarxa+de+metro.jpg/5b05ec8d-7346-469a-a0ae-210ee63bd87e?t=1770288459369" target="_blank" rel="noopener">
+          <img src="https://www.tmb.cat/documents/20182/45206/Mapa+xarxa+de+metro.jpg/5b05ec8d-7346-469a-a0ae-210ee63bd87e?t=1770288459369" alt="TMB Barcelona metro network map">
+          <span class="map-caption"><span>Metro network map</span><strong>Open high-res source →</strong></span>
+        </a>
+      </div>
+      <div id="map-bus" class="map-panel">
+        <a class="map-link" href="https://www.tmb.cat/documents/20182/45206/Pl%C3%A0nol+de+la+xarxa+de+bus.jpg/23b78581-bf35-48f8-b038-033c7c1ff895?t=1768469814820" target="_blank" rel="noopener">
+          <img src="https://www.tmb.cat/documents/20182/45206/Pl%C3%A0nol+de+la+xarxa+de+bus.jpg/23b78581-bf35-48f8-b038-033c7c1ff895?t=1768469814820" alt="TMB Barcelona bus network map">
+          <span class="map-caption"><span>Bus network map</span><strong>Open high-res source →</strong></span>
+        </a>
+      </div>
+    </div>
+    <div class="local-tip">
+      <span class="local-tip-icon">💡</span>
+      <div>
+        <div class="local-tip-label">Local Tip</div>
+        <div class="local-tip-text">Most visitors don't realise how far the 75-minute window stretches. Metro to bus to metro within that window = just one journey deducted. Always tap in at every interchange.</div>
+      </div>
+    </div>
+  </div>
+  <div id="sub-tickets" class="sub-panel">
+    <p class="body-text">Choosing the right ticket before you arrive will save you time, money, and confusion at the machine. Here's every option explained clearly.</p>
+    <div class="ticket-table-wrap">
+      <table class="ticket-table">
+        <thead>
+          <tr><th>Ticket</th><th>Validity</th><th>Who</th><th>Airport L9</th><th>Best For</th></tr>
+        </thead>
+        <tbody>
+          <tr class="best"><td><div class="ticket-name-cell">T-Mes</div></td><td>30 days unlimited</td><td>1 person</td><td class="yes">✓ Included</td><td>Stays of 4+ days — best overall value</td></tr>
+          <tr><td><div class="ticket-name-cell">T-Casual</div></td><td>10 trips</td><td>1 person</td><td class="no">✗ Not included</td><td>Short stays, flexible use</td></tr>
+          <tr><td><div class="ticket-name-cell">T-Dia</div></td><td>24h unlimited</td><td>1 person</td><td class="yes">✓ Included</td><td>Heavy one-day use</td></tr>
+          <tr class="best"><td><div class="ticket-name-cell">Hola BCN</div></td><td>48h – 120h unlimited</td><td>1 person</td><td class="yes">✓ Included</td><td>Hassle-free short trips including airport</td></tr>
+          <tr><td><div class="ticket-name-cell">Single</div></td><td>1 trip</td><td>1 person</td><td class="no">✗ Not included</td><td>One-off journeys only — expensive per trip</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warning-box"><p><strong>Airport L9 Sud:</strong> The metro line to the airport requires a ticket that includes it. The T-Casual does NOT cover this line — a very common and costly mistake.</p></div>
+    <div class="things-to-know">
+      <div class="ttk-title">🎫 Where to Buy</div>
+      <div class="ttk-item">
+        <div class="ttk-icon">💻</div>
+        <div>
+          <div class="ttk-item-title">Online</div>
+          <div class="ttk-item-desc">Use the TMB website or app. Hola Barcelona, Bus Turístic, and Montjuïc Cable Car tickets usually carry a 10% online discount.</div>
+        </div>
+      </div>
+      <div class="ttk-item">
+        <div class="ttk-icon">🔴</div>
+        <div>
+          <div class="ttk-item-title">In-Person</div>
+          <div class="ttk-item-desc">Use the red Metro ticket machines in every station lobby for cardboard T-mobilitat cards and top-ups.</div>
+        </div>
+      </div>
+      <div class="ttk-item">
+        <div class="ttk-icon">🪪</div>
+        <div>
+          <div class="ttk-item-title">Points of Attention</div>
+          <div class="ttk-item-desc">Personalized plastic T-mobilitat cards are handled at official Points of Attention and require an appointment.</div>
+        </div>
+      </div>
+    </div>
+    <div class="transfer-rule">
+      <div class="transfer-rule-title">⏱ The 75-Minute Transfer Rule</div>
+      <div class="transfer-rule-text">All integrated tickets (except the Single) allow free transfers between metro, bus, tram and suburban trains within 75 minutes — counted as one journey. Always tap in at every interchange.</div>
+    </div>
+  </div>
+</div>
+
+<!-- AIRPORT -->
+<div id="tab-airport" class="tab-content">
+  <div class="section-header"><span class="section-icon">✈️</span><h2 class="section-title">Airport to City — What to Take</h2></div>
+  <p class="body-text">The easiest way to get between Barcelona Airport and the city centre is the <strong>Aerobus</strong> — you'll find the stop right outside the terminal as soon as you exit. It drops you into the heart of the city in about 20 to 30 minutes, depending on traffic.</p>
+  <div class="warning-box"><p><strong>Important:</strong> The Aerobus is not included in your T-Casual or any other city transport card. It requires a separate ticket. If you're planning to use it both ways, buying a return saves you money.</p></div>
+  <div class="aerobus-grid">
+    <div class="aerobus-card">
+      <div class="aerobus-card-header a1"><span class="aerobus-badge">A1</span><span class="aerobus-card-title">Terminal 1</span></div>
+      <div class="aerobus-card-body">
+        <div class="aerobus-schedule-title">🕐 Schedule — 24hrs, every day</div>
+        <div class="aerobus-schedule">
+          <div class="schedule-row"><span>05:00 – 06:40</span><span>Every 10 min</span></div>
+          <div class="schedule-row highlight"><span>06:40 – 21:55</span><span>Every 5 min</span></div>
+          <div class="schedule-row"><span>21:55 – 00:35</span><span>Every 10 min</span></div>
+          <div class="schedule-row"><span>00:35 – 05:00</span><span>Every 20 min</span></div>
+        </div>
+        <div class="aerobus-schedule-title" style="margin-top:16px;">🛑 Stops</div>
+        <div class="aerobus-stops-inline">
+          <span class="astop">✈️ Terminal 1</span><span class="astop-arrow">→</span>
+          <span class="astop">Plaça Espanya</span><span class="astop-arrow">→</span>
+          <span class="astop">Gran Via – Borrell</span><span class="astop-arrow">→</span>
+          <span class="astop">Plaça Universitat</span><span class="astop-arrow">→</span>
+          <span class="astop">⭐ Plaça Catalunya</span>
+        </div>
+      </div>
+    </div>
+    <div class="aerobus-card">
+      <div class="aerobus-card-header a2"><span class="aerobus-badge">A2</span><span class="aerobus-card-title">Terminal 2</span></div>
+      <div class="aerobus-card-body">
+        <div class="aerobus-schedule-title">🕐 Schedule — 24hrs, every day</div>
+        <div class="aerobus-schedule">
+          <div class="schedule-row" style="visibility:hidden;"><span>–</span><span>–</span></div>
+          <div class="schedule-row highlight"><span>05:35 – 23:00</span><span>Every 10 min</span></div>
+          <div class="schedule-row"><span>23:00 – 05:35</span><span>Every 20 min</span></div>
+          <div class="schedule-row" style="visibility:hidden;"><span>–</span><span>–</span></div>
+        </div>
+        <div class="aerobus-schedule-title" style="margin-top:16px;">🛑 Stops</div>
+        <div class="aerobus-stops-inline">
+          <span class="astop">✈️ Terminal 2B</span><span class="astop-arrow">→</span>
+          <span class="astop">Terminal 2C</span><span class="astop-arrow">→</span>
+          <span class="astop">Plaça Espanya</span><span class="astop-arrow">→</span>
+          <span class="astop">Gran Via – Borrell</span><span class="astop-arrow">→</span>
+          <span class="astop">Plaça Universitat</span><span class="astop-arrow">→</span>
+          <span class="astop">⭐ Plaça Catalunya</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="things-to-know">
+    <div class="ttk-title">📋 Things to Know</div>
+    <div class="ttk-item">
+      <div class="ttk-icon">🔄</div>
+      <div>
+        <div class="ttk-item-title">Return journey — same stops, opposite direction</div>
+        <div class="ttk-item-desc">The return stops are the same but in reverse. The key thing: <strong>make sure you board the correct line for your terminal — A1 for Terminal 1, A2 for Terminal 2.</strong> Getting this wrong when you're heading to the airport is not a fun experience.</div>
+      </div>
+    </div>
+    <div class="ttk-item">
+      <div class="ttk-icon">💺</div>
+      <div>
+        <div class="ttk-item-title">Board at Plaça Catalunya for a better chance of a seat</div>
+        <div class="ttk-item-desc">If your hotel isn't near Plaça Espanya, board at Plaça Catalunya instead. The bus can get busy, and starting from the last stop gives you a much better chance of finding a seat.</div>
+      </div>
+    </div>
+    <div class="ttk-item">
+      <div class="ttk-icon">🎫</div>
+      <div>
+        <div class="ttk-item-title">Where to buy your ticket</div>
+        <div class="ttk-item-desc">You have three options:
+          <ul class="ttk-list">
+            <li>Self-service ticket machines at both end-of-line stops (airport and Plaça Catalunya)</li>
+            <li>Online in advance at <a href="https://aerobusbarcelona.es/?lang=en" target="_blank" rel="noopener">aerobusbarcelona.es</a></li>
+            <li>From the driver on board — cards accepted, but buying in advance speeds up boarding for everyone</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAXIS -->
+<div id="tab-taxis" class="tab-content">
+  <div class="section-header"><span class="section-icon">🚕</span><h2 class="section-title">Taxis — The Old-Fashioned Way</h2></div>
+  <p class="body-text">Street taxis in Barcelona are everywhere and totally straightforward. Just wave one down — if the light on the roof is <strong>green</strong>, it's free and it'll stop for you. They're reliable, easy, and in my experience they all take card payments without any fuss.</p>
+  <div class="insider-grid">
+    <div class="insider-card">
+      <div class="insider-card-title">🟢 The Light System</div>
+      <div class="insider-card-body"><strong>Green light</strong> — taxi is available, wave it down.<br><br><strong>Yellow light</strong> — occupied or off duty, keep looking.</div>
+    </div>
+    <div class="insider-card">
+      <div class="insider-card-title">📍 The 200m Stand Rule</div>
+      <div class="insider-card-body">If there is a taxi stand within 200 metres, drivers are required to use it rather than picking up from the street. Worth knowing so you're not waiting on the wrong corner.</div>
+    </div>
+  </div>
+  <h3 class="subhead">Typical Fare Guide</h3>
+  <p class="body-text">Approximate ranges — actual fares depend on traffic, time of day, and supplements (airport, night rate, luggage).</p>
+  <div class="price-cards">
+    <div class="price-card"><span class="price-card-icon">✈️</span><div class="price-card-route">Airport ↔ City Centre</div><div class="price-card-price">€35–€45</div><div class="price-card-note">Fixed airport supplement applies.</div></div>
+    <div class="price-card"><span class="price-card-icon">🚉</span><div class="price-card-route">Sants ↔ Eixample</div><div class="price-card-price">€12–€18</div><div class="price-card-note">Short cross-city hop, usually 10–15 min.</div></div>
+    <div class="price-card"><span class="price-card-icon">🏛️</span><div class="price-card-route">Plaça Catalunya ↔ Sagrada Família</div><div class="price-card-price">€10–€15</div><div class="price-card-note">Honestly, the metro is faster for this one.</div></div>
+  </div>
+  <h3 class="subhead">Prefer an App?</h3>
+  <p class="body-text">If you prefer to book ahead and know your price before you get in, Barcelona has all the major ride-hailing apps. It's worth having more than one downloaded — prices vary depending on demand, and a quick compare before you book never hurts.</p>
+  <div class="app-grid">
+    <div class="app-item"><span class="app-emoji">🔴</span><div class="app-name">FreeNow</div><div class="app-desc">Books licensed taxis via app. Best of both worlds.</div><a href="https://www.free-now.com/es/" target="_blank" rel="noopener" class="app-button freenow" aria-label="Open FreeNow app">Open App</a></div>
+    <div class="app-item"><span class="app-emoji">🟣</span><div class="app-name">Cabify</div><div class="app-desc">Popular locally, reliable drivers, competitive pricing.</div><a href="https://cabify.com/es" target="_blank" rel="noopener" class="app-button cabify" aria-label="Open Cabify app">Open App</a></div>
+    <div class="app-item"><span class="app-emoji">⚫️</span><div class="app-name">Uber</div><div class="app-desc">Widely available, familiar interface.</div><a href="https://www.uber.com/es/en/" target="_blank" rel="noopener" class="app-button uber" aria-label="Open Uber app">Open App</a></div>
+    <div class="app-item"><span class="app-emoji">🟢</span><div class="app-name">Bolt</div><div class="app-desc">Often the cheapest — worth checking first.</div><a href="https://bolt.eu/en-es/" target="_blank" rel="noopener" class="app-button bolt" aria-label="Open Bolt app">Open App</a></div>
+  </div>
+  <div class="local-tip">
+    <span class="local-tip-icon">💡</span>
+    <div>
+      <div class="local-tip-label">Local Tip</div>
+      <div class="local-tip-text">During peak hours or events, surge pricing on apps can push fares above regular taxi rates. If that happens, a street taxi with the meter running is often the better deal.</div>
+    </div>
+  </div>
+</div>
+
+<!-- BIKES -->
+<div id="tab-bikes" class="tab-content">
+  <div class="section-header"><span class="section-icon">🚲</span><h2 class="section-title">Bikes & Scooters</h2></div>
+  <p class="body-text">Barcelona is trading engines for pedals. The city now has over <strong>2,000 km of cycling routes</strong> and <strong>263 km of dedicated bike lanes</strong> — and the network keeps growing. Drivers are genuinely used to sharing the road with cyclists, and on most routes a bike is honestly the fastest way to get from A to B. No traffic, no parking, no waiting.</p>
+  <div class="bike-map-card">
+    <img src="bike-map-cover.jpg" alt="Barcelona bike lane map preview" class="bike-map-cover">
+    <div class="bike-map-overlay">
+      <div class="bike-map-title">Barcelona Cycling Network</div>
+      <div class="bike-map-sub">263 km of dedicated lanes — updated April 2026</div>
+      <a href="https://geoportal.barcelona.cat/planolbcn/en/guia/act/bike-lane-K023/zoom/1/position/430981,4582969/" target="_blank" rel="noopener" class="bike-map-btn">🗺️ Explore Interactive Bike Map</a>
+    </div>
+  </div>
+  <div class="warning-box"><p><strong>Bicing is for residents only.</strong> The city's public bike-share system requires a Spanish NIE (resident ID) to register. If you're visiting, use the rental apps below instead.</p></div>
+  <h3 class="subhead">Bike Rental Apps</h3>
+  <div class="info-cards">
+    <div class="info-card"><div class="info-card-title">🍋 Lime</div><div class="info-card-body">Electric bikes and scooters across the city. Unlock via app, ride, leave it when done.</div></div>
+    <div class="info-card"><div class="info-card-title">🫏 Donkey Republic</div><div class="info-card-body">Classic bike rental by the hour or day. Great for longer explorations at your own pace.</div></div>
+  </div>
+  <h3 class="subhead">Scooter Apps</h3>
+  <div class="info-cards">
+    <div class="info-card"><div class="info-card-title">🛵 Cooltra</div><div class="info-card-body">One of the most established electric scooter services in Barcelona.</div></div>
+    <div class="info-card"><div class="info-card-title">⚡ Yego</div><div class="info-card-body">Electric mopeds, easy to find across the city centre.</div></div>
+  </div>
+  <div class="local-tip">
+    <span class="local-tip-icon">🔒</span>
+    <div>
+      <div class="local-tip-label">Parking Rules — Read This</div>
+      <div class="local-tip-text">Private and rental bikes must be locked to metal <strong>"U" anchor points</strong> only. Locking to lampposts, trees, or railings results in fines and your bike being impounded. The city is strict about this — don't learn it the expensive way.</div>
+    </div>
+  </div>
+  <div class="local-tip">
+    <span class="local-tip-icon">😄</span>
+    <div>
+      <div class="local-tip-label">One More Thing</div>
+      <div class="local-tip-text">Stay sober. The city is bike-friendly, not miracle-friendly.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MISTAKES -->
+<div id="tab-mistakes" class="tab-content">
+  <div class="section-header"><span class="section-icon">⚠️</span><h2 class="section-title">Common Mistakes to Avoid</h2></div>
+  <p class="body-text">These are the things I see visitors get wrong most often. All easily avoided once you know.</p>
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">✈️ Buying the wrong airport ticket</span><span class="accordion-icon">+</span></button>
+      <div class="accordion-body">The T-Casual does <strong>not</strong> cover the L9 Sud metro line to the airport. Save yourself the queue — buy a Hola BCN, T-Dia, or T-Mes if you're travelling by metro, or take the Aerobus which has its own separate ticket.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🚇 Not tapping in at every interchange</span><span class="accordion-icon">+</span></button>
+      <div class="accordion-body">Every time you change transport mode you must tap your card again. The system tracks your 75-minute window from your first tap — forgetting to tap on the second leg means you'll be charged a second journey, or caught without a valid ticket.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🚕 The 200m taxi stand rule</span><span class="accordion-icon">+</span></button>
+      <div class="accordion-body">Barcelona taxis are required to pick up from official stands if one is within 200 metres. If you're trying to hail a cab and there's a stand nearby, the driver may refuse — and they're legally entitled to. Find the nearest stand on Google Maps or use a ride-hailing app instead.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🛵 Getting on the wrong Aerobus</span><span class="accordion-icon">+</span></button>
+      <div class="accordion-body">A1 goes to Terminal 1, A2 goes to Terminal 2. Check your terminal before you travel — they are in completely different parts of the airport. Your boarding pass will show T1 or T2.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🚲 Locking your bike to a lamppost</span><span class="accordion-icon">+</span></button>
+      <div class="accordion-body">Bikes locked to lampposts, trees, railings, or anything that isn't an official metal U-anchor point will be removed and impounded. Retrieving an impounded bike involves a fine and a trip to the pound — not the best way to spend an afternoon.</div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🚗 Renting a car</span><span class="accordion-icon">+</span></button>
+      <div class="accordion-body">You do not need a car in Barcelona. The city is compact, beautifully connected, and parking is both expensive and scarce. The ZBE low emission zone also means many rental cars trigger automatic fines in the city centre. Save your money and your sanity.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><img src="logo.png" alt="Your Local Barcelona" /></div>
+    <div class="footer-links">
+      <a href="getting-around.html">Getting Around</a>
+      <a href="attractions.html">Attractions</a>
+      <a href="work-with-me.html">Work With Me</a>
+      <a href="about.html" class="footer-about">About Me →</a>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <span class="footer-tagline">Honest advice. No algorithms.</span>
+    <span class="footer-copy">© 2025 Your Local Barcelona</span>
+  </div>
+</footer>
+
+<script>
+  function showTab(e, id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    e.currentTarget.classList.add('active');
+    if (id === 'transport') resetSubTabs();
+  }
+  function showSubTab(e, id) {
+    document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sub-' + id).classList.add('active');
+    e.currentTarget.classList.add('active');
+  }
+  function toggleMapVault(e, id) {
+    document.querySelectorAll('.map-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.map-toggle-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('map-' + id).classList.add('active');
+    e.currentTarget.classList.add('active');
+  }
+  function resetSubTabs() {
+    document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+    const first = document.getElementById('sub-overview');
+    if (first) first.classList.add('active');
+    const firstBtn = document.querySelector('.sub-tab-btn');
+    if (firstBtn) firstBtn.classList.add('active');
+  }
+  function toggleAccordion(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.accordion-btn').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+    if (!isOpen) { btn.classList.add('open'); body.classList.add('open'); }
+  }
+</script>
+</body>
+</html>
