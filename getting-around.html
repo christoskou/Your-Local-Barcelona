@@ -219,6 +219,11 @@
     .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
 
     /* MOBILE */
+    /* Section photo banner */
+    .section-photo { width: 100%; border-radius: 8px; overflow: hidden; margin: 28px 0; position: relative; }
+    .section-photo img { width: 100%; height: 380px; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .section-photo:hover img { transform: scale(1.02); }
+    .section-photo-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px 18px; background: linear-gradient(to top, rgba(28,26,23,0.7), transparent); font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.75); }
     @media (max-width: 768px) {
       nav { padding: 12px 16px; }
       .nav-divider { margin: 0 12px; }
@@ -240,6 +245,25 @@
       .bike-map-cover { min-height: 300px; }
       .footer-inner { flex-direction: column; gap: 20px; }
       .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+
+    /* HAMBURGER NAV */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; z-index: 1000; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 800; background: var(--cream); border-bottom: 1px solid var(--sand); padding: 100px 32px 32px; flex-direction: column; gap: 8px; transform: translateY(-100%); transition: transform 0.35s ease; }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a { font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--sand); display: block; transition: color 0.2s; }
+    .mobile-menu a:hover { color: var(--terracotta); }
+    .mobile-menu a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 14px 20px; border-radius: 2px; border: none; text-align: center; margin-top: 8px; }
+    .mobile-menu a.nav-cta:hover { background: var(--ink); }
+    @media (max-width: 860px) {
+      .nav-right { display: none; }
+      .nav-divider { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
     }
   </style>
   <!-- Google Analytics -->
@@ -263,7 +287,32 @@
       <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
     </ul>
   </div>
-</nav>
+      <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="getting-around.html">Getting Around</a>
+    <a href="attractions.html">Attractions</a>
+    <a href="work-with-me.html" class="nav-cta">Work With Me</a>
+  </div>
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('hamburger-btn');
+      menu.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+    // Close menu when a link is clicked
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('open');
+        document.getElementById('hamburger-btn').classList.remove('open');
+      });
+    });
+  </script>
 
 <div class="page-hero">
   <p class="page-hero-eyebrow">The Local's Guide</p>
@@ -285,12 +334,17 @@
   <div class="section-header"><span class="section-icon">🚶</span><h2 class="section-title">Walking — The Best Way to Feel the City</h2></div>
   <p class="body-text">Honestly? Barcelona was made to be walked. You might clock up kilometres without even realising it, because the city just pulls you forward. The buildings never get tall enough to block the sun, the streets are lined with trees, and every corner has something worth stopping for.</p>
   <p class="body-text">A walk from <strong>Plaça Espanya to the Sagrada Família</strong>, for example, is just beautiful from start to finish. And if you need a breather, there are drinking fountains dotted all over the city where you can stop, cool down, and refill your bottle — because yes, bring a water bottle. And if you're visiting in summer, a pocket fan is not a bad idea either.</p>
-  <p class="body-text">The old city neighbourhoods — <strong>El Raval</strong>, <strong>El Gòtic</strong>, and <strong>El Born</strong> — are almost entirely pedestrian. Cars only sneak through on a handful of main roads. Same goes for <strong>Barceloneta</strong>, with its narrow winding streets that really don't lend themselves to anything with four wheels.</p>
+  <p class="body-text">The old city neighbourhoods — <strong> Raval</strong>, <strong> Gòtic</strong>, and <strong> Born</strong> are almost entirely pedestrian. Cars only sneak through on a handful of roads. Same goes for <strong>Barceloneta</strong>, with its narrow winding streets that really do not lend themselves to anything with four wheels.</p>
+  <div class="section-photo">
+    <img src="assets/images/Superilla_Consell.webp" alt="A Superilla pedestrian street in Barcelona, tree lined, car free, alive with people" loading="lazy">
+    <div class="section-photo-caption">A Superilla street in the Eixample district</div>
+  </div>
+
   <div class="local-tip">
     <span class="local-tip-icon">💡</span>
     <div>
       <div class="local-tip-label">Local Tip — Superilles</div>
-      <div class="local-tip-text">The city has been rolling out its <strong>Superilles (Superblocks)</strong> project — clusters of nine city blocks where the streets in between are being pedestrianised. You'll notice them as you explore: people spilling out onto the street, kids playing, neighbours chatting. It's one of those things that makes you feel like a local just by walking through it.</div>
+      <div class="local-tip-text">The city has been rolling out its <strong>Superilles (Superblocks)</strong> project which are clusters of nine city blocks where the streets in between are being pedestrianised. You will notice them as you explore: people spilling out onto the street, kids playing, neighbours chatting. It is one of those things that makes you feel like a local just by walking through them.</div>
     </div>
   </div>
 </div>
@@ -464,7 +518,7 @@
 <!-- TAXIS -->
 <div id="tab-taxis" class="tab-content">
   <div class="section-header"><span class="section-icon">🚕</span><h2 class="section-title">Taxis — The Old-Fashioned Way</h2></div>
-  <p class="body-text">Street taxis in Barcelona are everywhere and totally straightforward. Just wave one down — if the light on the roof is <strong>green</strong>, it's free and it'll stop for you. They're reliable, easy, and in my experience they all take card payments without any fuss.</p>
+  <p class="body-text">Street taxis in Barcelona are everywhere and totally straightforward. Just wave one down. If the light on the roof is <strong>green</strong>, it's free and it shall stop for you. They are reliable, easy, and in my experience they all take card payments without any fuss.</p>
   <div class="insider-grid">
     <div class="insider-card">
       <div class="insider-card-title">🟢 The Light System</div>
@@ -476,14 +530,14 @@
     </div>
   </div>
   <h3 class="subhead">Typical Fare Guide</h3>
-  <p class="body-text">Approximate ranges — actual fares depend on traffic, time of day, and supplements (airport, night rate, luggage).</p>
+  <p class="body-text">Approximate ranges; actual fares depend on traffic, time of day, and supplements (airport, night rate, luggage).</p>
   <div class="price-cards">
     <div class="price-card"><span class="price-card-icon">✈️</span><div class="price-card-route">Airport ↔ City Centre</div><div class="price-card-price">€35–€45</div><div class="price-card-note">Fixed airport supplement applies.</div></div>
     <div class="price-card"><span class="price-card-icon">🚉</span><div class="price-card-route">Sants ↔ Eixample</div><div class="price-card-price">€12–€18</div><div class="price-card-note">Short cross-city hop, usually 10–15 min.</div></div>
     <div class="price-card"><span class="price-card-icon">🏛️</span><div class="price-card-route">Plaça Catalunya ↔ Sagrada Família</div><div class="price-card-price">€10–€15</div><div class="price-card-note">Honestly, the metro is faster for this one.</div></div>
   </div>
   <h3 class="subhead">Prefer an App?</h3>
-  <p class="body-text">If you prefer to book ahead and know your price before you get in, Barcelona has all the major ride-hailing apps. It's worth having more than one downloaded — prices vary depending on demand, and a quick compare before you book never hurts.</p>
+  <p class="body-text">If you prefer to book ahead and know your price before you get in, Barcelona has all the major ride hailing apps. It is recommended having more than one downloaded as prices vary depending on demand, and a quick compare before you book never hurts.</p>
   <div class="app-grid">
     <div class="app-item"><span class="app-emoji">🔴</span><div class="app-name">FreeNow</div><div class="app-desc">Books licensed taxis via app. Best of both worlds.</div><a href="https://www.free-now.com/es/" target="_blank" rel="noopener" class="app-button freenow" aria-label="Open FreeNow app">Open App</a></div>
     <div class="app-item"><span class="app-emoji">🟣</span><div class="app-name">Cabify</div><div class="app-desc">Popular locally, reliable drivers, competitive pricing.</div><a href="https://cabify.com/es" target="_blank" rel="noopener" class="app-button cabify" aria-label="Open Cabify app">Open App</a></div>
@@ -502,7 +556,7 @@
 <!-- BIKES -->
 <div id="tab-bikes" class="tab-content">
   <div class="section-header"><span class="section-icon">🚲</span><h2 class="section-title">Bikes & Scooters</h2></div>
-  <p class="body-text">Barcelona is trading engines for pedals. The city now has over <strong>2,000 km of cycling routes</strong> and <strong>263 km of dedicated bike lanes</strong> — and the network keeps growing. Drivers are genuinely used to sharing the road with cyclists, and on most routes a bike is honestly the fastest way to get from A to B. No traffic, no parking, no waiting.</p>
+  <p class="body-text">Barcelona is trading engines for pedals. The city now has over <strong>2,000 km of cycling routes</strong> and <strong>263 km of dedicated bike lanes</strong> and the network keeps growing. Drivers are genuinely used to sharing the road with cyclists, and on most routes a bike is honestly the fastest way to get from A to B. No traffic, no parking, no waiting.</p>
   <div class="bike-map-card">
     <img src="bike-map-cover.jpg" alt="Barcelona bike lane map preview" class="bike-map-cover">
     <div class="bike-map-overlay">
@@ -533,7 +587,7 @@
     <span class="local-tip-icon">😄</span>
     <div>
       <div class="local-tip-label">One More Thing</div>
-      <div class="local-tip-text">Stay sober. The city is bike-friendly, not miracle-friendly.</div>
+      <div class="local-tip-text">Stay sober. The city is bike friendly, not miracle friendly.</div>
     </div>
   </div>
 </div>
