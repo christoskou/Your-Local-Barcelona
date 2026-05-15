@@ -67,6 +67,13 @@
     .section-note { font-size: 13px; line-height: 1.7; color: var(--ink-soft); max-width: 330px; }
 
     .landmark-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 12px); margin: 0 auto; }
+    .aside-box { background: var(--parchment); border: 1px solid var(--sand); border-radius: 6px; padding: 18px 22px; margin-top: 18px; }
+    .aside-box-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 8px; }
+    .aside-box p { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.75; margin: 0; }
+    .modal-list { margin: 10px 0 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .modal-list li { font-size: 15px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; padding-left: 18px; position: relative; }
+    .modal-list li::before { content: '—'; position: absolute; left: 0; color: var(--terracotta); font-weight: 400; }
     .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease; }
     .landmark-card:hover, .landmark-card:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 46px rgba(28,26,23,0.16); outline: none; }
     .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; }
@@ -149,6 +156,7 @@
       .section-wrap { padding: 52px 24px 62px; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
       .landmark-grid { grid-template-columns: 1fr; gap: 20px; }
+      .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: 1; max-width: 100%; margin: 0; }
       .card-image img { height: 210px; }
       .modal-backdrop { padding: 12px; align-items: flex-end; }
       .modal { max-height: 92vh; border-radius: 12px 12px 0 0; }
@@ -473,13 +481,15 @@
           "assets/images/landmarks/moco-3.webp"
         ],
         body: `
-          <p>The Moco is one of the newer additions to the Barcelona cultural scene and it's earned its place quickly. Contemporary art, street art, digital installations — but nothing like the hushed, slightly intimidating gallery experience you might be dreading. This place has energy. It's colourful, it's surprising, and it genuinely entertains.</p>
-          <p>It sits inside a <strong>16th-century palace in El Born</strong>, which sounds like it shouldn't work — ancient stone walls covered in modern and digital art — and yet somehow the contrast makes both things better.</p>
-          <p>Plan for around <strong>1.5 hours</strong>. The space is compact but well-curated, and that's honestly enough time to see everything properly without rushing. If traditional museums have ever felt a bit too stiff for your taste, this is your answer.</p>
+          <p>The Moco is one of the newer additions to the Barcelona cultural scene and it has earned its place quickly. Contemporary art, street art, digital installations — but nothing like the hushed, slightly intimidating gallery experience you might be dreading. This place has energy. It is colourful, it is surprising, and it genuinely entertains.</p>
+          <p>It sits inside a <strong>16th-century palace in El Born</strong>, which sounds like it should not work — ancient stone walls covered in modern and digital art — and yet somehow the contrast makes both things better.</p>
+          <h3>Visiting Practicalities</h3>
+          <p>Plan for around <strong>1.5 hours</strong>. The space is compact but well-curated, and that is honestly enough time to see everything properly without rushing. If traditional museums have ever felt a bit too stiff for your taste, this is your answer.</p>
+          <p>Current and upcoming exhibitions can be found at <a class="inline-link" href="https://www.mocomuseum.com/exhibitions/barcelona/" target="_blank" rel="noopener">mocomuseum.com</a> — worth checking before you go as the programme changes regularly.</p>
         `
       },
       picasso: {
-        title: "Picasso Museum — Not What You're Expecting (In the Best Way)",
+        title: "Picasso Museum — Not What You Are Expecting (In the Best Way)",
         url: "https://tickets.museupicassobcn.cat:4443/muslinkIV/index.jsp?nom_cache=PICASSO&property=PICASSO&lang=3",
         mapUrl: "https://maps.app.goo.gl/HqR1YLbRpTzbDx5Q8",
         gallery: [
@@ -488,10 +498,22 @@
           "assets/images/landmarks/picasso-3.webp"
         ],
         body: `
-          <p>Here's something most visitors get wrong: they arrive expecting Cubism, bold colour, and iconic masterpieces. What they find instead is something far more interesting — <strong>the story of how one of the greatest artists in history actually learned to paint.</strong></p>
-          <p>The museum holds over <strong>4,000 works</strong>, and the focus is almost entirely on Picasso's early years. School notebooks, traditional oil paintings, classical studies — you get to watch, piece by piece, as a technically brilliant teenager slowly starts to break every rule he was taught. It's a rare and genuinely fascinating thing to witness.</p>
-          <p>The building itself is worth the visit too — <strong>five connected Gothic palaces</strong> in the heart of El Born, with the kind of architecture that makes you stop mid-sentence to look up.</p>
-          <p style="background:var(--parchment);border-radius:4px;padding:12px 16px;font-size:13px;color:var(--ink-soft);margin-top:8px;"><strong>Just to set expectations:</strong> Guernica is in Madrid. It's not here. Worth knowing before you go looking for it.</p>
+          <p>Here is something most visitors get wrong: they arrive expecting Cubism, bold colour, and iconic masterpieces. What they find instead is something far more interesting — <strong>the story of how one of the greatest artists in history actually learned to paint.</strong></p>
+          <h3>The Story — Following the Artist's Evolution</h3>
+          <p>Picasso's first teacher was not a professor or an academy. It was his own father, who was an art professor himself. The early galleries show exactly how that classical foundation was built — and then, slowly and deliberately, dismantled. From student drawings to caricatures to ceramics, the collection traces a mind that was never content to stay still. You can watch the style shifting almost room by room, which is a rare and genuinely fascinating thing to witness.</p>
+          <h3>The Insider Angle</h3>
+          <p>The final rooms are where things get really interesting. This is where you start to see the first traces of Cubism emerging — the exact moment his work begins to fracture and reshape itself into the geometric forms the world would eventually recognise. It feels less like looking at art and more like watching someone have an idea in real time.</p>
+          <h3>Visiting Practicalities</h3>
+          <p>The building itself is worth the visit — <strong>five connected Gothic palaces</strong> in the heart of El Born, with the kind of architecture that makes you stop mid-sentence to look up. Plan for around <strong>1.5 to 2 hours</strong> to see everything properly.</p>
+          <ul class="modal-list">
+            <li><strong>Free lockers</strong> are available inside — leave your bags and move around freely.</li>
+            <li><strong>Audioguide</strong> can be purchased online as part of the ticket, or upon arrival for €5.</li>
+            <li><strong>Temporary exhibitions</strong> are listed at <a class="inline-link" href="https://museupicassobcn.cat/index.php/en/whats-on/exhibitions" target="_blank" rel="noopener">museupicassobcn.cat</a> — worth checking before you go.</li>
+          </ul>
+          <div class="aside-box">
+            <div class="aside-box-label">An Interesting Aside</div>
+            <p>One thing worth knowing before you arrive: <strong>Guernica is in Madrid.</strong> It lives at the Reina Sofía and it is not coming here anytime soon. Worth knowing before you spend the first twenty minutes looking for it.</p>
+          </div>
         `
       },
       palauguell: {
@@ -532,6 +554,10 @@
           <p>A few blocks up from Casa Batlló, La Pedrera ripples along the street like a wave frozen in stone. Where Casa Batlló is dreamlike and sensory, La Pedrera is for those who want to understand how Gaudí's genius actually worked in practice.</p>
           <p>You can walk through a beautifully preserved early 20th-century apartment, fully furnished, and get a real sense of what it meant to <em>live</em> inside one of his buildings. Then there's the attic, with its famous arch structure, and the rooftop — home to the iconic warrior chimney sculptures that look like they belong in a sci-fi film.</p>
           <p><strong>Weather note:</strong> the rooftop is exposed to the elements and can close if conditions are poor. Check the forecast before you book, or at least before you go. Tickets at <a class="inline-link" href="https://lapedrera.com" target="_blank" rel="noopener">the official La Pedrera site</a>.</p>
+          <div class="aside-box">
+            <div class="aside-box-label">An Interesting Aside</div>
+            <p>La Pedrera is a UNESCO World Heritage Site and one of the most visited buildings in Barcelona — which makes it all the more remarkable that one of its apartments is still privately inhabited today. The tenant, living quite literally inside one of the world's most famous landmarks, eventually wrote a book about what daily life actually looks like when thousands of tourists pass by your front door every single day. As you can imagine, it is quite the story.</p>
+          </div>
         `
       }
     };

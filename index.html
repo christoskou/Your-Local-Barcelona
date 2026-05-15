@@ -66,7 +66,7 @@
     .hero-scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, rgba(253,250,244,0.4), transparent); animation: scrollPulse 2s infinite; }
 
     /* CARDS */
-    .cards-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--sand); border-bottom: 1px solid var(--sand); }
+    .cards-strip { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; border-top: 1px solid var(--sand); border-bottom: 1px solid var(--sand); }
     .card { padding: 36px 32px; border-right: 1px solid var(--sand); background: var(--cream); text-decoration: none; display: block; transition: background 0.25s; position: relative; overflow: hidden; }
     .card:last-child { border-right: none; }
     .card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--terracotta); transition: width 0.4s; }
@@ -76,6 +76,14 @@
     .card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
     .card-desc { font-size: 13px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; margin-bottom: 18px; }
     .card-link { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); }
+
+    /* SAFETY CALLOUT */
+    .safety-callout { background: var(--ink); border-top: 1px solid rgba(253,250,244,0.08); }
+    .safety-callout-inner { max-width: 1060px; margin: 0 auto; padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+    .safety-callout-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 10px; }
+    .safety-callout-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--white); line-height: 1.2; }
+    .safety-callout-btn { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; padding: 13px 28px; background: var(--terracotta); color: var(--white); font-size: 12px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: background 0.2s; white-space: nowrap; }
+    .safety-callout-btn:hover { background: var(--terracotta-light); }
 
     /* BOTTOM */
     .bottom-section { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--sand); }
@@ -126,11 +134,13 @@
       .nav-divider { margin: 0 16px; }
       .nav-links { gap: 16px; }
       .hero-content { padding: 0 24px 56px; }
-      .cards-strip { grid-template-columns: 1fr; }
+      .cards-strip { grid-template-columns: 1fr 1fr; }
       .card { border-right: none; border-bottom: 1px solid var(--sand); }
+      .card:nth-child(odd) { border-right: 1px solid var(--sand); }
       .bottom-section { grid-template-columns: 1fr; }
       .about-panel { padding: 40px 28px; }
       .for-panel { padding: 40px 28px; }
+      .safety-callout-inner { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
       .footer-inner { flex-direction: column; gap: 20px; }
       .footer-logo img { height: 58px; width: 58px; }
       .footer-bottom { flex-direction: column; gap: 8px; }
@@ -228,12 +238,28 @@
       <p class="card-desc">Book direct, skip the queues, and stop overpaying third-party platforms.</p>
       <span class="card-link">Read the guide →</span>
     </a>
+    <a href="stay-safe.html" class="card">
+      <span class="card-icon">🛡️</span>
+      <div class="card-title">Stay Safe</div>
+      <p class="card-desc">What to watch out for, how to move around with confidence, and the habits that make a difference.</p>
+      <span class="card-link">Read the guide →</span>
+    </a>
     <a href="work-with-me.html" class="card">
       <span class="card-icon">🤝</span>
       <div class="card-title">Work With Me</div>
       <p class="card-desc">Trip planning, ticket booking, hotel negotiation — your local expert on the ground.</p>
       <span class="card-link">Get in touch →</span>
     </a>
+  </section>
+
+  <section class="safety-callout">
+    <div class="safety-callout-inner">
+      <div class="safety-callout-text">
+        <p class="safety-callout-tag">Before you go</p>
+        <h2 class="safety-callout-title">A few things worth knowing about staying safe in the city.</h2>
+      </div>
+      <a href="stay-safe.html" class="safety-callout-btn">Read the Safety Guide →</a>
+    </div>
   </section>
 
   <section class="bottom-section">
@@ -272,6 +298,7 @@
       <div class="footer-links">
         <a href="getting-around.html">Getting Around</a>
         <a href="attractions.html">Attractions</a>
+        <a href="stay-safe.html">Stay Safe</a>
         <a href="work-with-me.html">Work With Me</a>
         <a href="about.html" class="footer-about">About Me →</a>
       </div>

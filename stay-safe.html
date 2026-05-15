@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stay Safe — Your Local Barcelona</title>
+  <meta name="description" content="Practical safety advice for visiting Barcelona, from someone who lives here." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2WR2FY18P');
+  </script>
+  <style>
+    :root {
+      --terracotta: #C4602A;
+      --terracotta-light: #D97A45;
+      --cream: #F5EFE0;
+      --parchment: #EDE4CE;
+      --sand: #D9C9A8;
+      --ink: #1C1A17;
+      --ink-soft: #3D3830;
+      --tile-blue: #3A6B8A;
+      --white: #FDFAF4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
+    .nav-logo img { height: 64px; width: auto; display: block; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
+    .nav-right { display: flex; align-items: center; }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 8px 20px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .nav-links a.nav-cta::after { display: none; }
+    .nav-links a.nav-cta:hover { background: var(--ink); }
+
+    /* HAMBURGER */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; z-index: 1000; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 800; background: var(--cream); border-bottom: 1px solid var(--sand); padding: 100px 32px 32px; flex-direction: column; gap: 8px; transform: translateY(-100%); transition: transform 0.35s ease; }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a { font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--sand); display: block; transition: color 0.2s; }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--terracotta); }
+    @media (max-width: 860px) {
+      .nav-right { display: none; }
+      .nav-divider { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+    }
+
+    /* PAGE HERO */
+    .page-hero { margin-top: 92px; background: var(--ink); padding: 72px 48px 62px; }
+    .page-hero-inner { max-width: 820px; margin: 0 auto; }
+    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 18px; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 76px); font-weight: 300; line-height: 1.04; color: var(--white); margin-bottom: 22px; }
+    .page-title em { color: var(--sand); font-style: italic; }
+    .page-intro { font-size: 16px; font-weight: 300; color: rgba(253,250,244,0.72); line-height: 1.82; }
+
+    /* CONTENT */
+    .content-wrap { max-width: 820px; margin: 0 auto; padding: 72px 40px 86px; }
+
+    .section-block { margin-bottom: 64px; padding-bottom: 64px; border-bottom: 1px solid var(--sand); }
+    .section-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .section-icon-title { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .section-emoji { font-size: 32px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 42px); font-weight: 300; color: var(--ink); line-height: 1.1; }
+    .body-text { font-size: 15px; font-weight: 300; color: var(--ink-soft); line-height: 1.88; margin-bottom: 20px; }
+    .body-text:last-child { margin-bottom: 0; }
+    .body-text strong { font-weight: 500; color: var(--ink); }
+
+    .scenario-block { background: var(--parchment); border-left: 3px solid var(--terracotta); border-radius: 0 4px 4px 0; padding: 22px 26px; margin: 24px 0; }
+    .scenario-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 10px; }
+    .scenario-text { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.78; }
+
+    .local-tip { background: var(--ink); border-radius: 4px; padding: 24px 28px; margin: 28px 0; display: flex; gap: 16px; align-items: flex-start; }
+    .local-tip-icon { font-size: 22px; flex-shrink: 0; }
+    .local-tip-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 6px; }
+    .local-tip-text { font-size: 14px; font-weight: 300; color: #FFFFFF; line-height: 1.75; }
+    .local-tip-text strong { font-weight: 500; color: #FFFFFF; }
+
+    .habits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; }
+    .habit-card { background: var(--parchment); border: 1px solid var(--sand); border-radius: 4px; padding: 22px; }
+    .habit-card-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .habit-card-body { font-size: 13px; font-weight: 300; color: var(--ink-soft); line-height: 1.7; }
+
+    .emergency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+    .emergency-card { background: var(--ink); border-radius: 4px; padding: 22px; text-align: center; }
+    .emergency-number { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 600; color: var(--terracotta-light); margin-bottom: 6px; }
+    .emergency-label { font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.7); }
+
+    /* FOOTER */
+    footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(253,250,244,0.08); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .footer-logo img { height: 40px; width: auto; filter: brightness(0) invert(1); }
+    .footer-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .footer-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--terracotta); }
+    .footer-links a.footer-about { color: rgba(253,250,244,0.8); border: 1px solid rgba(253,250,244,0.2); padding: 6px 16px; border-radius: 2px; }
+    .footer-links a.footer-about:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .footer-divider { height: 1px; background: rgba(253,250,244,0.08); margin-bottom: 20px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
+    .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
+
+    @media (max-width: 768px) {
+      nav { padding: 12px 16px; }
+      .nav-logo img { height: 52px; }
+      .page-hero { margin-top: 77px; padding: 54px 24px 46px; }
+      .content-wrap { padding: 48px 24px 62px; }
+      .habits-grid { grid-template-columns: 1fr; }
+      .emergency-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 20px; }
+      .footer-links { justify-content: center; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
+    <div class="nav-right">
+      <div class="nav-divider"></div>
+      <ul class="nav-links">
+        <li><a href="getting-around.html">Getting Around</a></li>
+        <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="stay-safe.html" class="active">Stay Safe</a></li>
+        <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+    </div>
+    <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="getting-around.html">Getting Around</a>
+    <a href="attractions.html">Attractions</a>
+    <a href="work-with-me.html">Work With Me</a>
+  </div>
+
+  <header class="page-hero">
+    <div class="page-hero-inner">
+      <p class="eyebrow">Practical Advice From a Local</p>
+      <h1 class="page-title">Stay Safe<br><em>in the City</em></h1>
+      <p class="page-intro">Barcelona welcomes millions of visitors every year, and the overwhelming majority have a wonderful time without any issues. That said, a little awareness goes a long way. Here is what is worth knowing before you arrive.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="content-wrap">
+
+      <!-- PICKPOCKETING -->
+      <div class="section-block">
+        <div class="section-icon-title">
+          <span class="section-emoji">👁️</span>
+          <h2 class="section-title">Staying Alert in the City</h2>
+        </div>
+        <p class="body-text">Pickpocketing is a reality in Barcelona, particularly in the busiest tourist areas. It tends to happen quickly and quietly, and most people do not realise anything is missing until much later. The good news is that awareness alone makes you a much harder target.</p>
+
+        <div class="scenario-block">
+          <div class="scenario-label">Situation to Know</div>
+          <div class="scenario-text">If a stranger approaches you with an unusually friendly request — a game, a special handshake, or anything that involves getting physically close — be cautious. These situations are sometimes used as cover to reach into a pocket or lift a phone without you noticing. Trust your instincts. If something feels off, it probably is.</div>
+        </div>
+
+        <div class="scenario-block">
+          <div class="scenario-label">At Metro Stations</div>
+          <div class="scenario-text">If someone offers to help you with your luggage without being asked, politely decline. While many people are genuinely kind, this is also a known distraction technique. It is always safer to handle your own bags, or ask official staff for assistance.</div>
+        </div>
+
+        <div class="local-tip">
+          <span class="local-tip-icon">💡</span>
+          <div>
+            <div class="local-tip-label">Local Rule</div>
+            <div class="local-tip-text">If anyone you do not know enters your personal space or starts a conversation out of nowhere, take a moment to check your belongings before they move away. It takes two seconds and it works.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAILY HABITS -->
+      <div class="section-block">
+        <div class="section-icon-title">
+          <span class="section-emoji">🎒</span>
+          <h2 class="section-title">Daily Habits Worth Adopting</h2>
+        </div>
+        <p class="body-text">None of these require much effort, but together they make a real difference.</p>
+
+        <div class="habits-grid">
+          <div class="habit-card">
+            <div class="habit-card-title">Keep Bags Closed</div>
+            <div class="habit-card-body">A bag worn across the front of your body in busy areas is a simple and effective deterrent. Always keep it zipped.</div>
+          </div>
+          <div class="habit-card">
+            <div class="habit-card-title">Leave the Cash Behind</div>
+            <div class="habit-card-body">Cards and mobile payments are accepted almost everywhere in Barcelona. Carry only what you need for the day.</div>
+          </div>
+          <div class="habit-card">
+            <div class="habit-card-title">Watch What You Display</div>
+            <div class="habit-card-body">Avoid displaying expensive jewellery, watches, or anything that draws unnecessary attention in crowded spaces.</div>
+          </div>
+          <div class="habit-card">
+            <div class="habit-card-title">Phone in Your Pocket</div>
+            <div class="habit-card-body">Phone snatching does happen, particularly at café terraces and on busy streets. Keep it in your pocket when not in use.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCOMMODATION -->
+      <div class="section-block">
+        <div class="section-icon-title">
+          <span class="section-emoji">🏨</span>
+          <h2 class="section-title">At Your Accommodation</h2>
+        </div>
+        <p class="body-text">Being careful with your valuables does not stop when you get back to your room. If your accommodation provides a safe, use it for your passport and any cash you are not taking out for the day.</p>
+        <p class="body-text">If you are staying in a shared rental or an apartment with common areas, be even more mindful. Keep your door locked when you are not in the room and never leave your wallet or valuables on a desk or nightstand where they can easily be seen. There have been reports of small amounts of money going missing from rooms — it is not common, but it happens.</p>
+      </div>
+
+      <!-- BEACH SAFETY -->
+      <div class="section-block">
+        <div class="section-icon-title">
+          <span class="section-emoji">🏖️</span>
+          <h2 class="section-title">Beach Safety</h2>
+        </div>
+        <p class="body-text">Barceloneta is one of the most visited urban beaches in Europe, which means it is also one of the busiest. Bag theft on the beach is common. The moment you fall asleep or go for a swim, anything left unattended is at risk. If you are going alone, either bring a waterproof pouch you can take into the water or leave valuables at your accommodation.</p>
+
+        <div class="local-tip">
+          <span class="local-tip-icon">🚩</span>
+          <div>
+            <div class="local-tip-label">Flag System</div>
+            <div class="local-tip-text"><strong>Green flag</strong> —> safe to swim. <strong>Yellow flag</strong> —> caution, conditions have changed. <strong>Red flag</strong> —> do not enter the water. The flags are there for a reason and the lifeguards take them seriously. When it is red, stay out.</div>
+          </div>
+        </div>
+
+        <p class="body-text">Rip currents are less talked about but real, particularly after storms or when the sea is rougher than usual. If you ever find yourself being pulled out, do not fight it directly. Swim parallel to the shore until you are out of the current, then swim back in at an angle.</p>
+      </div>
+
+      <!-- EMERGENCY NUMBERS -->
+      <div class="section-block">
+        <div class="section-icon-title">
+          <span class="section-emoji">📞</span>
+          <h2 class="section-title">Emergency Numbers</h2>
+        </div>
+        <p class="body-text">Save these before you travel. Hopefully you will never need them.</p>
+        <div class="emergency-grid">
+          <div class="emergency-card">
+            <div class="emergency-number">112</div>
+            <div class="emergency-label">All Emergencies</div>
+          </div>
+          <div class="emergency-card">
+            <div class="emergency-number">091</div>
+            <div class="emergency-label">National Police</div>
+          </div>
+          <div class="emergency-card">
+            <div class="emergency-number">061</div>
+            <div class="emergency-label">Medical Emergency</div>
+          </div>
+        </div>
+        <p class="body-text">112 works from any phone, including without a SIM card, and operators speak English. It covers police, ambulance, and fire services across all of Spain.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo"><img src="logo.png" alt="Your Local Barcelona" /></div>
+      <div class="footer-links">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="stay-safe.html">Stay Safe</a>
+        <a href="work-with-me.html">Work With Me</a>
+        <a href="about.html" class="footer-about">About Me →</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="footer-tagline">Honest advice. No algorithms.</span>
+      <span class="footer-copy">© 2025 Your Local Barcelona</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('hamburger-btn');
+      menu.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('open');
+        document.getElementById('hamburger-btn').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
