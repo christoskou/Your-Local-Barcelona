@@ -3,8 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Attractions — Your Local Barcelona</title>
-  <meta name="description" content="A local guide to Barcelona's must-see Gaudí landmarks and official booking strategy." />
+  <title>Barcelona Attractions Guide — Sagrada Família, Park Güell, Casa Batlló & More</title>
+  <meta name="description" content="How to book Sagrada Família, Park Güell, Casa Batlló and La Pedrera — official tickets, honest local tips, and no third-party markups. Written by a Barcelona resident." />
+  <link rel="canonical" href="https://yourlocal.barcelona/attractions.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Your Local Barcelona" />
+  <meta property="og:title" content="Barcelona Attractions Guide — Sagrada Família, Park Güell, Casa Batlló & More" />
+  <meta property="og:description" content="How to book Sagrada Família, Park Güell, Casa Batlló and La Pedrera — official tickets, honest local tips, and no third-party markups. Written by a Barcelona resident." />
+  <meta property="og:url" content="https://yourlocal.barcelona/attractions.html" />
+  <meta property="og:image" content="https://yourlocal.barcelona/logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Barcelona Attractions Guide — Sagrada Família, Park Güell, Casa Batlló & More" />
+  <meta name="twitter:description" content="How to book Sagrada Família, Park Güell, Casa Batlló and La Pedrera — official tickets, honest local tips, and no third-party markups. Written by a Barcelona resident." />
+  <meta name="twitter:image" content="https://yourlocal.barcelona/logo.png" />
+
+  <!-- Schema: Guide -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Barcelona Attractions Guide — Gaudí Landmarks & Museums",
+    "description": "A local resident's guide to booking Barcelona's top attractions without overpaying third-party platforms.",
+    "url": "https://yourlocal.barcelona/attractions.html",
+    "author": {
+      "@type": "Person",
+      "name": "Christos",
+      "url": "https://yourlocal.barcelona/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Your Local Barcelona",
+      "url": "https://yourlocal.barcelona"
+    },
+    "about": ["Sagrada Família", "Park Güell", "Casa Batlló", "La Pedrera", "Palau Güell", "Moco Museum", "Picasso Museum"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -142,6 +179,7 @@
       .mobile-watch-btn { display: inline-flex !important; }
     }
     .mobile-watch-btn { display: none; align-items: center; gap: 12px; margin-top: 24px; background: rgba(196,96,42,0.18); border: 1px solid rgba(196,96,42,0.6); border-radius: 4px; padding: 13px 20px; cursor: pointer; width: 100%; }
+    .mobile-watch-btn.force-hide { display: none !important; }
     .mobile-watch-btn-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--terracotta); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .mobile-watch-btn-icon svg { width: 14px; height: 14px; fill: white; margin-left: 3px; }
     .mobile-watch-btn-text { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(253,250,244,0.9); }
@@ -441,7 +479,7 @@
       },
       guell: {
         title: "Park Güell — More Than Just a View",
-        url: "https://parkguell.barcelona",
+        url: "https://parkguell.barcelona/en/buy-tickets",
         mapUrl: "https://maps.app.goo.gl/k1cXc7zQErs7bNSBA",
         tourUrl: "https://parkguell.barcelona/visitavirtual/",
         gallery: [
@@ -612,7 +650,12 @@
       document.getElementById('hero-title').innerHTML = h.title;
       document.getElementById('hero-intro').textContent = h.intro;
       document.getElementById('hero-video').style.display = h.showVideo ? '' : 'none';
-      document.getElementById('mobile-watch-btn').style.display = h.showVideo ? '' : 'none';
+      const mwb = document.getElementById('mobile-watch-btn');
+      if (h.showVideo) {
+        mwb.classList.remove('force-hide');
+      } else {
+        mwb.classList.add('force-hide');
+      }
     }
 
     function handleCardKey(event, key) {
