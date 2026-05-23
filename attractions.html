@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Barcelona Attractions Guide — Sagrada Família, Park Güell, Casa Batlló & More</title>
-  <meta name="description" content="How to book Sagrada Família, Park Güell, Casa Batlló and La Pedrera — official tickets, honest local tips, and no third-party markups. Written by a Barcelona resident." />
+  <meta name="description" content="How to book Sagrada Família, Park Güell, Casa Batlló, La Pedrera and more — plus the Picasso Museum, Fundació Joan Miró and Sant Pau. Official tickets, honest local tips, no third-party markups. Written by a Barcelona resident." />
   <link rel="canonical" href="https://yourlocal.barcelona/attractions.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 
@@ -40,7 +40,7 @@
       "name": "Your Local Barcelona",
       "url": "https://yourlocal.barcelona"
     },
-    "about": ["Sagrada Família", "Park Güell", "Casa Batlló", "La Pedrera", "Palau Güell", "Moco Museum", "Picasso Museum", "Hospital de la Santa Creu i Sant Pau"]
+    "about": ["Sagrada Família", "Park Güell", "Casa Batlló", "La Pedrera", "Palau Güell", "Moco Museum", "Picasso Museum", "Hospital de la Santa Creu i Sant Pau", "Fundació Joan Miró"]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,9 +112,9 @@
     .modal-list { margin: 10px 0 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .modal-list li { font-size: 15px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; padding-left: 18px; position: relative; }
     .modal-list li::before { content: '—'; position: absolute; left: 0; color: var(--terracotta); font-weight: 400; }
-    .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease; }
+    .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: visible; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease; }
     .landmark-card:hover, .landmark-card:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 46px rgba(28,26,23,0.16); outline: none; }
-    .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; }
+    .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; border-radius: 12px 12px 0 0; }
     .card-image img { width: 100%; height: 238px; display: block; object-fit: cover; transition: transform 0.34s ease; }
     .landmark-card:hover .card-image img, .landmark-card:focus-visible .card-image img { transform: scale(1.035); }
     .status-badge { position: absolute; bottom: 14px; right: 14px; background: var(--ink); color: var(--white); border-radius: 999px; padding: 7px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 8px 18px rgba(28,26,23,0.18); }
@@ -394,7 +394,7 @@
       <div id="attr-culture" class="attr-panel">
         <div class="section-heading">
           <h2>Culture & Museums</h2>
-          <p class="section-note">Two of El Born's best — next door to each other, perfect for the same afternoon.</p>
+          <p class="section-note">Cubism, Surrealism, and contemporary art.</p>
         </div>
         <div class="landmark-grid">
 
@@ -415,6 +415,16 @@
               <h3 class="card-title">Picasso Museum</h3>
               <p class="card-summary">Not what you're expecting — and that's exactly the point. Five Gothic palaces, 4,000 works, and the story of how a genius learned to break the rules.</p>
               <span class="strategy-link">Read before you go <span class="arrow">→</span></span>
+            </div>
+          </article>
+
+          <article class="landmark-card" role="button" tabindex="0" onclick="openModal('miro')" onkeydown="handleCardKey(event,'miro')">
+            <div class="status-badge">SURREALISM</div>
+            <div class="card-image"><img src="assets/images/landmarks/miro-0.webp" alt="Fundació Joan Miró Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+            <div class="card-body">
+              <h3 class="card-title">Fundació Joan Miró</h3>
+              <p class="card-summary">On the hill of Montjuïc, one of the founding figures of Surrealism asks what art is actually allowed to be. Give it two hours and it gives you quite a lot back.</p>
+              <span class="strategy-link">Art that breaks the rules <span class="arrow">→</span></span>
             </div>
           </article>
 
@@ -660,6 +670,33 @@
           </div>
         `
       },
+      miro: {
+        title: "Fundació Joan Miró — Art That Breaks Its Own Rules",
+        url: "https://www.fmirobcn.org/en/visit-us/tickets/",
+        mapUrl: "https://maps.app.goo.gl/AYH3VuiA54wLXyL46",
+        gallery: [
+          "assets/images/landmarks/miro-1.webp",
+          "assets/images/landmarks/miro-2.webp",
+          "assets/images/landmarks/miro-3.webp"
+        ],
+        body: `
+          <p>If you think you know what a painting is supposed to look like, Joan Miró would like a word.</p>
+          <p>The <strong>Fundació Joan Miró</strong> in Barcelona sits on the hill of Montjuïc and holds some of the most important work from one of the founding figures of Surrealism. It is not a large museum and it will not take up your whole day. Give it a couple of hours and it will give you quite a lot back.</p>
+          <h3>The Story</h3>
+          <p>Miró spent his career asking what art was actually allowed to be. One of the most interesting threads running through his work is what he himself described as the assassination of painting. Not a single piece, but an idea he kept returning to throughout his life. He took the most conventional formats imaginable, classic compositions, familiar structures, and dismantled them until they were unrecognisable. It sounds aggressive and in a way it is. But standing in front of the results, it is hard not to be pulled in.</p>
+          <p>Beyond the paintings, the sculptures and installations scattered through the museum add another dimension. Miró worked across formats his whole life and never seemed particularly attached to any one of them. The museum captures that quality well.</p>
+          <h3>The Insider Angle</h3>
+          <p>Do not rush past the building itself. The upper floor opens onto terraces with genuinely good views over the city, and the ground floor has a small outdoor patio where the skyline appears between the sculptures. It is one of those spots where you end up staying longer than you intended.</p>
+          <p>The cafeteria is worth knowing about before you go in, not after. The outdoor section is a tucked-away courtyard with sculptures dotted around it, easy to walk past without noticing. The indoor space is the better of the two. One side is entirely glass and surrounded by trees, so it feels less like a museum cafe and more like sitting in a quiet garden. Use it as a mid-visit stop rather than an afterthought at the end.</p>
+          <h3>Visiting Practicalities</h3>
+          <p>Allow around an hour, maybe a little more if you want to spend time on the terraces. It is a manageable size, which makes it a good choice for an afternoon rather than something that needs a full day blocked out.</p>
+          <p>Getting there is straightforward. Take the <strong>Funicular de Montjuïc</strong> from Paral·lel metro station: quick, easy, and it saves your legs for the walking you will do inside. On the way back, consider coming down through the Montjuïc gardens on foot. The nature trail down the hill is worth it if the weather is good, and it is a much nicer way to end the afternoon than retracing your steps to the funicular.</p>
+          <div class="aside-box">
+            <div class="aside-box-label">Worth Knowing — Lockers</div>
+            <p>Lockers are available inside. Bring a €1 coin — you need it to release the locker. You get it back when you are done.</p>
+          </div>
+        `
+      },
       pedrera: {
         title: "La Pedrera (Casa Milà) — The Architectural Deep-Dive",
         url: "https://lapedrera.com",
@@ -750,14 +787,14 @@
       },
       culture: {
         eyebrow: "Culture & Museums",
-        title: 'El Born,<br><em>beautifully curated.</em>',
-        intro: "Two of Barcelona's most rewarding museum experiences, side by side in one of the city's most atmospheric neighbourhoods. Whether you're drawn to the origins of a genius or the energy of contemporary art — El Born delivers both in an afternoon.",
+        title: 'Three museums<br><em>worth your time.</em>',
+        intro: "Picasso before he became Picasso. Miró taking apart everything painting was supposed to be. And MOCO, which manages to make contemporary art feel like it actually wants you there. Three very different experiences.",
         showVideo: false
       },
       gems: {
         eyebrow: "Hidden Gems",
         title: 'Beyond<br><em>the obvious.</em>',
-        intro: "Seven years of living here means I know which places most visitors walk straight past. These are the spots that don't make it onto the standard itinerary — and honestly, that's a large part of what makes them worth going to.",
+        intro: "Seven years of living here means I know which places most visitors walk straight past. These are the spots that don't make it onto the standard itinerary, that's a large part of what makes them worth going to.",
         showVideo: false
       }
     };
