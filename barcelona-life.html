@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barcelona Life — Film, Music & the 1992 Olympics</title>
+  <meta name="description" content="Barcelona through film, music and the 1992 Olympics. A local's guide to the culture, stories and places that shaped the city." />
+  <link rel="canonical" href="https://yourlocal.barcelona/barcelona-life.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Your Local Barcelona" />
+  <meta property="og:title" content="Barcelona Life — Film, Music & the 1992 Olympics" />
+  <meta property="og:description" content="Barcelona through film, music and the 1992 Olympics. A local's guide to the culture, stories and places that shaped the city." />
+  <meta property="og:url" content="https://yourlocal.barcelona/barcelona-life.html" />
+  <meta property="og:image" content="https://yourlocal.barcelona/logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Barcelona Life — Film, Music & the 1992 Olympics" />
+  <meta name="twitter:description" content="Barcelona through film, music and the 1992 Olympics. A local's guide to the culture, stories and places that shaped the city." />
+  <meta name="twitter:image" content="https://yourlocal.barcelona/logo.png" />
+
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Barcelona Life — Film, Music & the 1992 Olympics",
+    "description": "A local resident's guide to Barcelona through film, music, and the legacy of the 1992 Olympics.",
+    "url": "https://yourlocal.barcelona/barcelona-life.html",
+    "author": {
+      "@type": "Person",
+      "name": "Christos",
+      "url": "https://yourlocal.barcelona/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Your Local Barcelona",
+      "url": "https://yourlocal.barcelona"
+    },
+    "about": ["Barcelona films", "Barcelona music", "1992 Barcelona Olympics", "Barcelona culture"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --terracotta: #C4602A;
+      --terracotta-light: #D97A45;
+      --cream: #F5EFE0;
+      --parchment: #EDE4CE;
+      --sand: #D9C9A8;
+      --ink: #1C1A17;
+      --ink-soft: #3D3830;
+      --white: #FDFAF4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+    body.modal-open { overflow: hidden; }
+
+    /* ── NAV ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
+    .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
+    .nav-right { display: flex; align-items: center; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 8px 20px; border-radius: 2px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .nav-links a.nav-cta::after { display: none; }
+    .nav-links a.nav-cta:hover { background: var(--ink); }
+
+    /* ── HAMBURGER ── */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; z-index: 1000; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 800; background: var(--cream); border-bottom: 1px solid var(--sand); padding: 100px 32px 32px; flex-direction: column; gap: 8px; transform: translateY(-100%); transition: transform 0.35s ease; }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a { font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--sand); display: block; transition: color 0.2s; }
+    .mobile-menu a:hover { color: var(--terracotta); }
+    .mobile-menu a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 14px 20px; border-radius: 2px; border: none; text-align: center; margin-top: 8px; }
+    .mobile-menu a.nav-cta:hover { background: var(--ink); }
+
+    /* ── HERO ── */
+    .page-hero { margin-top: 110px; position: relative; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; }
+    .page-hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.48); }
+    .page-hero-inner { position: relative; z-index: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 64px 48px 60px; }
+    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 16px; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 7vw, 86px); font-weight: 300; line-height: 1.02; color: var(--white); margin-bottom: 18px; }
+    .page-title em { color: var(--sand); font-style: italic; }
+    .hero-intro { font-size: 16px; font-weight: 300; color: rgba(253,250,244,0.78); line-height: 1.8; max-width: 580px; }
+
+    /* ── MAIN LAYOUT ── */
+    main { background: var(--cream); }
+    .section-wrap { max-width: 1060px; margin: 0 auto; padding: 72px 40px 86px; }
+
+    /* ── TABS ── */
+    .attr-tabs { display: flex; gap: 8px; margin-bottom: 40px; border-bottom: 1px solid var(--sand); padding-bottom: 0; flex-wrap: wrap; }
+    .attr-tab { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border: none; border-bottom: 2px solid transparent; background: none; color: var(--ink-soft); cursor: pointer; transition: all 0.2s; margin-bottom: -1px; }
+    .attr-tab:hover { color: var(--terracotta); }
+    .attr-tab.active { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+    .attr-tab.disabled { color: rgba(28,26,23,0.3); cursor: not-allowed; position: relative; }
+    .attr-tab.disabled:hover { color: rgba(28,26,23,0.3); }
+    .coming-soon-badge { display: inline-block; font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: var(--sand); color: var(--ink-soft); border-radius: 99px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+    .attr-panel { display: none; }
+    .attr-panel.active { display: block; }
+
+    /* ── FILTER + GRID LAYOUT ── */
+    .panel-layout { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
+
+    /* ── FILTER SIDEBAR ── */
+    .filter-sidebar { position: sticky; top: 130px; }
+    .filter-label { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 14px; }
+    .filter-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .filter-btn { width: 100%; text-align: left; background: none; border: none; padding: 10px 14px; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400; color: var(--ink-soft); cursor: pointer; transition: all 0.18s; border: 1px solid transparent; }
+    .filter-btn:hover { background: var(--parchment); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); font-weight: 500; }
+
+    /* ── CARD GRID ── */
+    .landmark-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 12px); margin: 0 auto; }
+    .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: visible; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease; }
+    .landmark-card:hover, .landmark-card:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 46px rgba(28,26,23,0.16); outline: none; }
+    .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; border-radius: 12px 12px 0 0; }
+    .card-image img { width: 100%; height: 238px; display: block; object-fit: cover; transition: transform 0.34s ease; }
+    .landmark-card:hover .card-image img, .landmark-card:focus-visible .card-image img { transform: scale(1.035); }
+    .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--ink); margin-bottom: 8px; line-height: 1.08; }
+    .card-summary { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; margin-bottom: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .strategy-link { margin-top: auto; align-self: flex-start; background: transparent; border: 0; color: var(--terracotta); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; cursor: pointer; padding: 6px 0 2px; }
+    .strategy-link .arrow { display: inline-block; transition: transform 0.22s ease; }
+    .landmark-card:hover .strategy-link .arrow, .landmark-card:focus-visible .strategy-link .arrow { transform: translateX(5px); }
+
+    /* ── CATEGORY BADGE ── */
+    .cat-badge { position: absolute; top: 14px; right: 14px; border-radius: 999px; padding: 7px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
+    .cat-badge.film    { background: #7B3F20; color: var(--white); }
+    .cat-badge.series  { background: #2B5EA7; color: var(--white); }
+    .cat-badge.music   { background: #2D6A4F; color: var(--white); }
+    .cat-badge.moment  { background: var(--ink); color: var(--white); }
+    .cat-badge.venue   { background: #5C3D8F; color: var(--white); }
+
+    /* ── COMING SOON CARD ── */
+    .coming-soon-card { background: var(--parchment); border: 2px dashed var(--sand); border-radius: 12px; padding: 60px 40px; text-align: center; }
+    .coming-soon-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--ink); margin-bottom: 12px; opacity: 0.5; }
+    .coming-soon-card p { font-size: 14px; color: var(--ink-soft); opacity: 0.5; }
+
+    /* ── MODALS ── */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(28,26,23,0.68); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-backdrop.active { display: flex; }
+    .modal { width: min(900px, 100%); max-height: min(88vh, 900px); overflow: hidden; background: var(--white); border-radius: 12px; box-shadow: 0 28px 80px rgba(0,0,0,0.34); display: flex; flex-direction: column; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 26px 30px 18px; border-bottom: 1px solid var(--sand); background: var(--parchment); }
+    .modal-header-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .modal-cat-badge { display: inline-block; border-radius: 999px; padding: 5px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .modal-cat-badge.film   { background: #7B3F20; color: var(--white); }
+    .modal-cat-badge.series { background: #2B5EA7; color: var(--white); }
+    .modal-cat-badge.music  { background: #2D6A4F; color: var(--white); }
+    .modal-cat-badge.moment { background: var(--ink); color: var(--white); }
+    .modal-cat-badge.venue  { background: #5C3D8F; color: var(--white); }
+    .modal-platform-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: rgba(28,26,23,0.08); color: var(--ink); border: 1px solid var(--sand); transition: all 0.2s; }
+    .modal-platform-badge:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
+    .modal-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 400; color: var(--ink); line-height: 1.05; }
+    .modal-close { width: 42px; height: 42px; border: 1px solid var(--sand); border-radius: 50%; background: var(--white); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; flex: 0 0 auto; transition: all 0.2s; }
+    .modal-close:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
+    .modal-body { padding: 0; overflow-y: auto; flex: 1; }
+
+    /* Video embed inside modal */
+    .modal-video { width: 100%; aspect-ratio: 16/9; background: #000; }
+    .modal-video iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* Location photo inside modal */
+    .modal-location-photo { width: 100%; max-height: 320px; object-fit: cover; display: block; }
+
+    /* Commentary block */
+    .modal-commentary { padding: 24px 30px; border-bottom: 1px solid var(--sand); }
+    .modal-commentary p { font-size: 15px; line-height: 1.85; color: var(--ink-soft); font-style: italic; }
+    .modal-commentary strong { font-weight: 600; color: var(--ink); font-style: normal; }
+
+    /* Description block */
+    .modal-description { padding: 24px 30px; }
+    .modal-description p { font-size: 15px; line-height: 1.82; color: var(--ink-soft); margin-bottom: 16px; }
+    .modal-description p:last-child { margin-bottom: 0; }
+    .modal-description strong { font-weight: 600; color: var(--ink); }
+    .modal-description h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--ink); margin: 22px 0 10px; }
+
+    /* Aside box */
+    .aside-box { background: var(--parchment); border: 1px solid var(--sand); border-radius: 6px; padding: 16px 20px; margin: 18px 30px; }
+    .aside-box-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 8px; }
+    .aside-box p { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.75; margin: 0; }
+    .aside-box a { color: var(--terracotta); text-decoration: none; border-bottom: 1px solid rgba(196,96,42,0.3); }
+
+    /* Modal footer */
+    .modal-footer { padding: 20px 30px 28px; border-top: 1px solid var(--sand); background: var(--white); display: flex; gap: 12px; flex-wrap: wrap; }
+    .modal-footer-btn { flex: 1; min-width: 120px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; border: 1px solid transparent; cursor: pointer; }
+    .modal-footer-btn.primary { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .modal-footer-btn.primary:hover { background: var(--terracotta); border-color: var(--terracotta); transform: translateY(-2px); }
+    .modal-footer-btn.secondary { background: var(--parchment); color: var(--ink); border-color: var(--sand); }
+    .modal-footer-btn.secondary:hover { border-color: var(--terracotta); color: var(--terracotta); transform: translateY(-2px); }
+    .modal-footer-btn[hidden] { display: none; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(253,250,244,0.08); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .footer-logo img { height: 72px; width: 72px; object-fit: contain; filter: brightness(0) invert(1); }
+    .footer-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .footer-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--terracotta); }
+    .footer-links a.footer-about { color: rgba(253,250,244,0.8); border: 1px solid rgba(253,250,244,0.2); padding: 6px 16px; border-radius: 2px; }
+    .footer-links a.footer-about:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .footer-divider { height: 1px; background: rgba(253,250,244,0.08); margin-bottom: 20px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
+    .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 860px) {
+      .nav-right { display: none; }
+      .nav-divider { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .panel-layout { grid-template-columns: 1fr; gap: 0; }
+      .filter-sidebar { position: static; margin-bottom: 28px; }
+      .filter-list { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 4px; }
+      .filter-btn { white-space: nowrap; flex-shrink: 0; width: auto; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 12px 16px; }
+      .nav-logo img { height: 62px; width: 62px; }
+      .page-hero { margin-top: 88px; min-height: 320px; }
+      .page-hero-inner { padding: 44px 24px 42px; }
+      .section-wrap { padding: 48px 20px 64px; }
+      .landmark-grid { grid-template-columns: 1fr; gap: 20px; }
+      .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: 1; max-width: 100%; margin: 0; }
+      .card-image img { height: 210px; }
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal { width: 100%; max-height: 94vh; border-radius: 16px 16px 0 0; }
+      .modal-header { padding: 20px 20px 14px; }
+      .modal-commentary { padding: 20px; }
+      .modal-description { padding: 20px; }
+      .aside-box { margin: 14px 20px; }
+      .modal-footer { padding: 16px 20px 24px; flex-direction: column; }
+      .footer-inner { flex-direction: column; gap: 20px; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2WR2FY18P');
+  </script>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
+    <div class="nav-right">
+      <div class="nav-divider"></div>
+      <ul class="nav-links">
+        <li><a href="getting-around.html">Getting Around</a></li>
+        <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="barcelona-life.html" class="active">Barcelona Life</a></li>
+        <li><a href="stay-safe.html">Stay Safe</a></li>
+        <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+    </div>
+    <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="getting-around.html">Getting Around</a>
+    <a href="attractions.html">Attractions</a>
+    <a href="barcelona-life.html">Barcelona Life</a>
+    <a href="stay-safe.html">Stay Safe</a>
+    <a href="work-with-me.html" class="nav-cta">Work With Me</a>
+  </div>
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('hamburger-btn');
+      menu.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('open');
+        document.getElementById('hamburger-btn').classList.remove('open');
+      });
+    });
+  </script>
+
+  <!-- ── HERO ── -->
+  <header class="page-hero">
+    <div class="page-hero-bg">
+      <img src="assets/images/barcelona-life-hero.webp" alt="Barcelona" onerror="this.parentElement.style.background='var(--ink)'">
+    </div>
+    <div class="page-hero-inner">
+      <p class="eyebrow">Barcelona Life</p>
+      <h1 class="page-title">The city<br><em>beyond the map.</em></h1>
+      <p class="hero-intro">Film, music, sport. The stories and places that shaped Barcelona — and why they're still worth knowing about.</p>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main>
+    <section class="section-wrap">
+
+      <!-- Tabs -->
+      <div class="attr-tabs" role="tablist">
+        <button class="attr-tab active" onclick="showLifeTab(event,'cultura')" role="tab">🎬 Barcelona Cultura</button>
+        <button class="attr-tab" onclick="showLifeTab(event,'olympics')" role="tab">🏅 The 1992 Olympics</button>
+        <button class="attr-tab disabled" disabled role="tab" aria-disabled="true">🛍 Shopping Guide <span class="coming-soon-badge">Coming Soon</span></button>
+      </div>
+
+      <!-- ══════════════════════════════════ -->
+      <!-- TAB 1 — BARCELONA CULTURA         -->
+      <!-- ══════════════════════════════════ -->
+      <div id="tab-cultura" class="attr-panel active">
+        <div class="panel-layout">
+
+          <!-- Filter sidebar -->
+          <aside class="filter-sidebar" aria-label="Filter by category">
+            <p class="filter-label">Filter by</p>
+            <ul class="filter-list" role="list">
+              <li><button class="filter-btn active" onclick="filterCultura('all', this)">All</button></li>
+              <li><button class="filter-btn" onclick="filterCultura('film', this)">🎬 Films</button></li>
+              <li><button class="filter-btn" onclick="filterCultura('series', this)">📺 Series</button></li>
+              <li><button class="filter-btn" onclick="filterCultura('music', this)">🎵 Music &amp; Artists</button></li>
+            </ul>
+          </aside>
+
+          <!-- Card grid -->
+          <div class="landmark-grid" id="cultura-grid">
+            <!-- Cards are injected here by JS from culturaItems -->
+            <!-- Example of final card structure when populated:
+
+            <article class="landmark-card" role="button" tabindex="0"
+              data-category="film"
+              onclick="openLifeModal('cultura','item-key')"
+              onkeydown="handleLifeCardKey(event,'cultura','item-key')">
+              <div class="cat-badge film">Film</div>
+              <div class="card-image">
+                <img src="assets/images/barcelona-life/..." alt="..." onerror="this.parentElement.style.background='#EDE4CE'">
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Title Here</h3>
+                <p class="card-summary">Two line summary.</p>
+                <span class="strategy-link">Watch now <span class="arrow">→</span></span>
+              </div>
+            </article>
+            -->
+
+            <!-- PLACEHOLDER — remove when first real card is added -->
+            <div style="grid-column:1/-1; text-align:center; padding: 80px 40px; color: var(--ink-soft); opacity:0.5;">
+              <p style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:300; margin-bottom:10px;">Coming soon.</p>
+              <p style="font-size:14px;">Content for Barcelona Cultura is being added shortly.</p>
+            </div>
+          </div>
+        </div>
+      </div><!-- end tab-cultura -->
+
+      <!-- ══════════════════════════════════ -->
+      <!-- TAB 2 — THE 1992 OLYMPICS         -->
+      <!-- ══════════════════════════════════ -->
+      <div id="tab-olympics" class="attr-panel">
+        <div class="panel-layout">
+
+          <!-- Filter sidebar -->
+          <aside class="filter-sidebar" aria-label="Filter by category">
+            <p class="filter-label">Filter by</p>
+            <ul class="filter-list" role="list">
+              <li><button class="filter-btn active" onclick="filterOlympics('all', this)">All</button></li>
+              <li><button class="filter-btn" onclick="filterOlympics('moment', this)">🏆 Notable Moments</button></li>
+              <li><button class="filter-btn" onclick="filterOlympics('venue', this)">📍 Venues</button></li>
+            </ul>
+          </aside>
+
+          <!-- Card grid -->
+          <div class="landmark-grid" id="olympics-grid">
+            <!-- Cards are injected here by JS from olympicsItems -->
+            <!-- Example of final card structure when populated:
+
+            <article class="landmark-card" role="button" tabindex="0"
+              data-category="moment"
+              onclick="openLifeModal('olympics','item-key')"
+              onkeydown="handleLifeCardKey(event,'olympics','item-key')">
+              <div class="cat-badge moment">Notable Moment</div>
+              <div class="card-image">
+                <img src="assets/images/barcelona-life/..." alt="..." onerror="this.parentElement.style.background='#EDE4CE'">
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Title Here</h3>
+                <p class="card-summary">Two line summary.</p>
+                <span class="strategy-link">Read more <span class="arrow">→</span></span>
+              </div>
+            </article>
+            -->
+
+            <!-- PLACEHOLDER — remove when first real card is added -->
+            <div style="grid-column:1/-1; text-align:center; padding: 80px 40px; color: var(--ink-soft); opacity:0.5;">
+              <p style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:300; margin-bottom:10px;">Coming soon.</p>
+              <p style="font-size:14px;">Content for the 1992 Olympics is being added shortly.</p>
+            </div>
+          </div>
+        </div>
+      </div><!-- end tab-olympics -->
+
+      <!-- ══════════════════════════════════ -->
+      <!-- TAB 3 — SHOPPING GUIDE (disabled) -->
+      <!-- ══════════════════════════════════ -->
+      <!-- No panel needed — tab is non-clickable -->
+
+    </section>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- MODAL — Barcelona Cultura                                  -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="modal-cultura" role="dialog" aria-modal="true" aria-labelledby="modal-cultura-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div style="flex:1; min-width:0;">
+          <div class="modal-header-meta">
+            <span class="modal-cat-badge" id="mc-cat-badge"></span>
+            <a class="modal-platform-badge" id="mc-platform-link" href="#" target="_blank" rel="noopener"></a>
+          </div>
+          <h2 class="modal-title" id="modal-cultura-title"></h2>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close" onclick="closeModal('modal-cultura')">×</button>
+      </div>
+      <div class="modal-body" id="modal-cultura-body">
+        <!-- YouTube embed -->
+        <div class="modal-video" id="mc-video-wrap">
+          <iframe id="mc-video-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen title="Trailer or music video"></iframe>
+        </div>
+        <!-- Personal commentary -->
+        <div class="modal-commentary">
+          <p id="mc-commentary"></p>
+        </div>
+        <!-- Location photo -->
+        <img class="modal-location-photo" id="mc-location-photo" src="" alt="" onerror="this.style.display='none'">
+        <!-- Description -->
+        <div class="modal-description" id="mc-description"></div>
+      </div>
+      <div class="modal-footer">
+        <a class="modal-footer-btn primary" id="mc-stream-btn" href="#" target="_blank" rel="noopener">▶ Watch / Listen Now</a>
+        <a class="modal-footer-btn secondary" id="mc-maps-btn" href="#" target="_blank" rel="noopener" hidden>⌖ Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- MODAL — 1992 Olympics                                      -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="modal-olympics" role="dialog" aria-modal="true" aria-labelledby="modal-olympics-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div style="flex:1; min-width:0;">
+          <div class="modal-header-meta">
+            <span class="modal-cat-badge" id="mo-cat-badge"></span>
+          </div>
+          <h2 class="modal-title" id="modal-olympics-title"></h2>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close" onclick="closeModal('modal-olympics')">×</button>
+      </div>
+      <div class="modal-body" id="modal-olympics-body">
+        <!-- Personal photo -->
+        <img class="modal-location-photo" id="mo-photo" src="" alt="" onerror="this.style.display='none'">
+        <!-- Description -->
+        <div class="modal-description" id="mo-description"></div>
+        <!-- YouTube embed (archive footage) — optional -->
+        <div class="modal-video" id="mo-video-wrap" style="display:none;">
+          <iframe id="mo-video-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen title="Archive footage"></iframe>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a class="modal-footer-btn secondary" id="mo-maps-btn" href="#" target="_blank" rel="noopener" hidden>⌖ Open in Google Maps</a>
+        <a class="modal-footer-btn secondary" id="mo-yt-btn" href="#" target="_blank" rel="noopener" hidden>▶ Watch on YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo"><img src="logo.png" alt="Your Local Barcelona" /></div>
+      <div class="footer-links">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="barcelona-life.html">Barcelona Life</a>
+        <a href="stay-safe.html">Stay Safe</a>
+        <a href="work-with-me.html">Work With Me</a>
+        <a href="about.html" class="footer-about">About Me →</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="footer-tagline">Honest advice. No algorithms.</span>
+      <span class="footer-copy">© 2025 Your Local Barcelona</span>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- DATA — Add your content here                            -->
+  <!--                                                          -->
+  <!-- culturaItems: Films, Series, Music                       -->
+  <!-- olympicsItems: Notable Moments, Venues                   -->
+  <!--                                                          -->
+  <!-- Each item key maps to a card + modal.                    -->
+  <!-- See commented examples in each object below.             -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <script>
+
+    /*
+    ──────────────────────────────────────────────
+    HOW TO ADD A CULTURA ENTRY
+    ──────────────────────────────────────────────
+    Copy the block below and fill in all fields.
+    category: 'film' | 'series' | 'music'
+    platform: 'Netflix' | 'Prime' | 'Spotify' | 'Disney+' etc.
+    platformUrl: direct link to the content
+    youtubeId: YouTube video ID for the trailer/music video
+    cardImage: path in assets/images/barcelona-life/
+    locationPhoto: personal photo of the BCN location
+    mapsUrl: Google Maps link (optional — set to '' to hide)
+    commentary: your 2-3 line personal take (shown in italic)
+    description: longer HTML body (optional extra detail)
+
+    Example:
+    'vicky-cristina': {
+      title: 'Vicky Cristina Barcelona',
+      category: 'film',
+      categoryLabel: 'Film',
+      platform: 'Prime Video',
+      platformUrl: 'https://www.amazon.com/...',
+      youtubeId: 'YOUTUBE_ID_HERE',
+      cardImage: 'assets/images/barcelona-life/vicky-cristina-0.webp',
+      cardSummary: 'Woody Allen's most Barcelonista film. Gaudy, romantic, a little chaotic — much like the city.',
+      cardCta: 'Watch the trailer',
+      locationPhoto: 'assets/images/barcelona-life/vicky-cristina-location.webp',
+      locationPhotoAlt: 'Park Güell, where the film was partly shot',
+      mapsUrl: 'https://maps.app.goo.gl/...',
+      commentary: 'I've walked past the Casa Milà a hundred times and I still think of this film. It's not a great film, but Barcelona has never looked more convincingly itself on camera.',
+      description: `<p>Woody Allen shot <em>Vicky Cristina Barcelona</em> on location across the city in 2007...</p>`
+    },
+    ──────────────────────────────────────────────
+    */
+
+    const culturaItems = {
+      // Add entries here
+    };
+
+    /*
+    ──────────────────────────────────────────────
+    HOW TO ADD AN OLYMPICS ENTRY
+    ──────────────────────────────────────────────
+    category: 'moment' | 'venue'
+    youtubeId: archive footage ID (optional — set to '' to hide)
+    mapsUrl: Google Maps link (optional for moments, recommended for venues)
+
+    Example:
+    'opening-ceremony': {
+      title: 'The Opening Ceremony',
+      category: 'moment',
+      categoryLabel: 'Notable Moment',
+      cardImage: 'assets/images/barcelona-life/92-opening-0.webp',
+      cardSummary: 'One archer, one arrow, and the whole world watching.',
+      cardCta: 'Read the story',
+      photo: 'assets/images/barcelona-life/92-opening-location.webp',
+      photoAlt: 'Estadi Olímpic de Montjuïc today',
+      mapsUrl: '',
+      youtubeId: 'YOUTUBE_ID_HERE',
+      description: `<p>The 1992 opening ceremony is still talked about...</p>`
+    },
+    ──────────────────────────────────────────────
+    */
+
+    const olympicsItems = {
+      // Add entries here
+    };
+
+
+    /* ────────────────────────────────────────── */
+    /* TAB SWITCHING                              */
+    /* ────────────────────────────────────────── */
+    function showLifeTab(e, id) {
+      document.querySelectorAll('.attr-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.attr-tab:not(.disabled)').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      e.currentTarget.classList.add('active');
+    }
+
+    /* ────────────────────────────────────────── */
+    /* FILTER — CULTURA                           */
+    /* ────────────────────────────────────────── */
+    function filterCultura(cat, btn) {
+      document.querySelectorAll('#tab-cultura .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#cultura-grid .landmark-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+      });
+      // Recentre lone card if needed
+      updateGridCenter('cultura-grid');
+    }
+
+    /* ────────────────────────────────────────── */
+    /* FILTER — OLYMPICS                          */
+    /* ────────────────────────────────────────── */
+    function filterOlympics(cat, btn) {
+      document.querySelectorAll('#tab-olympics .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#olympics-grid .landmark-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+      });
+      updateGridCenter('olympics-grid');
+    }
+
+    /* Re-evaluate the lone-card centering after filtering */
+    function updateGridCenter(gridId) {
+      const grid = document.getElementById(gridId);
+      const visible = [...grid.querySelectorAll('.landmark-card')].filter(c => c.style.display !== 'none');
+      grid.querySelectorAll('.landmark-card').forEach(c => c.classList.remove('lone-card'));
+      if (visible.length % 2 !== 0 && visible.length > 0) {
+        visible[visible.length - 1].classList.add('lone-card');
+      }
+    }
+
+    /* ────────────────────────────────────────── */
+    /* RENDER CARDS FROM DATA                     */
+    /* ────────────────────────────────────────── */
+    function renderCulturaCards() {
+      const grid = document.getElementById('cultura-grid');
+      const keys = Object.keys(culturaItems);
+      if (keys.length === 0) return; // Leave placeholder in place
+      grid.innerHTML = '';
+      keys.forEach(key => {
+        const item = culturaItems[key];
+        const card = document.createElement('article');
+        card.className = 'landmark-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.dataset.category = item.category;
+        card.onclick = () => openLifeModal('cultura', key);
+        card.onkeydown = (e) => handleLifeCardKey(e, 'cultura', key);
+        card.innerHTML = `
+          <div class="cat-badge ${item.category}">${item.categoryLabel}</div>
+          <div class="card-image"><img src="${item.cardImage}" alt="${item.title}" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-summary">${item.cardSummary}</p>
+            <span class="strategy-link">${item.cardCta} <span class="arrow">→</span></span>
+          </div>`;
+        grid.appendChild(card);
+      });
+      updateGridCenter('cultura-grid');
+    }
+
+    function renderOlympicsCards() {
+      const grid = document.getElementById('olympics-grid');
+      const keys = Object.keys(olympicsItems);
+      if (keys.length === 0) return;
+      grid.innerHTML = '';
+      keys.forEach(key => {
+        const item = olympicsItems[key];
+        const card = document.createElement('article');
+        card.className = 'landmark-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.dataset.category = item.category;
+        card.onclick = () => openLifeModal('olympics', key);
+        card.onkeydown = (e) => handleLifeCardKey(e, 'olympics', key);
+        card.innerHTML = `
+          <div class="cat-badge ${item.category}">${item.categoryLabel}</div>
+          <div class="card-image"><img src="${item.cardImage}" alt="${item.title}" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-summary">${item.cardSummary}</p>
+            <span class="strategy-link">${item.cardCta} <span class="arrow">→</span></span>
+          </div>`;
+        grid.appendChild(card);
+      });
+      updateGridCenter('olympics-grid');
+    }
+
+    /* ────────────────────────────────────────── */
+    /* OPEN MODAL                                 */
+    /* ────────────────────────────────────────── */
+    function openLifeModal(tab, key) {
+      if (tab === 'cultura') {
+        const item = culturaItems[key];
+        document.getElementById('modal-cultura-title').textContent = item.title;
+
+        const badge = document.getElementById('mc-cat-badge');
+        badge.textContent = item.categoryLabel;
+        badge.className = 'modal-cat-badge ' + item.category;
+
+        const platBadge = document.getElementById('mc-platform-link');
+        platBadge.textContent = item.platform;
+        platBadge.href = item.platformUrl;
+
+        // YouTube
+        const videoWrap = document.getElementById('mc-video-wrap');
+        const iframe = document.getElementById('mc-video-iframe');
+        if (item.youtubeId) {
+          iframe.src = 'https://www.youtube.com/embed/' + item.youtubeId;
+          videoWrap.style.display = '';
+        } else {
+          iframe.src = '';
+          videoWrap.style.display = 'none';
+        }
+
+        document.getElementById('mc-commentary').innerHTML = item.commentary;
+
+        const locPhoto = document.getElementById('mc-location-photo');
+        if (item.locationPhoto) {
+          locPhoto.src = item.locationPhoto;
+          locPhoto.alt = item.locationPhotoAlt || item.title;
+          locPhoto.style.display = '';
+        } else {
+          locPhoto.style.display = 'none';
+        }
+
+        document.getElementById('mc-description').innerHTML = item.description || '';
+
+        const streamBtn = document.getElementById('mc-stream-btn');
+        streamBtn.href = item.platformUrl;
+
+        const mapsBtn = document.getElementById('mc-maps-btn');
+        if (item.mapsUrl) {
+          mapsBtn.href = item.mapsUrl;
+          mapsBtn.hidden = false;
+        } else {
+          mapsBtn.hidden = true;
+        }
+
+        document.getElementById('modal-cultura').classList.add('active');
+
+      } else if (tab === 'olympics') {
+        const item = olympicsItems[key];
+        document.getElementById('modal-olympics-title').textContent = item.title;
+
+        const badge = document.getElementById('mo-cat-badge');
+        badge.textContent = item.categoryLabel;
+        badge.className = 'modal-cat-badge ' + item.category;
+
+        const photo = document.getElementById('mo-photo');
+        if (item.photo) {
+          photo.src = item.photo;
+          photo.alt = item.photoAlt || item.title;
+          photo.style.display = '';
+        } else {
+          photo.style.display = 'none';
+        }
+
+        document.getElementById('mo-description').innerHTML = item.description || '';
+
+        const videoWrap = document.getElementById('mo-video-wrap');
+        const iframe = document.getElementById('mo-video-iframe');
+        const ytBtn = document.getElementById('mo-yt-btn');
+        if (item.youtubeId) {
+          iframe.src = 'https://www.youtube.com/embed/' + item.youtubeId;
+          videoWrap.style.display = '';
+          ytBtn.href = 'https://www.youtube.com/watch?v=' + item.youtubeId;
+          ytBtn.hidden = false;
+        } else {
+          iframe.src = '';
+          videoWrap.style.display = 'none';
+          ytBtn.hidden = true;
+        }
+
+        const mapsBtn = document.getElementById('mo-maps-btn');
+        if (item.mapsUrl) {
+          mapsBtn.href = item.mapsUrl;
+          mapsBtn.hidden = false;
+        } else {
+          mapsBtn.hidden = true;
+        }
+
+        document.getElementById('modal-olympics').classList.add('active');
+      }
+
+      document.body.classList.add('modal-open');
+    }
+
+    /* ────────────────────────────────────────── */
+    /* CLOSE MODAL                                */
+    /* ────────────────────────────────────────── */
+    function closeModal(id) {
+      const backdrop = document.getElementById(id);
+      backdrop.classList.remove('active');
+      document.body.classList.remove('modal-open');
+      // Stop video on close
+      const iframe = backdrop.querySelector('iframe');
+      if (iframe) iframe.src = iframe.src;
+    }
+
+    // Close on backdrop click
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    // Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.active').forEach(b => closeModal(b.id));
+      }
+    });
+
+    /* ────────────────────────────────────────── */
+    /* KEYBOARD CARD NAVIGATION                   */
+    /* ────────────────────────────────────────── */
+    function handleLifeCardKey(e, tab, key) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLifeModal(tab, key);
+      }
+    }
+
+    /* ────────────────────────────────────────── */
+    /* INIT                                       */
+    /* ────────────────────────────────────────── */
+    renderCulturaCards();
+    renderOlympicsCards();
+
+  </script>
+</body>
+</html>
