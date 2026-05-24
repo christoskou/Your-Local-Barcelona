@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Barcelona Life — Film, Music & the 1992 Olympics</title>
-  <meta name="description" content="Barcelona through film, music and the 1992 Olympics. A local's guide to the culture, stories and places that shaped the city." />
+  <title>Barcelona Life — Film, Music & the 1992 Olympics | Your Local Barcelona</title>
+  <meta name="description" content="Barcelona through film, music and the 1992 Olympics. Derek Redmond, Freddie Mercury, the Dream Team — and the urban transformation that made Barcelona one of Europe's great cities. A local's guide." />
   <link rel="canonical" href="https://yourlocal.barcelona/barcelona-life.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 
@@ -12,15 +12,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Your Local Barcelona" />
   <meta property="og:title" content="Barcelona Life — Film, Music & the 1992 Olympics" />
-  <meta property="og:description" content="Barcelona through film, music and the 1992 Olympics. A local's guide to the culture, stories and places that shaped the city." />
+  <meta property="og:description" content="Barcelona through film, music and the 1992 Olympics. Derek Redmond, Freddie Mercury, the Dream Team — and the transformation that made the city what it is today." />
   <meta property="og:url" content="https://yourlocal.barcelona/barcelona-life.html" />
-  <meta property="og:image" content="https://yourlocal.barcelona/logo.png" />
+  <meta property="og:image" content="https://yourlocal.barcelona/assets/images/barcelona-life-hero.webp" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Barcelona Life — Film, Music & the 1992 Olympics" />
-  <meta name="twitter:description" content="Barcelona through film, music and the 1992 Olympics. A local's guide to the culture, stories and places that shaped the city." />
-  <meta name="twitter:image" content="https://yourlocal.barcelona/logo.png" />
+  <meta name="twitter:description" content="Barcelona through film, music and the 1992 Olympics. Derek Redmond, Freddie Mercury, the Dream Team — and the transformation that made the city what it is today." />
+  <meta name="twitter:image" content="https://yourlocal.barcelona/assets/images/barcelona-life-hero.webp" />
 
   <!-- Schema -->
   <script type="application/ld+json">
@@ -28,7 +28,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Barcelona Life — Film, Music & the 1992 Olympics",
-    "description": "A local resident's guide to Barcelona through film, music, and the legacy of the 1992 Olympics.",
+    "description": "A local resident's guide to Barcelona through film, music, and the legacy of the 1992 Summer Olympics — including Derek Redmond, Freddie Mercury and Montserrat Caballé, the Dream Team, and the city's urban transformation.",
     "url": "https://yourlocal.barcelona/barcelona-life.html",
     "author": {
       "@type": "Person",
@@ -40,7 +40,18 @@
       "name": "Your Local Barcelona",
       "url": "https://yourlocal.barcelona"
     },
-    "about": ["Barcelona films", "Barcelona music", "1992 Barcelona Olympics", "Barcelona culture"]
+    "about": [
+      "1992 Barcelona Olympics",
+      "1992 Summer Olympics",
+      "Derek Redmond",
+      "Freddie Mercury Barcelona",
+      "Montserrat Caballé",
+      "Barcelona urban transformation",
+      "Dream Team 1992",
+      "Barcelona films",
+      "Barcelona music",
+      "Barcelona culture guide"
+    ]
   }
   </script>
 
@@ -150,6 +161,31 @@
     .cat-badge.moment  { background: var(--ink); color: var(--white); }
     .cat-badge.venue   { background: #5C3D8F; color: var(--white); }
 
+    /* ── OLYMPICS EDITORIAL INTRO ── */
+    .olympics-intro { margin-bottom: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--sand); }
+    .olympics-intro h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 46px); font-weight: 300; color: var(--ink); line-height: 1.1; margin-bottom: 20px; }
+    .olympics-intro h2 em { font-style: italic; color: var(--terracotta); }
+    .olympics-intro p { font-size: 15px; line-height: 1.85; color: var(--ink-soft); margin-bottom: 16px; }
+    .olympics-intro p:last-child { margin-bottom: 0; }
+    .olympics-intro strong { font-weight: 600; color: var(--ink); }
+    .olympics-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 28px 0; }
+    .olympics-stat { background: var(--parchment); border: 1px solid var(--sand); border-radius: 8px; padding: 18px 20px; }
+    .olympics-stat-name { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 6px; }
+    .olympics-stat-text { font-size: 14px; line-height: 1.65; color: var(--ink-soft); font-weight: 300; }
+    .olympics-stat-text strong { color: var(--ink); font-weight: 500; }
+
+    /* ── NOTABLE MOMENTS VIDEO STRIP ── */
+    .moments-video-section { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--sand); }
+    .moments-video-section h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.5vw, 38px); font-weight: 300; color: var(--ink); margin-bottom: 8px; }
+    .moments-video-section .section-sub { font-size: 14px; color: var(--ink-soft); margin-bottom: 32px; line-height: 1.6; }
+    .video-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .video-strip-item {}
+    .video-strip-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 10px; }
+    .video-strip-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-bottom: 12px; line-height: 1.15; }
+    .video-strip-embed { border-radius: 10px; overflow: hidden; aspect-ratio: 16/9; background: var(--ink); box-shadow: 0 12px 36px rgba(28,26,23,0.18); }
+    .video-strip-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+    .video-strip-caption { font-size: 13px; color: var(--ink-soft); margin-top: 12px; line-height: 1.65; font-style: italic; }
+
     /* ── COMING SOON CARD ── */
     .coming-soon-card { background: var(--parchment); border: 2px dashed var(--sand); border-radius: 12px; padding: 60px 40px; text-align: center; }
     .coming-soon-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--ink); margin-bottom: 12px; opacity: 0.5; }
@@ -252,6 +288,9 @@
       .footer-inner { flex-direction: column; gap: 20px; }
       .footer-links { flex-wrap: wrap; justify-content: center; }
       .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .olympics-stats { grid-template-columns: 1fr; }
+      .video-strip { grid-template-columns: 1fr; gap: 40px; }
+      .moments-video-section { margin-top: 40px; padding-top: 32px; }
     }
   </style>
 
@@ -381,9 +420,38 @@
       <!-- TAB 2 — THE 1992 OLYMPICS         -->
       <!-- ══════════════════════════════════ -->
       <div id="tab-olympics" class="attr-panel">
-        <div class="panel-layout">
 
-          <!-- Filter sidebar -->
+        <!-- Editorial intro — full width, no sidebar -->
+        <div class="olympics-intro">
+          <h2>The Games that changed<br><em>everything.</em></h2>
+          <p>Before 1992, Barcelona was a serious industrial city. Important, but not somewhere most people put at the top of a travel list. The Olympics changed that — not just because the city hosted them, but because of what the city did to itself in the process of getting ready.</p>
+          <p>The transformation was physical. An entire seafront was rebuilt. Derelict industrial land became parks and public beaches. The ring roads that still carry most of the city's traffic were laid in this period. And Montjuïc — already historically significant — became the stage for one of the most memorable opening ceremonies in Olympic history.</p>
+          <p>What the Games left behind was not just infrastructure. They left Barcelona with a different sense of itself. The city had spent years in Franco's shadow, its language suppressed, its identity contested. Hosting the Olympics, in front of the entire world, with Catalan flags and Catalan spoken in the commentary, meant something beyond sport. Thirty years later, it still does.</p>
+
+          <div class="olympics-stats">
+            <div class="olympics-stat">
+              <div class="olympics-stat-name">The Anthem</div>
+              <div class="olympics-stat-text"><strong>Freddie Mercury & Montserrat Caballé</strong> recorded "Barcelona" in 1987. Mercury died in November 1991. The song played at the opening ceremony without him.</div>
+            </div>
+            <div class="olympics-stat">
+              <div class="olympics-stat-name">The Dream Team</div>
+              <div class="olympics-stat-text">The first Olympics to allow <strong>NBA professionals</strong>. Jordan, Johnson, Bird. They won every game by an average of 44 points. Nobody cared about the score.</div>
+            </div>
+            <div class="olympics-stat">
+              <div class="olympics-stat-name">Vitaly Scherbo</div>
+              <div class="olympics-stat-text">The Belarusian gymnast won <strong>six gold medals</strong> — four of them in a single day. Still the record for most golds at a single Games.</div>
+            </div>
+            <div class="olympics-stat">
+              <div class="olympics-stat-name">Fu Mingxia</div>
+              <div class="olympics-stat-text">Won gold in diving <strong>at 13 years old</strong>. The youngest Olympic diving champion in history. She won again in Atlanta four years later.</div>
+            </div>
+          </div>
+
+          <p>The long-term impact is hard to overstate. Tourism, international investment, the city's reputation as one of Europe's most liveable capitals — much of it traces back to those three weeks in the summer of 1992.</p>
+        </div>
+
+        <!-- Cards + sidebar -->
+        <div class="panel-layout">
           <aside class="filter-sidebar" aria-label="Filter by category">
             <p class="filter-label">Filter by</p>
             <ul class="filter-list" role="list">
@@ -393,34 +461,41 @@
             </ul>
           </aside>
 
-          <!-- Card grid -->
           <div class="landmark-grid" id="olympics-grid">
-            <!-- Cards are injected here by JS from olympicsItems -->
-            <!-- Example of final card structure when populated:
-
-            <article class="landmark-card" role="button" tabindex="0"
-              data-category="moment"
-              onclick="openLifeModal('olympics','item-key')"
-              onkeydown="handleLifeCardKey(event,'olympics','item-key')">
-              <div class="cat-badge moment">Notable Moment</div>
-              <div class="card-image">
-                <img src="assets/images/barcelona-life/..." alt="..." onerror="this.parentElement.style.background='#EDE4CE'">
-              </div>
-              <div class="card-body">
-                <h3 class="card-title">Title Here</h3>
-                <p class="card-summary">Two line summary.</p>
-                <span class="strategy-link">Read more <span class="arrow">→</span></span>
-              </div>
-            </article>
-            -->
-
-            <!-- PLACEHOLDER — remove when first real card is added -->
-            <div style="grid-column:1/-1; text-align:center; padding: 80px 40px; color: var(--ink-soft); opacity:0.5;">
-              <p style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:300; margin-bottom:10px;">Coming soon.</p>
-              <p style="font-size:14px;">Content for the 1992 Olympics is being added shortly.</p>
+            <!-- Placeholder removed once olympicsItems has entries -->
+            <div style="grid-column:1/-1; text-align:center; padding: 60px 40px; color: var(--ink-soft); opacity:0.5;">
+              <p style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; margin-bottom:10px;">Individual venue & moment cards coming soon.</p>
             </div>
           </div>
         </div>
+
+        <!-- Notable Moments Video Strip -->
+        <div class="moments-video-section" id="moments-video-section" data-category="moment">
+          <h3>Notable Moments — on camera.</h3>
+          <p class="section-sub">Some things are easier to understand when you watch them. These two clips are worth three minutes of your time.</p>
+          <div class="video-strip">
+
+            <div class="video-strip-item">
+              <div class="video-strip-label">Notable Moment</div>
+              <div class="video-strip-title">Derek Redmond — 400m Final</div>
+              <div class="video-strip-embed">
+                <iframe src="https://www.youtube.com/embed/t2G8KVzTwfw" title="Derek Redmond 1992 Olympics" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <p class="video-strip-caption">He tore his hamstring 250 metres from the finish. He didn't stop. His father came down from the stands, put his arm around him, and they crossed the line together. That's it. That's the whole story.</p>
+            </div>
+
+            <div class="video-strip-item">
+              <div class="video-strip-label">The Anthem</div>
+              <div class="video-strip-title">Barcelona — Freddie Mercury & Montserrat Caballé</div>
+              <div class="video-strip-embed">
+                <iframe src="https://www.youtube.com/embed/Y1fiOJDXA-E" title="Barcelona — Freddie Mercury and Montserrat Caballé" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <p class="video-strip-caption">Recorded five years before the Games. Freddie Mercury died eight months before the opening ceremony. The song played anyway. It still plays. Walk through the city on the right night and you'll hear it.</p>
+            </div>
+
+          </div>
+        </div>
+
       </div><!-- end tab-olympics -->
 
       <!-- ══════════════════════════════════ -->
@@ -630,6 +705,11 @@
       document.querySelectorAll('#olympics-grid .landmark-card').forEach(card => {
         card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
       });
+      // Show/hide the video strip — it belongs to 'moment', hidden under 'venue'
+      const videoSection = document.getElementById('moments-video-section');
+      if (videoSection) {
+        videoSection.style.display = (cat === 'all' || cat === 'moment') ? '' : 'none';
+      }
       updateGridCenter('olympics-grid');
     }
 
