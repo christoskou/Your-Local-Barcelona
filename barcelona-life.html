@@ -80,8 +80,8 @@
     .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
     .nav-right { display: flex; align-items: center; }
     .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
-    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
-    .nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
+    .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
     .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
     .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
     .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
@@ -175,16 +175,26 @@
     .olympics-stat-text strong { color: var(--ink); font-weight: 500; }
 
     /* ── NOTABLE MOMENTS VIDEO STRIP ── */
-    .moments-video-section { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--sand); }
-    .moments-video-section h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.5vw, 38px); font-weight: 300; color: var(--ink); margin-bottom: 8px; }
-    .moments-video-section .section-sub { font-size: 14px; color: var(--ink-soft); margin-bottom: 32px; line-height: 1.6; }
-    .video-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-    .video-strip-item {}
-    .video-strip-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 10px; }
-    .video-strip-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-bottom: 12px; line-height: 1.15; }
-    .video-strip-embed { border-radius: 10px; overflow: hidden; aspect-ratio: 16/9; background: var(--ink); box-shadow: 0 12px 36px rgba(28,26,23,0.18); }
-    .video-strip-embed iframe { width: 100%; height: 100%; border: none; display: block; }
-    .video-strip-caption { font-size: 13px; color: var(--ink-soft); margin-top: 12px; line-height: 1.65; font-style: italic; }
+    .moments-video-section { margin-top: 36px; }
+    .moments-video-section h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3vw, 34px); font-weight: 300; color: var(--ink); margin-bottom: 6px; }
+    .moments-video-section .section-sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 24px; line-height: 1.6; }
+    .video-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .video-strip-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 8px; }
+    .video-strip-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.15; }
+    .video-strip-caption { font-size: 13px; color: var(--ink-soft); margin-top: 10px; line-height: 1.65; font-style: italic; }
+    .yt-thumb-player { position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: var(--ink); box-shadow: 0 12px 36px rgba(28,26,23,0.18); cursor: pointer; }
+    .yt-thumb-player img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s, opacity 0.3s; }
+    .yt-thumb-player:hover img { transform: scale(1.03); opacity: 0.82; }
+    .yt-play-btn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .yt-play-btn-inner { width: 64px; height: 64px; border-radius: 50%; background: rgba(196,96,42,0.92); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.4); transition: transform 0.2s, background 0.2s; }
+    .yt-thumb-player:hover .yt-play-btn-inner { transform: scale(1.1); background: var(--terracotta); }
+    .yt-play-btn-inner svg { width: 26px; height: 26px; fill: white; margin-left: 4px; }
+    .video-lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(28,26,23,0.94); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    .video-lightbox.active { display: flex; }
+    .video-lightbox-inner { position: relative; width: min(900px, 100%); cursor: default; }
+    .video-lightbox-inner iframe { width: 100%; aspect-ratio: 16/9; border: none; border-radius: 8px; display: block; box-shadow: 0 32px 80px rgba(0,0,0,0.6); }
+    .video-lightbox-close { position: absolute; top: -18px; right: -18px; width: 42px; height: 42px; border-radius: 50%; background: var(--terracotta); border: none; color: white; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3); transition: background 0.2s; }
+    .video-lightbox-close:hover { background: var(--ink); }
 
     /* ── COMING SOON CARD ── */
     .coming-soon-card { background: var(--parchment); border: 2px dashed var(--sand); border-radius: 12px; padding: 60px 40px; text-align: center; }
@@ -248,7 +258,7 @@
     footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(253,250,244,0.08); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .footer-logo img { height: 72px; width: 72px; object-fit: contain; filter: brightness(0) invert(1); }
-    .footer-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 24px; align-items: center; flex-wrap: nowrap; }
     .footer-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.4); text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--terracotta); }
     .footer-links a.footer-about { color: rgba(253,250,244,0.8); border: 1px solid rgba(253,250,244,0.2); padding: 6px 16px; border-radius: 2px; }
@@ -270,6 +280,8 @@
       .filter-btn { white-space: nowrap; flex-shrink: 0; width: auto; }
     }
     @media (max-width: 768px) {
+      .footer-links { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 4px; justify-content: flex-start; gap: 16px; }
+      .footer-links a { flex-shrink: 0; }
       nav { padding: 12px 16px; }
       .nav-logo img { height: 62px; width: 62px; }
       .page-hero { margin-top: 88px; min-height: 320px; }
@@ -289,8 +301,8 @@
       .footer-links { flex-wrap: wrap; justify-content: center; }
       .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
       .olympics-stats { grid-template-columns: 1fr; }
-      .video-strip { grid-template-columns: 1fr; gap: 40px; }
-      .moments-video-section { margin-top: 40px; padding-top: 32px; }
+      .video-strip { grid-template-columns: 1fr; gap: 32px; }
+      .moments-video-section { margin-top: 28px; }
     }
   </style>
 
@@ -310,7 +322,7 @@
     <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
     <div class="nav-right">
       <div class="nav-divider"></div>
-      <ul class="nav-links">
+      <ul class="nav-links" role="list">
         <li><a href="getting-around.html">Getting Around</a></li>
         <li><a href="attractions.html">Attractions</a></li>
         <li><a href="barcelona-life.html" class="active">Barcelona Life</a></li>
@@ -421,13 +433,12 @@
       <!-- ══════════════════════════════════ -->
       <div id="tab-olympics" class="attr-panel">
 
-        <!-- Editorial intro — full width, no sidebar -->
+        <!-- Editorial intro — full width -->
         <div class="olympics-intro">
           <h2>The Games that changed<br><em>everything.</em></h2>
           <p>Before 1992, Barcelona was a serious industrial city. Important, but not somewhere most people put at the top of a travel list. The Olympics changed that — not just because the city hosted them, but because of what the city did to itself in the process of getting ready.</p>
           <p>The transformation was physical. An entire seafront was rebuilt. Derelict industrial land became parks and public beaches. The ring roads that still carry most of the city's traffic were laid in this period. And Montjuïc — already historically significant — became the stage for one of the most memorable opening ceremonies in Olympic history.</p>
           <p>What the Games left behind was not just infrastructure. They left Barcelona with a different sense of itself. The city had spent years in Franco's shadow, its language suppressed, its identity contested. Hosting the Olympics, in front of the entire world, with Catalan flags and Catalan spoken in the commentary, meant something beyond sport. Thirty years later, it still does.</p>
-
           <div class="olympics-stats">
             <div class="olympics-stat">
               <div class="olympics-stat-name">The Anthem</div>
@@ -446,11 +457,10 @@
               <div class="olympics-stat-text">Won gold in diving <strong>at 13 years old</strong>. The youngest Olympic diving champion in history. She won again in Atlanta four years later.</div>
             </div>
           </div>
-
           <p>The long-term impact is hard to overstate. Tourism, international investment, the city's reputation as one of Europe's most liveable capitals — much of it traces back to those three weeks in the summer of 1992.</p>
         </div>
 
-        <!-- Cards + sidebar -->
+        <!-- Filter + right column (cards + video strip) -->
         <div class="panel-layout">
           <aside class="filter-sidebar" aria-label="Filter by category">
             <p class="filter-label">Filter by</p>
@@ -461,40 +471,51 @@
             </ul>
           </aside>
 
-          <div class="landmark-grid" id="olympics-grid">
-            <!-- Placeholder removed once olympicsItems has entries -->
-            <div style="grid-column:1/-1; text-align:center; padding: 60px 40px; color: var(--ink-soft); opacity:0.5;">
-              <p style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; margin-bottom:10px;">Individual venue & moment cards coming soon.</p>
+          <!-- Right column: card grid + video strip stacked -->
+          <div>
+            <div class="landmark-grid" id="olympics-grid">
+              <!-- Populated by renderOlympicsCards() -->
             </div>
-          </div>
-        </div>
 
-        <!-- Notable Moments Video Strip -->
-        <div class="moments-video-section" id="moments-video-section" data-category="moment">
-          <h3>Notable Moments — on camera.</h3>
-          <p class="section-sub">Some things are easier to understand when you watch them. These two clips are worth three minutes of your time.</p>
-          <div class="video-strip">
+            <!-- Notable Moments Video Strip — hidden when Venues filter active -->
+            <div class="moments-video-section" id="moments-video-section">
+              <h3>Notable Moments — on camera.</h3>
+              <p class="section-sub">Some things are easier to understand when you watch them. These two are worth three minutes of your time.</p>
+              <div class="video-strip">
 
-            <div class="video-strip-item">
-              <div class="video-strip-label">Notable Moment</div>
-              <div class="video-strip-title">Derek Redmond — 400m Final</div>
-              <div class="video-strip-embed">
-                <iframe src="https://www.youtube.com/embed/t2G8KVzTwfw" title="Derek Redmond 1992 Olympics" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                <div class="video-strip-item">
+                  <div class="video-strip-label">Notable Moment</div>
+                  <div class="video-strip-title">Derek Redmond — 400m Final</div>
+                  <div class="yt-thumb-player" onclick="openVideoLightbox('t2G8KVzTwfw', 'Derek Redmond — 400m Final, 1992 Olympics')">
+                    <img src="https://img.youtube.com/vi/t2G8KVzTwfw/maxresdefault.jpg" alt="Derek Redmond 1992 Olympics" onerror="this.src='https://img.youtube.com/vi/t2G8KVzTwfw/hqdefault.jpg'">
+                    <div class="yt-play-btn">
+                      <div class="yt-play-btn-inner">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="video-strip-caption">He tore his hamstring 250 metres from the finish. He didn't stop. His father came down from the stands, put his arm around him, and they crossed the line together. That's it. That's the whole story.</p>
+                </div>
+
+                <div class="video-strip-item">
+                  <div class="video-strip-label">The Anthem</div>
+                  <div class="video-strip-title">Barcelona — Freddie Mercury & Montserrat Caballé</div>
+                  <div class="yt-thumb-player" onclick="openVideoLightbox('Y1fiOJDXA-E', 'Barcelona — Freddie Mercury & Montserrat Caballé')">
+                    <img src="https://img.youtube.com/vi/Y1fiOJDXA-E/maxresdefault.jpg" alt="Barcelona — Freddie Mercury and Montserrat Caballé" onerror="this.src='https://img.youtube.com/vi/Y1fiOJDXA-E/hqdefault.jpg'">
+                    <div class="yt-play-btn">
+                      <div class="yt-play-btn-inner">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="video-strip-caption">Recorded five years before the Games. Freddie Mercury died eight months before the opening ceremony. The song played anyway. It still plays. Walk through the city on the right night and you'll hear it.</p>
+                </div>
+
               </div>
-              <p class="video-strip-caption">He tore his hamstring 250 metres from the finish. He didn't stop. His father came down from the stands, put his arm around him, and they crossed the line together. That's it. That's the whole story.</p>
-            </div>
+            </div><!-- end moments-video-section -->
+          </div><!-- end right column -->
 
-            <div class="video-strip-item">
-              <div class="video-strip-label">The Anthem</div>
-              <div class="video-strip-title">Barcelona — Freddie Mercury & Montserrat Caballé</div>
-              <div class="video-strip-embed">
-                <iframe src="https://www.youtube.com/embed/Y1fiOJDXA-E" title="Barcelona — Freddie Mercury and Montserrat Caballé" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-              </div>
-              <p class="video-strip-caption">Recorded five years before the Games. Freddie Mercury died eight months before the opening ceremony. The song played anyway. It still plays. Walk through the city on the right night and you'll hear it.</p>
-            </div>
-
-          </div>
-        </div>
+        </div><!-- end panel-layout -->
 
       </div><!-- end tab-olympics -->
 
@@ -505,6 +526,14 @@
 
     </section>
   </main>
+
+  <!-- VIDEO LIGHTBOX -->
+  <div class="video-lightbox" id="video-lightbox" onclick="closeVideoLightbox()">
+    <div class="video-lightbox-inner" onclick="event.stopPropagation()">
+      <button class="video-lightbox-close" onclick="closeVideoLightbox()" aria-label="Close video">×</button>
+      <iframe id="video-lightbox-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe>
+    </div>
+  </div>
 
   <!-- ══════════════════════════════════════════════════════════ -->
   <!-- MODAL — Barcelona Cultura                                  -->
@@ -697,19 +726,46 @@
     }
 
     /* ────────────────────────────────────────── */
+    /* VIDEO LIGHTBOX                             */
+    /* ────────────────────────────────────────── */
+    function openVideoLightbox(youtubeId, title) {
+      const lb = document.getElementById('video-lightbox');
+      const iframe = document.getElementById('video-lightbox-iframe');
+      iframe.src = 'https://www.youtube.com/embed/' + youtubeId + '?autoplay=1';
+      iframe.title = title || 'Video';
+      lb.classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeVideoLightbox() {
+      const lb = document.getElementById('video-lightbox');
+      const iframe = document.getElementById('video-lightbox-iframe');
+      lb.classList.remove('active');
+      iframe.src = '';
+      document.body.classList.remove('modal-open');
+    }
+
+    /* ────────────────────────────────────────── */
     /* FILTER — OLYMPICS                          */
     /* ────────────────────────────────────────── */
     function filterOlympics(cat, btn) {
       document.querySelectorAll('#tab-olympics .filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('#olympics-grid .landmark-card').forEach(card => {
+
+      // Filter cards
+      const cards = document.querySelectorAll('#olympics-grid .landmark-card');
+      cards.forEach(card => {
         card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
       });
-      // Show/hide the video strip — it belongs to 'moment', hidden under 'venue'
+
+      // Show/hide video section — belongs to 'moment', hidden under 'venue'
       const videoSection = document.getElementById('moments-video-section');
       if (videoSection) {
-        videoSection.style.display = (cat === 'all' || cat === 'moment') ? '' : 'none';
+        const show = (cat === 'all' || cat === 'moment');
+        videoSection.style.display = show ? '' : 'none';
+        if (!show) closeVideoLightbox();
       }
+
       updateGridCenter('olympics-grid');
     }
 
@@ -902,6 +958,7 @@
     // Escape key
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        closeVideoLightbox();
         document.querySelectorAll('.modal-backdrop.active').forEach(b => closeModal(b.id));
       }
     });

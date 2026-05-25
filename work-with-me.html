@@ -70,8 +70,8 @@
     .nav-logo img { height: 64px; width: auto; display: block; }
     .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
     .nav-right { display: flex; align-items: center; }
-    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
-    .nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
+    .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
     .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
     .nav-links a:hover { color: var(--terracotta); }
     .nav-links a:hover::after { width: 100%; }
@@ -124,7 +124,7 @@
     footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(253,250,244,0.08); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .footer-logo img { height: 40px; width: auto; filter: brightness(0) invert(1); }
-    .footer-links { display: flex; gap: 24px; align-items: center; }
+    .footer-links { display: flex; gap: 24px; align-items: center; flex-wrap: nowrap; }
     .footer-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.4); text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--terracotta); }
     .footer-links a.footer-about { color: rgba(253,250,244,0.8); border: 1px solid rgba(253,250,244,0.2); padding: 6px 16px; border-radius: 2px; }
@@ -210,9 +210,12 @@
     <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
     <div class="nav-right">
       <div class="nav-divider"></div>
-      <ul class="nav-links">
+      <ul class="nav-links" role="list">
         <li><a href="getting-around.html">Getting Around</a></li>
         <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="barcelona-life.html">Barcelona Life</a></li>
+        <li><a href="stay-safe.html">Stay Safe</a></li>
+        <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
       </ul>
     </div>
     <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Toggle menu">
@@ -224,6 +227,9 @@
   <div class="mobile-menu" id="mobile-menu">
     <a href="getting-around.html">Getting Around</a>
     <a href="attractions.html">Attractions</a>
+    <a href="barcelona-life.html">Barcelona Life</a>
+    <a href="stay-safe.html">Stay Safe</a>
+    <a href="work-with-me.html" class="nav-cta">Work With Me</a>
   </div>
   <script>
     function toggleMenu() {
@@ -357,7 +363,6 @@
         <a href="getting-around.html">Getting Around</a>
         <a href="attractions.html">Attractions</a>
         <a href="barcelona-life.html">Barcelona Life</a>
-    <a href="barcelona-life.html">Barcelona Life</a>
         <a href="stay-safe.html">Stay Safe</a>
         <a href="work-with-me.html">Work With Me</a>
         <a href="about.html" class="footer-about">About Me →</a>
