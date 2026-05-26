@@ -178,7 +178,8 @@
     .moments-video-section { margin-top: 36px; }
     .moments-video-section h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3vw, 34px); font-weight: 300; color: var(--ink); margin-bottom: 6px; }
     .moments-video-section .section-sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 24px; line-height: 1.6; }
-    .video-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .video-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: start; }
+    .video-strip-item { display: flex; flex-direction: column; }
     .video-strip-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 8px; }
     .video-strip-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.15; }
     .video-strip-caption { font-size: 13px; color: var(--ink-soft); margin-top: 10px; line-height: 1.65; font-style: italic; }
@@ -304,6 +305,8 @@
       .video-strip { grid-template-columns: 1fr; gap: 32px; }
       .moments-video-section { margin-top: 28px; }
     }
+    .progress-footer { background: var(--parchment); border-top: 1px solid var(--sand); padding: 26px 40px; text-align: center; }
+    .progress-footer p { font-size: 13px; font-weight: 300; letter-spacing: 0.06em; color: var(--ink-soft); text-transform: uppercase; }
   </style>
 
   <!-- Google Analytics -->
@@ -497,7 +500,7 @@
                   <p class="video-strip-caption">He tore his hamstring 250 metres from the finish. He didn't stop. His father came down from the stands, put his arm around him, and they crossed the line together. That's it. That's the whole story.</p>
                 </div>
 
-                <div class="video-strip-item">
+                 <div class="video-strip-item">
                   <div class="video-strip-label">The Anthem</div>
                   <div class="video-strip-title">Barcelona — Freddie Mercury & Montserrat Caballé</div>
                   <div class="yt-thumb-player" onclick="openVideoLightbox('Y1fiOJDXA-E', 'Barcelona — Freddie Mercury & Montserrat Caballé')">
@@ -510,7 +513,6 @@
                   </div>
                   <p class="video-strip-caption">Recorded five years before the Games. Freddie Mercury died eight months before the opening ceremony. The song played anyway. It still plays. Walk through the city on the right night and you'll hear it.</p>
                 </div>
-
               </div>
             </div><!-- end moments-video-section -->
           </div><!-- end right column -->
@@ -524,6 +526,10 @@
       <!-- ══════════════════════════════════ -->
       <!-- No panel needed — tab is non-clickable -->
 
+    </section>
+
+    <section class="progress-footer">
+      <p>A work in progress since 2019. More local insights coming soon.</p>
     </section>
   </main>
 
@@ -728,10 +734,15 @@
     /* ────────────────────────────────────────── */
     /* VIDEO LIGHTBOX                             */
     /* ────────────────────────────────────────── */
-    function openVideoLightbox(youtubeId, title) {
+    function openVideoLightbox(embedUrl, title) {
       const lb = document.getElementById('video-lightbox');
       const iframe = document.getElementById('video-lightbox-iframe');
-      iframe.src = 'https://www.youtube.com/embed/' + youtubeId + '?autoplay=1';
+      // Accept either a full embed URL or a bare video ID
+      if (embedUrl.startsWith('http')) {
+        iframe.src = embedUrl.includes('autoplay') ? embedUrl : embedUrl + '&autoplay=1';
+      } else {
+        iframe.src = 'https://www.youtube.com/embed/' + embedUrl + '?autoplay=1';
+      }
       iframe.title = title || 'Video';
       lb.classList.add('active');
       document.body.classList.add('modal-open');
