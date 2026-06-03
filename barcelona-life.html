@@ -394,6 +394,11 @@
       .street-grid { grid-template-columns: 1fr; }
       .when-grid { grid-template-columns: 1fr; }
     }
+  
+    .footer-social { display: flex; gap: 12px; align-items: center; justify-content: flex-end; padding: 14px 0 0; }
+    .footer-social-link { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(253,250,244,0.15); color: rgba(253,250,244,0.45); transition: all 0.2s; text-decoration: none; }
+    .footer-social-link:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .footer-social-link svg { width: 18px; height: 18px; fill: currentColor; display: block; }
   </style>
 
   <!-- Google Analytics -->
@@ -889,6 +894,10 @@
         <a href="work-with-me.html">Work With Me</a>
         <a href="about.html" class="footer-about">About Me →</a>
       </div>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/yourlocal.bcn/" target="_blank" rel="noopener" aria-label="Your Local Barcelona on Instagram" class="footer-social-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm4.5 3.75A4.25 4.25 0 1 1 7.75 12 4.25 4.25 0 0 1 12 7.75zm0 2A2.25 2.25 0 1 0 14.25 12 2.25 2.25 0 0 0 12 9.75zM17.25 6.7a1.05 1.05 0 1 1-1.05 1.05 1.05 1.05 0 0 1 1.05-1.05z"/></svg></a>
+      <a href="https://www.facebook.com/yourlocal.bcn/" target="_blank" rel="noopener" aria-label="Your Local Barcelona on Facebook" class="footer-social-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.77c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z"/></svg></a>
     </div>
     <div class="footer-divider"></div>
     <div class="footer-bottom">

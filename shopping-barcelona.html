@@ -129,7 +129,7 @@
 
     /* ── MAIN LAYOUT ── */
     main { background: var(--cream); }
-    .content-wrap { max-width: 860px; margin: 0 auto; padding: 72px 40px 86px; }
+    .content-wrap { max-width: 1100px; margin: 0 auto; padding: 72px 40px 86px; }
 
     /* ── SECTION HEADERS ── */
     .content-section { margin-bottom: 80px; padding-bottom: 80px; border-bottom: 1px solid var(--sand); }
@@ -203,11 +203,28 @@
     .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
     .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
 
+    /* ── SHOPPING SCROLL LAYOUT ── */
+    .shopping-layout { display: grid; grid-template-columns: 64px 160px 1fr; gap: 0 32px; align-items: start; }
+    .shopping-section-label-col { position: sticky; top: 140px; height: 0; overflow: visible; }
+    .shopping-section-label { writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 3.5vw, 52px); font-weight: 300; color: var(--sand); letter-spacing: 0.04em; transition: color 0.4s; user-select: none; line-height: 1; white-space: nowrap; }
+    .shopping-section-label.active-label { color: var(--ink); }
+    .shopping-filter-sidebar { position: sticky; top: 130px; }
+    .filter-label { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 14px; }
+    .filter-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .filter-btn { width: 100%; text-align: left; background: none; border: none; padding: 10px 14px; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400; color: var(--ink-soft); cursor: pointer; transition: all 0.18s; border: 1px solid transparent; }
+    .filter-btn:hover { background: var(--parchment); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); font-weight: 500; }
+
     /* ── MOBILE ── */
     @media (max-width: 860px) {
       .price-grid { grid-template-columns: repeat(2, 1fr); }
       .street-grid { grid-template-columns: 1fr; }
       .when-grid { grid-template-columns: 1fr; }
+      .shopping-layout { grid-template-columns: 1fr; }
+      .shopping-section-label-col { display: none; }
+      .shopping-filter-sidebar { position: static; margin-bottom: 28px; }
+      .filter-list { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 4px; }
+      .filter-btn { white-space: nowrap; flex-shrink: 0; width: auto; }
     }
     @media (max-width: 768px) {
       nav { padding: 12px 16px; }
@@ -222,6 +239,11 @@
       .footer-links a { flex-shrink: 0; }
       .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
     }
+  
+    .footer-social { display: flex; gap: 12px; align-items: center; justify-content: flex-end; padding: 14px 0 0; }
+    .footer-social-link { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(253,250,244,0.15); color: rgba(253,250,244,0.45); transition: all 0.2s; text-decoration: none; }
+    .footer-social-link:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .footer-social-link svg { width: 18px; height: 18px; fill: currentColor; display: block; }
   </style>
 
   <!-- Google Analytics -->
@@ -288,6 +310,25 @@
 
   <main>
     <div class="content-wrap">
+      <div class="shopping-layout">
+
+        <!-- Rotating section label column -->
+        <div class="shopping-section-label-col">
+          <div class="shopping-section-label active-label" id="shopping-label-text">Where</div>
+        </div>
+
+        <!-- Filter / nav sidebar -->
+        <aside class="shopping-filter-sidebar" aria-label="Navigate shopping sections">
+          <p class="filter-label">Navigate</p>
+          <ul class="filter-list" role="list">
+            <li><button class="filter-btn active" onclick="scrollToShop('shop-where', this)">📍 Where</button></li>
+            <li><button class="filter-btn" onclick="scrollToShop('shop-what', this)">🏷 What</button></li>
+            <li><button class="filter-btn" onclick="scrollToShop('shop-when', this)">📅 When</button></li>
+          </ul>
+        </aside>
+
+        <!-- Content column -->
+        <div style="min-width:0;">
 
       <section class="shopping-section" id="shop-where" data-label="Where">
 
@@ -343,8 +384,6 @@
             </section>
 
       <section class="shopping-section" id="shop-what" data-label="What">
-
-              <h2 class="shopping-section-title">What<br><em>to buy.</em></h2>
 
               <div class="brand-entry">
                 <div class="brand-name">Inditex — Spain's fashion giant</div>
@@ -417,8 +456,6 @@
 
       <section class="shopping-section" id="shop-when" data-label="When">
 
-              <h2 class="shopping-section-title">When<br><em>to buy.</em></h2>
-
               <div class="when-grid">
 
                 <div class="when-card">
@@ -445,7 +482,9 @@
         <p>All recommendations are based on personal experience and independent opinion. Your Local Barcelona is not affiliated with any of the businesses listed unless explicitly stated.</p>
       </div>
 
-    </div>
+        </div><!-- end content column -->
+      </div><!-- end shopping-layout -->
+    </div><!-- end content-wrap -->
 
     <section class="progress-footer">
       <p>A work in progress since 2019. More local insights coming soon.</p>
@@ -467,6 +506,10 @@
         <a href="about.html" class="footer-about">About Me →</a>
       </div>
     </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/yourlocal.bcn/" target="_blank" rel="noopener" aria-label="Your Local Barcelona on Instagram" class="footer-social-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm4.5 3.75A4.25 4.25 0 1 1 7.75 12 4.25 4.25 0 0 1 12 7.75zm0 2A2.25 2.25 0 1 0 14.25 12 2.25 2.25 0 0 0 12 9.75zM17.25 6.7a1.05 1.05 0 1 1-1.05 1.05 1.05 1.05 0 0 1 1.05-1.05z"/></svg></a>
+      <a href="https://www.facebook.com/yourlocal.bcn/" target="_blank" rel="noopener" aria-label="Your Local Barcelona on Facebook" class="footer-social-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.77c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z"/></svg></a>
+    </div>
     <div class="footer-divider"></div>
     <div class="footer-bottom">
       <span class="footer-tagline">Honest advice. No algorithms.</span>
@@ -476,6 +519,35 @@
       <span style="font-size:10px; color:rgba(253,250,244,0.2); font-weight:300; line-height:1.6;">© 2026 Your Local Barcelona. All rights reserved. All content and photography are original and may not be reproduced without written permission.</span>
     </div>
   </footer>
+
+  <script>
+    function scrollToShop(sectionId, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const sections = document.querySelectorAll('.shopping-section');
+      const label = document.getElementById('shopping-label-text');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      if (!sections.length || !label) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            label.textContent = entry.target.dataset.label;
+            label.classList.add('active-label');
+            const map = { 'shop-where': 0, 'shop-what': 1, 'shop-when': 2 };
+            filterBtns.forEach((b, i) => b.classList.toggle('active', i === map[entry.target.id]));
+          }
+        });
+      }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+
+      sections.forEach(s => observer.observe(s));
+    });
+  </script>
 
 </body>
 </html>
