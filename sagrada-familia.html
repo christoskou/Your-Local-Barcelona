@@ -141,7 +141,7 @@
     .nav-links a:hover::after { width: 100%; }
     .nav-links a.active { color: var(--terracotta); }
     .nav-links a.active::after { width: 100%; }
-    .nav-links a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 8px 20px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; }
+    .nav-links a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 8px 20px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; }
     .nav-links a.nav-cta::after { display: none; }
     .nav-links a.nav-cta:hover { background: var(--ink); }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; z-index: 1000; }
@@ -186,11 +186,24 @@
     .body-text a { color: var(--terracotta); text-decoration: none; border-bottom: 1px solid rgba(196,96,42,0.3); transition: border-color 0.2s; }
     .body-text a:hover { border-color: var(--terracotta); }
 
+/* ── PHOTO GALLERY ── */
+.photo-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.photo-gallery img { width: 100%; height: 220px; object-fit: cover; display: block; border-radius: 8px; border: 1px solid var(--sand); cursor: pointer; background: var(--parchment); transition: transform 0.22s, box-shadow 0.22s; }
+.photo-gallery img:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(28,26,23,0.12); }
+
     /* ── ASIDE BOX ── */
     .aside-box { background: var(--parchment); border: 1px solid var(--sand); border-radius: 6px; padding: 18px 22px; margin: 24px 0; }
     .aside-box-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 10px; }
     .aside-box p { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.75; margin: 0; }
     .aside-box strong { font-weight: 600; color: var(--ink); }
+
+/* ── TOWER ACCESS ── */
+.tower-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; align-items: stretch; }
+.tower-access-card { margin: 0; min-height: 260px; display: flex; flex-direction: column; justify-content: center; }
+.tower-image { border-radius: 6px; overflow: hidden; border: 1px solid var(--sand); background: var(--parchment); min-height: 260px; max-height: 320px; }
+.tower-image img { width: 100%; height: 100%; min-height: 260px; max-height: 320px; object-fit: cover; display: block; }
+.ticket-availability-box { background: var(--white); border: 1px solid var(--sand); border-left: 3px solid var(--terracotta); border-radius: 6px; padding: 18px 22px; margin: 22px 0 0; }
+.ticket-availability-box p { font-size: 14px; line-height: 1.75; color: var(--ink-soft); margin: 0; }
 
     /* ── CTA BUTTON ── */
     .cta-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--terracotta); color: var(--white); padding: 14px 28px; border-radius: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; margin-top: 8px; }
@@ -206,6 +219,18 @@
     .nearby-card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-bottom: 8px; line-height: 1.1; }
     .nearby-card-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-weight: 300; }
     .nearby-card-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--terracotta); margin-top: 12px; letter-spacing: 0.06em; }
+
+/* ── PHOTO LIGHTBOX ── */
+.photo-lightbox { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 28px; background: rgba(28,26,23,0.72); cursor: zoom-out; }
+.photo-lightbox.active { display: flex; }
+.photo-lightbox-inner { position: relative; width: min(1100px, 100%); max-height: 88vh; display: flex; align-items: center; justify-content: center; cursor: default; }
+.photo-lightbox img { max-width: 100%; max-height: 88vh; object-fit: contain; border-radius: 8px; box-shadow: 0 24px 70px rgba(0,0,0,0.42); background: var(--ink); }
+.photo-lb-close { position: absolute; top: -52px; right: 0; width: 42px; height: 42px; border: 1px solid rgba(253,250,244,0.28); border-radius: 50%; background: rgba(28,26,23,0.88); color: var(--white); font-size: 28px; line-height: 1; cursor: pointer; }
+.photo-lb-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: 1px solid rgba(253,250,244,0.28); border-radius: 50%; background: rgba(28,26,23,0.84); color: var(--white); font-size: 24px; cursor: pointer; }
+.photo-lb-btn:hover, .photo-lb-close:hover { background: var(--terracotta); border-color: var(--terracotta); }
+#lb-prev { left: 18px; }
+#lb-next { right: 18px; }
+.photo-lb-counter { position: absolute; left: 50%; bottom: -42px; transform: translateX(-50%); color: rgba(253,250,244,0.78); font-size: 12px; letter-spacing: 0.12em; }
 
     /* ── PROGRESS FOOTER ── */
     .progress-footer { background: var(--parchment); border-top: 1px solid var(--sand); padding: 26px 40px; text-align: center; }
@@ -352,7 +377,7 @@
         </div>
 
         <!-- Photo Gallery — interior & exterior shots -->
-        <div class="photo-gallery" style="margin-top: 32px;">
+        <div class="photo-gallery">
           <img src="assets/images/landmarks/sagrada-1.webp" alt="Sagrada Família Nativity Facade Barcelona" onclick="openGallery(0)" loading="lazy">
           <img src="assets/images/landmarks/sagrada-2.webp" alt="Sagrada Família interior stained glass and columns Barcelona" onclick="openGallery(1)" loading="lazy">
           <img src="assets/images/landmarks/sagrada-3.webp" alt="Sagrada Família towers Barcelona" onclick="openGallery(2)" loading="lazy">
@@ -366,19 +391,23 @@
           <p><strong>Book early. Like, really early.</strong> Tickets sell out at least two weeks in advance, sometimes more. The moment your travel dates are confirmed, this should be the very first thing you book. Not the hotel. Not the flights. This.</p>
           <p>Head straight to the <a href="https://sagradafamilia.org" target="_blank" rel="noopener"><strong>official website</strong></a> or the official app. The internet is full of "Skip the Line" offers from third-party resellers — ignore all of them. Every single ticket holder enters through the same queue regardless of where they bought their ticket, so you'd just be paying more for the privilege of feeling organised.</p>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; align-items: stretch;">
-          <div class="aside-box" style="margin: 0;">
-            <div class="aside-box-label">Tower access</div>
-            <p>A lift takes you up, but the only way back down is a narrow, winding stone staircase. Worth knowing before you commit. Many visitors find the real magic is at ground level — standing inside what feels like a forest made of stone, with kaleidoscopic light pouring through the stained glass. That alone is worth every cent of the ticket.</p>
-          </div>
-          <div style="border-radius: 6px; overflow: hidden; border: 1px solid var(--sand); background: var(--parchment); min-height: 160px;">
-            <img src="assets/images/landmarks/sagrada-stairs.webp" alt="The tower staircase inside Sagrada Família" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'; this.parentElement.innerHTML='<span style=\'font-size:12px; color:var(--ink-soft); opacity:0.5; padding:20px; text-align:center;\'>Add sagrada-stairs.webp to assets/images/landmarks/</span>';">
-          </div>
-        </div>
+<div class="tower-layout">
+  <div class="aside-box tower-access-card">
+    <div class="aside-box-label">Tower access</div>
+    <p>A lift takes you up, but the only way back down is a narrow, winding stone staircase. Worth knowing before you commit. Many visitors find the real magic is at ground level — standing inside what feels like a forest made of stone, with kaleidoscopic light pouring through the stained glass. That alone is worth every cent of the ticket.</p>
+  </div>
+  <div class="tower-image">
+    <img src="assets/images/landmarks/sagrada-stairs.webp" alt="The tower staircase inside Sagrada Família">
+  </div>
+</div>
         <div style="margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;">
           <a href="https://sagradafamilia.org" target="_blank" rel="noopener" class="cta-btn">Buy Official Tickets →</a>
           <a href="https://maps.app.goo.gl/TNXkZe9BH2oyLx869" target="_blank" rel="noopener" class="cta-btn cta-btn-secondary">View on Google Maps</a>
         </div>
+<div class="ticket-availability-box">
+  <div class="aside-box-label">Ticket availability</div>
+  <p>Availability information will be added here shortly.</p>
+</div>
       </section>
 
       <!-- ── SECTION 3: BEFORE YOU GO ── -->
