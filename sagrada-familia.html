@@ -197,6 +197,25 @@
     .aside-box p { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.75; margin: 0; }
     .aside-box strong { font-weight: 600; color: var(--ink); }
 
+/* ── FACADE EDITORIAL LAYOUT ── */
+.facade-layout { display: grid; gap: 32px; margin: 28px 0; align-items: start; }
+.facade-layout.img-left { grid-template-columns: 1fr 1fr; }
+.facade-layout.img-right { grid-template-columns: 1fr 1fr; }
+.facade-layout.img-left .facade-img { order: 1; }
+.facade-layout.img-left .facade-text { order: 2; }
+.facade-layout.img-right .facade-img { order: 2; }
+.facade-layout.img-right .facade-text { order: 1; }
+.facade-img img { width: 100%; height: 300px; object-fit: cover; border-radius: 8px; border: 1px solid var(--sand); display: block; cursor: pointer; transition: transform 0.22s, box-shadow 0.22s; }
+.facade-img img:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(28,26,23,0.12); }
+@media (max-width: 768px) {
+  .facade-layout.img-left,
+  .facade-layout.img-right { grid-template-columns: 1fr; }
+  .facade-layout.img-left .facade-img,
+  .facade-layout.img-right .facade-img { order: 1; }
+  .facade-layout.img-left .facade-text,
+  .facade-layout.img-right .facade-text { order: 2; }
+}
+
 /* ── TOWER ACCESS ── */
 .tower-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; align-items: stretch; }
 .tower-access-card { margin: 0; min-height: 260px; display: flex; flex-direction: column; justify-content: center; }
@@ -356,19 +375,29 @@
           <p>February 2026 marked exactly <strong>100 years since Gaudí's death</strong> — and the moment the Sagrada Família officially became the <strong>tallest church in the world</strong>, standing at <strong>172 metres</strong>. Deliberately one metre shorter than Montjuïc mountain, which peaks at 173 metres. Gaudí believed no work of man should surpass the work of nature.</p>
           <p>Walk around the outside and you're already getting a history lesson. There are two completed facades to admire, and a third still underway.</p>
         </div>
+        <div class="aside-box">
+          <div class="aside-box-label">Photography tip</div>
+          <p>The Nativity Facade faces east — morning light hits it directly. If photography matters to you, time your visit for first thing after opening.</p>
+        </div>
 
         <h3 class="section-h3">The Nativity Facade (East)</h3>
-        <div class="body-text">
-          <p>This is the one Gaudí got to see during his lifetime, and it shows. Every surface is alive with detail — rounded, organic figures that feel like they've grown out of the stone rather than been carved into it. The whole facade is a celebration of the birth and early life of Jesus, wrapped in heavy inspiration from the natural world. It is joyful, warm, and endlessly intricate.</p>
-          <div class="aside-box">
-            <div class="aside-box-label">Photography tip</div>
-            <p>The Nativity Facade faces east — morning light hits it directly. If photography matters to you, time your visit for first thing after opening.</p>
+        <div class="facade-layout img-left">
+          <div class="facade-img">
+            <img src="assets/images/landmarks/sagrada-familia-nativity-facade-barcelona.webp" alt="Sagrada Família Nativity Facade Barcelona" onclick="openGallery(0)" loading="lazy">
+          </div>
+          <div class="facade-text body-text">
+            <p>This is the one Gaudí got to see during his lifetime, and it shows. Every surface is alive with detail — rounded, organic figures that feel like they've grown out of the stone rather than been carved into it. The whole facade is a celebration of the birth and early life of Jesus, wrapped in heavy inspiration from the natural world. It is joyful, warm, and endlessly intricate.</p>
           </div>
         </div>
 
         <h3 class="section-h3">The Passion Facade (West)</h3>
-        <div class="body-text">
-          <p>Completed in <strong>1982</strong> to mark 100 years since construction began, this side tells a very different story. Designed by sculptor <strong>Josep Maria Subirachs</strong>, the figures here are angular, skeletal, and deliberately stark. This is the suffering and death of Christ — the scenes walk you through the Passion Week, and the mood is exactly as heavy as that sounds. The contrast with the Nativity Facade is striking and entirely intentional.</p>
+        <div class="facade-layout img-right">
+          <div class="facade-text body-text">
+            <p>Completed in <strong>1982</strong> to mark 100 years since construction began, this side tells a very different story. Designed by sculptor <strong>Josep Maria Subirachs</strong>, the figures here are angular, skeletal, and deliberately stark. This is the suffering and death of Christ — the scenes walk you through the Passion Week, and the mood is exactly as heavy as that sounds. The contrast with the Nativity Facade is striking and entirely intentional.</p>
+          </div>
+          <div class="facade-img">
+            <img src="assets/images/landmarks/sagrada-familia-passion-facade-barcelona.webp" alt="Sagrada Família Passion Facade Barcelona" onclick="openGallery(3)" loading="lazy">
+          </div>
         </div>
 
         <h3 class="section-h3">The Glory Facade (South)</h3>
@@ -378,9 +407,9 @@
 
         <!-- Photo Gallery — interior & exterior shots -->
         <div class="photo-gallery">
-          <img src="assets/images/landmarks/sagrada-1.webp" alt="Sagrada Família Nativity Facade Barcelona" onclick="openGallery(0)" loading="lazy">
-          <img src="assets/images/landmarks/sagrada-2.webp" alt="Sagrada Família interior stained glass and columns Barcelona" onclick="openGallery(1)" loading="lazy">
-          <img src="assets/images/landmarks/sagrada-3.webp" alt="Sagrada Família towers Barcelona" onclick="openGallery(2)" loading="lazy">
+          <img src="assets/images/landmarks/sagrada-1.webp" alt="Sagrada Família Nativity Facade Barcelona" onclick="openGallery(1)" loading="lazy">
+          <img src="assets/images/landmarks/sagrada-2.webp" alt="Sagrada Família interior stained glass and columns Barcelona" onclick="openGallery(2)" loading="lazy">
+          <img src="assets/images/landmarks/sagrada-3.webp" alt="Sagrada Família towers Barcelona" onclick="openGallery(4)" loading="lazy">
         </div>
       </section>
 
@@ -390,11 +419,12 @@
         <div class="body-text">
           <p><strong>Book early. Like, really early.</strong> Tickets sell out at least two weeks in advance, sometimes more. The moment your travel dates are confirmed, this should be the very first thing you book. Not the hotel. Not the flights. This.</p>
           <p>Head straight to the <a href="https://sagradafamilia.org" target="_blank" rel="noopener"><strong>official website</strong></a> or the official app. The internet is full of "Skip the Line" offers from third-party resellers — ignore all of them. Every single ticket holder enters through the same queue regardless of where they bought their ticket, so you'd just be paying more for the privilege of feeling organised.</p>
+          <p>One useful thing to know: ticket sales typically open up to the end of the following calendar month. So if you're visiting in August, tickets for August should become available from the start of July at the latest. Check back regularly if your dates aren't showing yet.</p>
         </div>
 <div class="tower-layout">
   <div class="aside-box tower-access-card">
     <div class="aside-box-label">Tower access</div>
-    <p>A lift takes you up, but the only way back down is a narrow, winding stone staircase. Worth knowing before you commit. Many visitors find the real magic is at ground level — standing inside what feels like a forest made of stone, with kaleidoscopic light pouring through the stained glass. That alone is worth every cent of the ticket.</p>
+    <p>There is also a ticket option that includes tower access, letting you ride a lift up and take in the city from a higher viewpoint — well worth it on a clear day. A lift takes you up, but the only way back down is a narrow, winding stone staircase. Worth knowing before you commit. Many visitors find the real magic is at ground level — standing inside what feels like a forest made of stone, with kaleidoscopic light pouring through the stained glass. That alone is worth every cent of the ticket.</p>
   </div>
   <div class="tower-image">
     <img src="assets/images/landmarks/sagrada-stairs.webp" alt="The tower staircase inside Sagrada Família">
@@ -406,7 +436,7 @@
         </div>
 <div class="ticket-availability-box">
   <div class="aside-box-label">Ticket availability</div>
-  <p>Availability information will be added here shortly.</p>
+  <p>If the official website is showing no availability for your dates, it does happen — especially in peak summer. In that case, <a href="https://fever.pxf.io/4ao0mL" target="_blank" rel="noopener sponsored" style="color: var(--terracotta); border-bottom: 1px solid rgba(196,96,42,0.3);">alternative tickets can sometimes be found here</a>. A word of caution though: read carefully what each ticket includes before buying. Some options cover entry only, some include tower access, and the prices vary accordingly. Make sure you're comparing like for like.</p>
 </div>
       </section>
 
@@ -504,8 +534,10 @@
 
   <script>
     var galleryImages = [
+      {src:'assets/images/landmarks/sagrada-familia-nativity-facade-barcelona.webp', alt:'Sagrada Família Nativity Facade Barcelona'},
       {src:'assets/images/landmarks/sagrada-1.webp', alt:'Sagrada Família Nativity Facade Barcelona'},
       {src:'assets/images/landmarks/sagrada-2.webp', alt:'Sagrada Família interior stained glass and columns Barcelona'},
+      {src:'assets/images/landmarks/sagrada-familia-passion-facade-barcelona.webp', alt:'Sagrada Família Passion Facade Barcelona'},
       {src:'assets/images/landmarks/sagrada-3.webp', alt:'Sagrada Família towers Barcelona'}
     ];
     var currentIndex = 0;
