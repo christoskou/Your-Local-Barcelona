@@ -157,27 +157,6 @@
     .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
     .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
 
-    /* FEVER DAYS BANNER */
-    .fever-banner { display: block; background: var(--ink); border-top: 1px solid rgba(253,250,244,0.08); border-bottom: 1px solid rgba(253,250,244,0.08); text-decoration: none; cursor: pointer; transition: opacity 0.2s; }
-    .fever-banner:hover { opacity: 0.92; }
-    .fever-banner-inner { max-width: 1060px; margin: 0 auto; padding: 0 48px; min-height: 180px; display: flex; align-items: center; justify-content: center; gap: 48px; }
-    .fever-banner-logo { flex-shrink: 0; display: flex; align-items: center; }
-    .fever-banner-logo img { height: 100px; width: auto; object-fit: contain; display: block; }
-    .fever-banner-divider { width: 1px; height: 80px; background: rgba(253,250,244,0.12); flex-shrink: 0; }
-    .fever-banner-text { display: flex; flex-direction: column; gap: 10px; }
-    .fever-banner-label { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta); }
-    .fever-banner-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 2.4vw, 28px); font-weight: 300; color: var(--white); line-height: 1.2; }
-    .fever-banner-cta { display: inline-flex; align-items: center; background: var(--terracotta); color: var(--white); padding: 10px 22px; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; transition: background 0.2s; align-self: flex-start; margin-top: 4px; }
-    .fever-banner-cta:hover { background: var(--terracotta-light); }
-
-    @media (max-width: 768px) {
-      .fever-banner-inner { flex-direction: column; gap: 24px; padding: 28px 24px; min-height: unset; text-align: center; }
-      .fever-banner-divider { display: none; }
-      .fever-banner-logo img { height: 72px; }
-      .fever-banner-text { align-items: center; }
-      .fever-banner-cta { align-self: center; }
-    }
-
     /* ANIMATIONS */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -320,21 +299,6 @@
       <span class="card-link">Get in touch →</span>
     </a>
   </section>
-
-  <!-- FEVER DAYS BANNER -->
-  <a href="https://fever.pxf.io/Pz4Q7Q" target="_blank" rel="noopener sponsored" class="fever-banner" aria-label="Explore Barcelona's best experiences with exclusive Fever Days offers">
-    <div class="fever-banner-inner">
-      <div class="fever-banner-logo">
-        <img src="assets/Promo%20Banners/FeverDaysJune26.webp" alt="Fever Days — Barcelona experiences" />
-      </div>
-      <div class="fever-banner-divider"></div>
-      <div class="fever-banner-text">
-        <span class="fever-banner-label">Limited Time</span>
-        <span class="fever-banner-headline">Barcelona's best experiences,<br>now with exclusive Fever Days offers</span>
-        <span class="fever-banner-cta">Explore Fever Days →</span>
-      </div>
-    </div>
-  </a>
 
   <section class="bottom-section">
     <div class="about-panel">
