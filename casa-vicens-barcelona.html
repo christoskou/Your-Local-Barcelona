@@ -178,8 +178,10 @@
     .back-float:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); box-shadow: 0 6px 24px rgba(196,96,42,0.25); }
 
     /* ── PAGE HERO ── */
-    .page-hero { margin-top: 110px; background: var(--ink); padding: 72px 48px 62px; }
-    .page-hero-inner { max-width: 860px; margin: 0 auto; }
+    .page-hero { margin-top: 110px; position: relative; overflow: hidden; min-height: 480px; display: flex; align-items: flex-end; background: linear-gradient(135deg, #1C1A17 0%, #2E2A24 40%, #3D3020 70%, #4A3828 100%); }
+    .page-hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.48); }
+    .page-hero-inner { position: relative; z-index: 1; max-width: 860px; width: 100%; margin: 0 auto; padding: 64px 48px 60px; }
     .hero-unesco { display: inline-flex; align-items: center; gap: 6px; background: #2B5EA7; color: var(--white); border-radius: 999px; padding: 7px 14px; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
     .eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 18px; }
     .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5.5vw, 68px); font-weight: 300; line-height: 1.06; color: var(--white); margin-bottom: 22px; }
@@ -219,6 +221,35 @@
     .nearby-card-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-weight: 300; }
     .nearby-card-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--terracotta); margin-top: 12px; letter-spacing: 0.06em; }
 
+    /* ── EDITORIAL IMAGES ── */
+    .img-full { margin: 32px 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--sand); }
+    .img-full img { width: 100%; height: 420px; object-fit: cover; display: block; cursor: pointer; transition: transform 0.3s; }
+    .img-full img:hover { transform: scale(1.01); }
+
+    .img-pair { display: grid; gap: 14px; margin: 32px 0; }
+    .img-pair.two-landscape { grid-template-columns: 1fr 1fr; }
+    .img-pair.portrait-landscape { grid-template-columns: 2fr 3fr; }
+    .img-pair.landscape-portrait { grid-template-columns: 3fr 2fr; }
+    .img-pair .img-item { border-radius: 8px; overflow: hidden; border: 1px solid var(--sand); }
+    .img-pair .img-item img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; transition: transform 0.3s; }
+    .img-pair.two-landscape .img-item img { height: 280px; }
+    .img-pair.portrait-landscape .img-item:first-child img { height: 380px; }
+    .img-pair.portrait-landscape .img-item:last-child img { height: 380px; }
+    .img-pair.landscape-portrait .img-item:first-child img { height: 380px; }
+    .img-pair.landscape-portrait .img-item:last-child img { height: 380px; }
+    .img-pair .img-item img:hover { transform: scale(1.02); }
+
+    /* ── LIGHTBOX ── */
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(28,26,23,0.96); align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 4px; display: block; }
+    .lightbox-close { position: absolute; top: 24px; right: 32px; background: none; border: none; color: rgba(253,250,244,0.6); font-size: 32px; cursor: pointer; line-height: 1; transition: color 0.2s; }
+    .lightbox-close:hover { color: var(--white); }
+    .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(253,250,244,0.1); border: none; color: var(--white); font-size: 24px; padding: 16px 20px; cursor: pointer; border-radius: 2px; transition: background 0.2s; }
+    .lightbox-nav:hover { background: rgba(253,250,244,0.2); }
+    .lightbox-prev { left: 24px; }
+    .lightbox-next { right: 24px; }
+
     /* ── SECTION DIVIDER ── */
     .section-divider { height: 1px; background: var(--sand); margin: 56px 0; }
 
@@ -252,8 +283,18 @@
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
       .back-float { top: 98px; left: 16px; font-size: 10px; padding: 8px 14px; }
-      .page-hero { margin-top: 88px; padding: 52px 24px 44px; }
+      .page-hero { margin-top: 88px; min-height: 320px; }
+      .page-hero-inner { padding: 48px 24px 44px; }
       .content-wrap { padding: 44px 24px 60px; }
+      .img-full img { height: 260px; }
+      .img-pair.two-landscape,
+      .img-pair.portrait-landscape,
+      .img-pair.landscape-portrait { grid-template-columns: 1fr; }
+      .img-pair.two-landscape .img-item img,
+      .img-pair.portrait-landscape .img-item:first-child img,
+      .img-pair.portrait-landscape .img-item:last-child img,
+      .img-pair.landscape-portrait .img-item:first-child img,
+      .img-pair.landscape-portrait .img-item:last-child img { height: 240px; }
       .nearby-grid { grid-template-columns: 1fr; }
       .practical-row { flex-direction: column; gap: 6px; }
       .practical-label { min-width: unset; }
@@ -319,6 +360,9 @@
 
   <!-- HERO -->
   <div class="page-hero">
+    <div class="page-hero-bg">
+      <img src="assets/images/landmarks/casa-vicens-barcelona-exterior-facade-yourlocal.webp" alt="Casa Vicens Barcelona exterior facade Gaudí Gràcia" />
+    </div>
     <div class="page-hero-inner">
       <div class="hero-unesco">🏛 UNESCO World Heritage Site</div>
       <div class="eyebrow">Gaudí · Gràcia · Barcelona</div>
@@ -336,6 +380,9 @@
         <div class="body-text">
           <p>Casa Vicens Barcelona sits in the neighbourhood of Gràcia and if you've already visited the Sagrada Família, Casa Batlló, or La Pedrera, this is the entry that puts everything into context. You can see the beginning of a visual language that would eventually change a city. It's smaller, quieter, and far less visited than his famous works on Passeig de Gràcia — and that's exactly why it's worth your time.</p>
         </div>
+        <div class="img-full">
+          <img src="assets/images/landmarks/casa-vicens-barcelona-gate.webp" alt="Casa Vicens Barcelona entrance gate Gaudí" onclick="openLightbox(0)" loading="lazy" />
+        </div>
       </section>
 
       <div class="section-divider"></div>
@@ -349,6 +396,17 @@
           <p>There's one more layer to the story. The house you see today is actually twice the size of what Gaudí originally built. A neighbouring building — the Convent of the Daughters of Charity of Saint Vincent de Paul — blocked any expansion on one side, so the original structure stayed as it was for decades. Almost fifty years later, the owners approached Gaudí again to expand it. He was deep into other projects by then and had no interest in taking on more work, so he handed the commission to one of his students, Joan Baptista Serra. Serra did something smart — he created an almost perfect reflection of the original. From the outside, the two halves look nearly identical. But look closely at the tiles and the windows and you'll notice the colours are slightly different. That dividing line between old and new is still there if you know where to look.</p>
           <p>Casa Vicens was designated a UNESCO World Heritage Site in 2005 — one of seven Gaudí works in Barcelona to hold that designation.</p>
         </div>
+        <div class="img-pair portrait-landscape">
+          <div class="img-item">
+            <img src="assets/images/landmarks/casa-vicens-barcelona-ceramic-garden-detail.webp" alt="Casa Vicens Barcelona ceramic garden tile detail Gaudí" onclick="openLightbox(1)" loading="lazy" />
+          </div>
+          <div class="img-item">
+            <img src="assets/images/landmarks/casa-vicens-barcelona-corridor-ceiling.webp" alt="Casa Vicens Barcelona corridor ceiling interior" onclick="openLightbox(2)" loading="lazy" />
+          </div>
+        </div>
+        <div class="img-full">
+          <img src="assets/images/landmarks/casa-vicens-patio.webp" alt="Casa Vicens Barcelona patio garden" onclick="openLightbox(3)" loading="lazy" />
+        </div>
       </section>
 
       <div class="section-divider"></div>
@@ -358,6 +416,9 @@
         <h2 class="section-h2">The Insider Angle</h2>
         <div class="body-text">
           <p>Most people visiting the Gaudí trail in Barcelona skip this one entirely. Don't. If you want to understand how he evolved as an architect — from this first house in Gràcia all the way through to the Sagrada Família — Casa Vicens is where that story begins. Seeing it first and then working your way through his later buildings gives the whole trail a completely different depth.</p>
+        </div>
+        <div class="img-full">
+          <img src="assets/images/landmarks/casa-vicens-barcelona-ceiling-detail.webp" alt="Casa Vicens Barcelona ceiling detail Gaudí interior" onclick="openLightbox(4)" loading="lazy" />
         </div>
       </section>
 
@@ -371,6 +432,14 @@
           <p>The house remained in private hands for most of its history. In 2014 the owners sold it to MoraBanc, a leading bank based in Andorra, who funded the purchase, the restoration, and the full conversion into a museum. It opened to visitors in 2017. Without that intervention, it may never have been accessible at all.</p>
           <p>There is one more detail that makes a visit feel slightly different from other Gaudí sites. The ground floor Smoking Room — one of the original interiors — is still undergoing restoration. Gaudí's original work in vivid blue is being carefully brought back to its original state, and the work only takes place on the days the museum is closed to the public. If you look closely during your visit, you can see the process in progress. It is a rare thing — watching a Gaudí interior being returned to what it once was.</p>
         </div>
+        <div class="img-pair portrait-landscape">
+          <div class="img-item">
+            <img src="assets/images/landmarks/casa-vicens-smoking-room.webp" alt="Casa Vicens Barcelona smoking room restoration Gaudí blue interior" onclick="openLightbox(5)" loading="lazy" />
+          </div>
+          <div class="img-item">
+            <img src="assets/images/landmarks/casa-vicens-barcelona-smoking-room-ceiling.webp" alt="Casa Vicens Barcelona smoking room ceiling detail" onclick="openLightbox(6)" loading="lazy" />
+          </div>
+        </div>
       </section>
 
       <div class="section-divider"></div>
@@ -380,6 +449,14 @@
         <h2 class="section-h2">Visiting Casa Vicens Barcelona — What You Need to Know</h2>
         <div class="body-text">
           <p>Go in the morning or late afternoon. The rooftop terrace is a lovely spot to slow down for a bit, and the cafeteria in the backyard is worth stopping at — it's a quiet, tucked away space that most visitors walk past. Both are good reasons not to rush.</p>
+        </div>
+        <div class="img-pair two-landscape">
+          <div class="img-item">
+            <img src="assets/images/landmarks/casa-vicens-barcelona-bathtub.webp" alt="Casa Vicens Barcelona bathtub interior detail" onclick="openLightbox(7)" loading="lazy" />
+          </div>
+          <div class="img-item">
+            <img src="assets/images/landmarks/casa-vicens-barcelona-bedroom.webp" alt="Casa Vicens Barcelona bedroom interior Gaudí" onclick="openLightbox(8)" loading="lazy" />
+          </div>
         </div>
 
         <div class="practical-block">
@@ -484,6 +561,57 @@
       </span>
     </div>
   </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" onclick="moveLightbox(-1)" aria-label="Previous">&#8592;</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    <button class="lightbox-nav lightbox-next" onclick="moveLightbox(1)" aria-label="Next">&#8594;</button>
+  </div>
+
+  <script>
+    const galleryImages = [
+      { src: 'assets/images/landmarks/casa-vicens-barcelona-gate.webp', alt: 'Casa Vicens Barcelona entrance gate' },
+      { src: 'assets/images/landmarks/casa-vicens-barcelona-ceramic-garden-detail.webp', alt: 'Casa Vicens Barcelona ceramic garden tile detail' },
+      { src: 'assets/images/landmarks/casa-vicens-barcelona-corridor-ceiling.webp', alt: 'Casa Vicens Barcelona corridor ceiling interior' },
+      { src: 'assets/images/landmarks/casa-vicens-patio.webp', alt: 'Casa Vicens Barcelona patio garden' },
+      { src: 'assets/images/landmarks/casa-vicens-barcelona-ceiling-detail.webp', alt: 'Casa Vicens Barcelona ceiling detail' },
+      { src: 'assets/images/landmarks/casa-vicens-smoking-room.webp', alt: 'Casa Vicens Barcelona smoking room' },
+      { src: 'assets/images/landmarks/casa-vicens-barcelona-smoking-room-ceiling.webp', alt: 'Casa Vicens Barcelona smoking room ceiling' },
+      { src: 'assets/images/landmarks/casa-vicens-barcelona-bathtub.webp', alt: 'Casa Vicens Barcelona bathtub' },
+      { src: 'assets/images/landmarks/casa-vicens-barcelona-bedroom.webp', alt: 'Casa Vicens Barcelona bedroom' }
+    ];
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      const img = document.getElementById('lightbox-img');
+      img.src = galleryImages[currentIndex].src;
+      img.alt = galleryImages[currentIndex].alt;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function moveLightbox(dir) {
+      currentIndex = (currentIndex + dir + galleryImages.length) % galleryImages.length;
+      const img = document.getElementById('lightbox-img');
+      img.src = galleryImages[currentIndex].src;
+      img.alt = galleryImages[currentIndex].alt;
+    }
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') moveLightbox(-1);
+      if (e.key === 'ArrowRight') moveLightbox(1);
+    });
+  </script>
 
 </body>
 </html>
