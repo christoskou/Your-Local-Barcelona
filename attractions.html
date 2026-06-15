@@ -177,13 +177,17 @@
     .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
     .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
 
-    /* Attraction tabs */
-    .attr-tabs { display: flex; gap: 8px; margin-bottom: 36px; border-bottom: 1px solid var(--sand); padding-bottom: 0; }
-    .attr-tab { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 22px; border: none; border-bottom: 2px solid transparent; background: none; color: var(--ink-soft); cursor: pointer; transition: all 0.2s; margin-bottom: -1px; }
-    .attr-tab:hover { color: var(--terracotta); }
-    .attr-tab.active { color: var(--terracotta); border-bottom-color: var(--terracotta); }
-    .attr-panel { display: none; }
-    .attr-panel.active { display: block; }
+    /* Filter buttons */
+    .attr-filters { display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap; }
+    .filter-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 20px; border: 1px solid var(--sand); border-radius: 999px; background: var(--white); color: var(--ink-soft); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .filter-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .filter-btn.active { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
+    .landmark-card { transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.25s ease; }
+    .landmark-card.hidden { display: none; }
+    @media (max-width: 768px) {
+      .attr-filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .filter-btn { flex-shrink: 0; }
+    }
     /* Pairing tip */
     .local-pairing-tip { background: var(--ink); border-radius: 4px; padding: 20px 24px; margin: 28px 0; display: flex; gap: 14px; align-items: flex-start; font-size: 14px; font-weight: 300; color: rgba(253,250,244,0.85); line-height: 1.75; }
     .pairing-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
@@ -307,9 +311,9 @@
   <header class="page-hero">
     <div class="page-hero-inner">
       <div class="hero-text-col">
-        <p class="eyebrow" id="hero-eyebrow">Barcelona's Must-See Attractions</p>
-        <h1 class="page-title" id="hero-title">Barcelona Attractions<br><em>Gaudí, Museums &amp; Hidden Gems</em></h1>
-        <p class="intro" id="hero-intro">There's one name you need to know before you visit Barcelona: Antoni Gaudí. Visionary, genius, artist — but above all, an architect who was so far ahead of his time that the city is still catching up with him. His fingerprints are all over Barcelona, but nothing comes close to his magnum opus: the Sagrada Família.</p>
+        <p class="eyebrow">Barcelona's Essential Attractions</p>
+        <h1 class="page-title">Every visit<br><em>starts here.</em></h1>
+        <p class="intro">Seven years of living here means I know which places are worth your time, how to book them without overpaying, and which ones most visitors walk straight past.</p>
         <button class="mobile-watch-btn" id="mobile-watch-btn" onclick="openVideoLightbox()" aria-label="Watch the Gaudí Story">
           <div class="mobile-watch-btn-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
           <span class="mobile-watch-btn-text">Watch the Gaudí Story</span>
@@ -335,22 +339,21 @@
 
   <main>
     <section class="section-wrap" aria-labelledby="landmarks-title">
-      <!-- Attraction Tabs -->
-      <div class="attr-tabs" role="tablist">
-        <button class="attr-tab active" onclick="showAttrTab(event,'gaudi')" role="tab">🏛️ Gaudí</button>
-        <button class="attr-tab" onclick="showAttrTab(event,'culture')" role="tab">🎨 Culture & Museums</button>
-        <button class="attr-tab" onclick="showAttrTab(event,'gems')" role="tab">💎 Hidden Gems</button>
+      <!-- Filter Buttons -->
+      <div class="attr-filters" role="group" aria-label="Filter attractions">
+        <button class="filter-btn active" data-filter="all">⭐ All</button>
+        <button class="filter-btn" data-filter="gaudi">🏛 Gaudí</button>
+        <button class="filter-btn" data-filter="architecture">🏗 Architecture</button>
+        <button class="filter-btn" data-filter="art">🎨 Art</button>
+        <button class="filter-btn" data-filter="museums">🏛 Museums</button>
+        <button class="filter-btn" data-filter="hidden-gem">💎 Hidden Gems</button>
       </div>
 
-      <!-- GAUDI TAB -->
-      <div id="attr-gaudi" class="attr-panel active">
-      <div class="section-heading">
-        <h2 id="landmarks-title">Gaudí's Barcelona</h2>
-        <p class="section-note">Four Gaudí stops worth planning properly. Use the strategy notes before booking anything.</p>
-      </div>
+      <!-- Unified Card Grid -->
+      <div class="landmark-grid" id="attractions-grid">
 
-      <div class="landmark-grid">
-        <article class="landmark-card" role="button" tabindex="0" onclick="window.location='sagrada-familia.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location='sagrada-familia.html'}">
+        <!-- 1. Sagrada Família -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture" onclick="window.location='sagrada-familia.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location='sagrada-familia.html'}">
           <div class="unesco-badge">UNESCO SITE</div>
           <div class="status-badge">Book Early</div>
           <div class="card-image"><img src="assets/images/landmarks/sagrada-0.webp" alt="Sagrada Família"></div>
@@ -361,7 +364,8 @@
           </div>
         </article>
 
-        <article class="landmark-card" role="button" tabindex="0" onclick="openModal('guell')" onkeydown="handleCardKey(event,'guell')">
+        <!-- 2. Park Güell -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture" onclick="openModal('guell')" onkeydown="handleCardKey(event,'guell')">
           <div class="unesco-badge">UNESCO SITE</div>
           <div class="status-badge">Timed Entry</div>
           <div class="card-image"><img src="assets/images/landmarks/guell-0.webp" alt="Park Güell"></div>
@@ -372,7 +376,8 @@
           </div>
         </article>
 
-        <article class="landmark-card" role="button" tabindex="0" onclick="openModal('batllo')" onkeydown="handleCardKey(event,'batllo')">
+        <!-- 3. Casa Batlló -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture" onclick="openModal('batllo')" onkeydown="handleCardKey(event,'batllo')">
           <div class="unesco-badge">UNESCO SITE</div>
           <div class="status-badge">Morning Slot</div>
           <div class="card-image"><img src="assets/images/landmarks/batllo-0.webp" alt="Casa Batlló"></div>
@@ -383,7 +388,8 @@
           </div>
         </article>
 
-        <article class="landmark-card" role="button" tabindex="0" onclick="openModal('pedrera')" onkeydown="handleCardKey(event,'pedrera')">
+        <!-- 4. La Pedrera -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture" onclick="openModal('pedrera')" onkeydown="handleCardKey(event,'pedrera')">
           <div class="unesco-badge">UNESCO SITE</div>
           <div class="status-badge">Weather Check</div>
           <div class="card-image"><img src="assets/images/landmarks/pedrera-0.webp" alt="La Pedrera"></div>
@@ -393,109 +399,95 @@
             <span class="strategy-link">Explore the architecture <span class="arrow">→</span></span>
           </div>
         </article>
-          <article class="landmark-card" role="button" tabindex="0" onclick="openModal('palauguell')" onkeydown="handleCardKey(event,'palauguell')">
-            <div class="unesco-badge">UNESCO SITE</div>
-            <div class="card-image"><img src="assets/images/landmarks/palauguell-0.webp" alt="Palau Güell" onerror="this.parentElement.style.background='#EDE4CE'"></div>
-            <div class="card-body">
-              <h3 class="card-title">Palau Güell</h3>
-              <p class="card-summary">The project that started it all — a young Gaudí, a blank cheque, and the beginning of one of architecture's most remarkable partnerships.</p>
-              <span class="strategy-link">Where it all began <span class="arrow">→</span></span>
-            </div>
-          </article>
 
-          <article class="landmark-card" role="button" tabindex="0" onclick="window.location.href='casa-vicens-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='casa-vicens-barcelona.html'">
-            <div class="unesco-badge">UNESCO SITE</div>
-            <div class="card-image"><img src="assets/images/landmarks/casa-vicens-barcelona-exterior-facade-yourlocal.webp" alt="Casa Vicens Barcelona Gaudí Gràcia exterior facade" onerror="this.parentElement.style.background='#EDE4CE'"></div>
-            <div class="card-body">
-              <h3 class="card-title">Casa Vicens</h3>
-              <p class="card-summary">Gaudí's very first residential project, tucked away in Gràcia. Smaller and quieter than the Passeig de Gràcia landmarks — and the one that puts all the others into context.</p>
-              <span class="strategy-link"><a href="casa-vicens-barcelona.html" style="color:inherit;text-decoration:none;">Casa Vicens Barcelona — Gaudí's First House <span class="arrow">→</span></a></span>
-            </div>
-          </article>
-
-      </div>
-      </div><!-- end attr-gaudi -->
-
-      <!-- CULTURE TAB -->
-      <div id="attr-culture" class="attr-panel">
-        <div class="section-heading">
-          <h2>Culture & Museums</h2>
-          <p class="section-note">Cubism, Surrealism, and contemporary art.</p>
-        </div>
-        <div class="landmark-grid">
-
-          <article class="landmark-card" role="button" tabindex="0" onclick="window.location.href='moco-museum-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='moco-museum-barcelona.html'">
-            <div class="status-badge">CONTEMPORARY ART</div>
-            <div class="card-image"><img src="assets/images/landmarks/moco-museum-barcelona-exterior-yourlocal.webp" alt="Moco Museum Barcelona entrance El Born" onerror="this.parentElement.style.background='#EDE4CE'"></div>
-            <div class="card-body">
-              <h3 class="card-title">Moco Museum</h3>
-              <p class="card-summary">Contemporary art, street art and digital installations inside a 16th-century palace in El Born. More energy than your average gallery.</p>
-              <span class="strategy-link"><a href="moco-museum-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
-            </div>
-          </article>
-
-          <article class="landmark-card" role="button" tabindex="0" onclick="openModal('picasso')" onkeydown="handleCardKey(event,'picasso')">
-            <div class="status-badge">CUBISM</div>
-            <div class="card-image"><img src="assets/images/landmarks/picasso-0.webp" alt="Picasso Museum Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
-            <div class="card-body">
-              <h3 class="card-title">Picasso Museum</h3>
-              <p class="card-summary">Not what you're expecting — and that's exactly the point. Five Gothic palaces, 4,000 works, and the story of how a genius learned to break the rules.</p>
-              <span class="strategy-link">Read before you go <span class="arrow">→</span></span>
-            </div>
-          </article>
-
-          <article class="landmark-card" role="button" tabindex="0" onclick="openModal('miro')" onkeydown="handleCardKey(event,'miro')">
-            <div class="status-badge">SURREALISM</div>
-            <div class="card-image"><img src="assets/images/landmarks/miro-0.webp" alt="Fundació Joan Miró Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
-            <div class="card-body">
-              <h3 class="card-title">Fundació Joan Miró</h3>
-              <p class="card-summary">On the hill of Montjuïc, one of the founding figures of Surrealism asks what art is actually allowed to be. Give it two hours and it gives you quite a lot back.</p>
-              <span class="strategy-link">Art that breaks the rules <span class="arrow">→</span></span>
-            </div>
-          </article>
-
-          <article class="landmark-card" role="button" tabindex="0" onclick="window.location.href='banksy-museum-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='banksy-museum-barcelona.html'">
-            <div class="status-badge">STREET ART</div>
-            <div class="card-image"><img src="assets/images/landmarks/banksy-0.webp" alt="Banksy Museum Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
-            <div class="card-body">
-              <h3 class="card-title">Banksy Museum</h3>
-              <p class="card-summary">Permanent exhibition in El Born dedicated to the most talked-about anonymous artist of the last thirty years. Funny, uncomfortable, and worth an hour of anyone's afternoon.</p>
-              <span class="strategy-link"><a href="banksy-museum-barcelona.html" style="color:inherit;text-decoration:none;">Banksy Museum Barcelona — Exhibition Guide <span class="arrow">→</span></a></span>
-            </div>
-          </article>
-
-        </div>
-        <div class="local-pairing-tip">
-          <span class="pairing-icon">💡</span>
-          <div>
-            <strong>Local Tip — The Perfect Pairing</strong><br>
-            The Picasso Museum and MOCO are a one-minute walk apart in El Born. Both take around 1.5 hours each — do them back to back for a full but very rewarding afternoon. Start with Picasso, finish with MOCO.
+        <!-- 5. Palau Güell -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture hidden-gem" onclick="openModal('palauguell')" onkeydown="handleCardKey(event,'palauguell')">
+          <div class="unesco-badge">UNESCO SITE</div>
+          <div class="card-image"><img src="assets/images/landmarks/palauguell-0.webp" alt="Palau Güell" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">Palau Güell</h3>
+            <p class="card-summary">The project that started it all — a young Gaudí, a blank cheque, and the beginning of one of architecture's most remarkable partnerships.</p>
+            <span class="strategy-link">Where it all began <span class="arrow">→</span></span>
           </div>
-        </div>
-      </div><!-- end attr-culture -->
+        </article>
 
-      <!-- HIDDEN GEMS TAB -->
-      <div id="attr-gems" class="attr-panel">
-        <div class="section-heading">
-          <h2>Hidden Gems</h2>
-          <p class="section-note">Places most visitors walk straight past. Spectacular spots that earn their place precisely because the crowds haven't found them yet.</p>
-        </div>
-        <div class="landmark-grid">
+        <!-- 6. Casa Vicens -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture hidden-gem" onclick="window.location.href='casa-vicens-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='casa-vicens-barcelona.html'">
+          <div class="unesco-badge">UNESCO SITE</div>
+          <div class="card-image"><img src="assets/images/landmarks/casa-vicens-barcelona-exterior-facade-yourlocal.webp" alt="Casa Vicens Barcelona Gaudí Gràcia exterior facade" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">Casa Vicens</h3>
+            <p class="card-summary">Gaudí's very first residential project, tucked away in Gràcia. Smaller and quieter than the Passeig de Gràcia landmarks — and the one that puts all the others into context.</p>
+            <span class="strategy-link"><a href="casa-vicens-barcelona.html" style="color:inherit;text-decoration:none;">Casa Vicens Barcelona — Gaudí's First House <span class="arrow">→</span></a></span>
+          </div>
+        </article>
 
-          <article class="landmark-card" role="button" tabindex="0" onclick="openModal('santpau')" onkeydown="handleCardKey(event,'santpau')">
-            <div class="unesco-badge">UNESCO SITE</div>
-            <div class="card-image">
-              <img src="assets/images/landmarks/santpau-0.webp" alt="Hospital de la Santa Creu i Sant Pau" onerror="this.parentElement.style.background='#EDE4CE'">
-            </div>
-            <div class="card-body">
-              <h3 class="card-title">Sant Pau</h3>
-              <p class="card-summary">Ten minutes from the Sagrada Família and somehow still off most tourist itineraries. One of the most beautiful architectural complexes in the city.</p>
-              <span class="strategy-link">The one you're missing <span class="arrow">→</span></span>
-            </div>
-          </article>
+        <!-- 7. Moco Museum -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="art" onclick="window.location.href='moco-museum-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='moco-museum-barcelona.html'">
+          <div class="status-badge">CONTEMPORARY ART</div>
+          <div class="card-image"><img src="assets/images/landmarks/moco-museum-barcelona-exterior-yourlocal.webp" alt="Moco Museum Barcelona entrance El Born" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">Moco Museum</h3>
+            <p class="card-summary">Contemporary art, street art and digital installations inside a 16th-century palace in El Born. More energy than your average gallery.</p>
+            <span class="strategy-link"><a href="moco-museum-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
+          </div>
+        </article>
 
+        <!-- 8. Picasso Museum -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="art museums" onclick="openModal('picasso')" onkeydown="handleCardKey(event,'picasso')">
+          <div class="status-badge">CUBISM</div>
+          <div class="card-image"><img src="assets/images/landmarks/picasso-0.webp" alt="Picasso Museum Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">Picasso Museum</h3>
+            <p class="card-summary">Not what you're expecting — and that's exactly the point. Five Gothic palaces, 4,000 works, and the story of how a genius learned to break the rules.</p>
+            <span class="strategy-link">Read before you go <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+        <!-- 9. Fundació Joan Miró -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="art museums" onclick="openModal('miro')" onkeydown="handleCardKey(event,'miro')">
+          <div class="status-badge">SURREALISM</div>
+          <div class="card-image"><img src="assets/images/landmarks/miro-0.webp" alt="Fundació Joan Miró Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">Fundació Joan Miró</h3>
+            <p class="card-summary">On the hill of Montjuïc, one of the founding figures of Surrealism asks what art is actually allowed to be. Give it two hours and it gives you quite a lot back.</p>
+            <span class="strategy-link">Art that breaks the rules <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+        <!-- 10. Banksy Museum -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="art" onclick="window.location.href='banksy-museum-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='banksy-museum-barcelona.html'">
+          <div class="status-badge">STREET ART</div>
+          <div class="card-image"><img src="assets/images/landmarks/banksy-0.webp" alt="Banksy Museum Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">Banksy Museum</h3>
+            <p class="card-summary">Permanent exhibition in El Born dedicated to the most talked-about anonymous artist of the last thirty years. Funny, uncomfortable, and worth an hour of anyone's afternoon.</p>
+            <span class="strategy-link"><a href="banksy-museum-barcelona.html" style="color:inherit;text-decoration:none;">Banksy Museum Barcelona — Exhibition Guide <span class="arrow">→</span></a></span>
+          </div>
+        </article>
+
+        <!-- 11. Hospital de Sant Pau -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="architecture hidden-gem" onclick="openModal('santpau')" onkeydown="handleCardKey(event,'santpau')">
+          <div class="unesco-badge">UNESCO SITE</div>
+          <div class="card-image">
+            <img src="assets/images/landmarks/santpau-0.webp" alt="Hospital de la Santa Creu i Sant Pau" onerror="this.parentElement.style.background='#EDE4CE'">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Sant Pau</h3>
+            <p class="card-summary">Ten minutes from the Sagrada Família and somehow still off most tourist itineraries. One of the most beautiful architectural complexes in the city.</p>
+            <span class="strategy-link">The one you're missing <span class="arrow">→</span></span>
+          </div>
+        </article>
+
+      </div><!-- end landmark-grid -->
+
+      <div class="local-pairing-tip">
+        <span class="pairing-icon">💡</span>
+        <div>
+          <strong>Local Tip — The Perfect Pairing</strong><br>
+          The Picasso Museum and Moco are a one-minute walk apart in El Born. Both take around 1.5 hours each — do them back to back for a full but very rewarding afternoon. Start with Picasso, finish with Moco.
         </div>
-      </div><!-- end attr-gems -->
+      </div>
 
     </section>
 
@@ -826,51 +818,56 @@
       if (e.target === this) closePhotoLightbox();
     });
 
-    const heroContent = {
-      gaudi: {
-        eyebrow: "Barcelona's Must-See Attractions",
-        title: 'Gaudí,<br><em>before anything else.</em>',
-        intro: "There's one name you need to know before you visit Barcelona: Antoni Gaudí. Visionary, genius, artist — but above all, an architect who was so far ahead of his time that the city is still catching up with him. His fingerprints are all over Barcelona, but nothing comes close to his magnum opus: the Sagrada Família.",
-        showVideo: true
-      },
-      culture: {
-        eyebrow: "Culture & Museums",
-        title: 'Three museums<br><em>worth your time.</em>',
-        intro: "Picasso before he became Picasso. Miró taking apart everything painting was supposed to be. And MOCO, which manages to make contemporary art feel like it actually wants you there. Three very different experiences.",
-        showVideo: false
-      },
-      gems: {
-        eyebrow: "Hidden Gems",
-        title: 'Beyond<br><em>the obvious.</em>',
-        intro: "Seven years of living here means I know which places most visitors walk straight past. These are the spots that don't make it onto the standard itinerary, that's a large part of what makes them worth going to.",
-        showVideo: false
-      }
-    };
-
-    function showAttrTab(e, id) {
-      document.querySelectorAll('.attr-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.attr-tab').forEach(b => b.classList.remove('active'));
-      document.getElementById('attr-' + id).classList.add('active');
-      e.currentTarget.classList.add('active');
-      const h = heroContent[id];
-      document.getElementById('hero-eyebrow').textContent = h.eyebrow;
-      document.getElementById('hero-title').innerHTML = h.title;
-      document.getElementById('hero-intro').textContent = h.intro;
-      document.getElementById('hero-video').style.display = h.showVideo ? '' : 'none';
-      const mwb = document.getElementById('mobile-watch-btn');
-      if (h.showVideo) {
-        mwb.classList.remove('force-hide');
-      } else {
-        mwb.classList.add('force-hide');
-      }
-    }
-
     function handleCardKey(event, key) {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         openModal(key);
       }
     }
+
+    // ── FILTER SYSTEM ──
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#attractions-grid .landmark-card');
+    let activeFilters = new Set();
+
+    function applyFilters() {
+      const showAll = activeFilters.size === 0 || activeFilters.has('all');
+      cards.forEach(card => {
+        if (showAll) {
+          card.classList.remove('hidden');
+        } else {
+          const cats = (card.dataset.category || '').split(' ');
+          const match = [...activeFilters].every(f => cats.includes(f));
+          card.classList.toggle('hidden', !match);
+        }
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        if (filter === 'all') {
+          activeFilters.clear();
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        } else {
+          // Deselect All
+          document.querySelector('.filter-btn[data-filter="all"]').classList.remove('active');
+          if (activeFilters.has(filter)) {
+            activeFilters.delete(filter);
+            btn.classList.remove('active');
+          } else {
+            activeFilters.add(filter);
+            btn.classList.add('active');
+          }
+          // If nothing active, revert to All
+          if (activeFilters.size === 0) {
+            document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+          }
+        }
+        applyFilters();
+      });
+    });
 
     function closeModal() {
       document.getElementById('modal-backdrop').classList.remove('active');
