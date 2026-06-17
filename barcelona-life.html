@@ -731,6 +731,17 @@
 
 
     /* ────────────────────────────────────────── */
+    /* TAB SWITCHING                              */
+    /* ────────────────────────────────────────── */
+    function showLifeTab(e, id) {
+      document.querySelectorAll('.attr-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.attr-tab').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('tab-' + id);
+      if (panel) panel.classList.add('active');
+      e.currentTarget.classList.add('active');
+    }
+
+    /* ────────────────────────────────────────── */
     /* FILTER — CULTURA                           */
     /* ────────────────────────────────────────── */
     function filterCultura(cat, btn) {
