@@ -223,6 +223,21 @@
     .img-portrait-center img { width: 100%; display: block; cursor: pointer; transition: transform 0.3s; }
     .img-portrait-center img:hover { transform: scale(1.01); }
 
+    .img-landscape { margin: 32px 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--sand); }
+    .img-landscape img { width: 100%; display: block; cursor: pointer; transition: transform 0.3s; }
+    .img-landscape img:hover { transform: scale(1.01); }
+
+    .text-portrait-wrap { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; margin-bottom: 0; }
+    .text-portrait-wrap.portrait-left { grid-template-columns: 340px 1fr; }
+    .text-portrait-wrap .portrait-img { border-radius: 8px; overflow: hidden; border: 1px solid var(--sand); }
+    .text-portrait-wrap .portrait-img img { width: 100%; display: block; cursor: pointer; transition: transform 0.3s; }
+    .text-portrait-wrap .portrait-img img:hover { transform: scale(1.01); }
+
+    @media (max-width: 680px) {
+      .text-portrait-wrap, .text-portrait-wrap.portrait-left { grid-template-columns: 1fr; }
+      .text-portrait-wrap.portrait-left .portrait-img { order: -1; }
+    }
+
     /* ── SECTION DIVIDER ── */
     .section-divider { height: 1px; background: var(--sand); margin: 56px 0; }
 
@@ -368,13 +383,14 @@
       <!-- The Building -->
       <section class="content-section">
         <h2 class="section-h2">The Building — A Spiral Into Something Unexpected</h2>
-        <div class="body-text">
-          <p>The most iconic feature of CosmoCaixa Barcelona is the spiral corridor that greets you when you arrive. It starts at the top and winds you gradually down to the ground floor, where the main museum begins. It sounds like a simple architectural detail — and it is — but it works. By the time you reach the bottom, you are already inside the experience without quite realising you have started.</p>
-          <p>It sets a tone that the rest of the museum keeps delivering on.</p>
-        </div>
-
-        <div class="img-portrait-center">
-          <img src="assets/images/landmarks/cosmocaixa-barcelona-interior-1.webp" alt="Science exhibit inside CosmoCaixa Barcelona" onclick="openLightbox(0)" loading="lazy" />
+        <div class="text-portrait-wrap">
+          <div class="body-text">
+            <p>The most iconic feature of CosmoCaixa Barcelona is the spiral corridor that greets you when you arrive. It starts at the top and winds you gradually down to the ground floor, where the main museum begins. It sounds like a simple architectural detail — and it is — but it works. By the time you reach the bottom, you are already inside the experience without quite realising you have started.</p>
+            <p>It sets a tone that the rest of the museum keeps delivering on.</p>
+          </div>
+          <div class="portrait-img">
+            <img src="assets/images/landmarks/cosmocaixa-barcelona-interior-1.webp" alt="The spiral staircase at CosmoCaixa Barcelona" onclick="openLightbox(0)" loading="lazy" />
+          </div>
         </div>
       </section>
 
@@ -387,9 +403,8 @@
           <p>The collection spans multiple floors and covers an impressive range — from geology and the origins of the universe to living ecosystems and hands-on science experiments you can interact with directly. This is not a museum where you read about things. You test them, adjust them, and watch them happen in front of you.</p>
           <p>The upper floors occasionally host planetarium-style screenings — documentary films about space and the natural world that would feel at home in an IMAX. Worth checking what's on before you go, as the programme rotates.</p>
         </div>
-
-        <div class="img-portrait-center">
-          <img src="assets/images/landmarks/cosmocaixa-barcelona-interior-2.webp" alt="Hands-on science experiment area at CosmoCaixa Barcelona" onclick="openLightbox(1)" loading="lazy" />
+        <div class="img-landscape">
+          <img src="assets/images/landmarks/cosmocaixa-barcelona-interior-2.webp" alt="Fishtank inside CosmoCaixa Barcelona" onclick="openLightbox(1)" loading="lazy" />
         </div>
       </section>
 
@@ -401,11 +416,17 @@
         <div class="body-text">
           <p>The standout feature of CosmoCaixa Barcelona is the flooded forest and aquarium space. It is a hybrid environment — partly open, partly enclosed — and it is unlike anything else in the city.</p>
           <p>From the outside, you can look down below the waterline and watch the fish and aquatic animals going about their lives. Then you walk in, and suddenly you are at the same level as them, looking through the glass from inside the water. The shift in perspective is genuinely arresting — it takes a second to process.</p>
-          <p>There is also a capybara living in there. If you are visiting with children, consider this your warning: the capybara will end your schedule for the rest of the afternoon, and honestly that is fine.</p>
         </div>
-
-        <div class="img-portrait-center">
-          <img src="assets/images/landmarks/cosmocaixa-barcelona-flooded-forest-1.webp" alt="Flooded forest and aquarium at CosmoCaixa Barcelona" onclick="openLightbox(2)" loading="lazy" />
+        <div class="img-landscape">
+          <img src="assets/images/landmarks/cosmocaixa-barcelona-flooded-forest-1.webp" alt="Large fishtank inside the flooded forest at CosmoCaixa Barcelona" onclick="openLightbox(2)" loading="lazy" />
+        </div>
+        <div class="text-portrait-wrap portrait-left" style="margin-top: 32px;">
+          <div class="portrait-img">
+            <img src="assets/images/landmarks/cosmocaixa-barcelona-forest-2.webp" alt="Inside the flooded forest ecosystem at CosmoCaixa Barcelona" onclick="openLightbox(3)" loading="lazy" />
+          </div>
+          <div class="body-text">
+            <p>There is also a capybara living in there. If you are visiting with children, consider this your warning: the capybara will end your schedule for the rest of the afternoon, and honestly that is fine.</p>
+          </div>
         </div>
       </section>
 
@@ -414,10 +435,15 @@
       <!-- An Honest Aside -->
       <section class="content-section">
         <h2 class="section-h2">An Honest Aside — What Surprised Me</h2>
-        <div class="body-text">
-          <p>Two things.</p>
-          <p>The first was the capybara — I was not expecting to be as delighted by this as I was. But it is hard not to be.</p>
-          <p>The second was the hands-on science section. I went in thinking it was mostly aimed at children, and left having spent considerably longer than I expected adjusting pendulums and testing physical principles I last thought about in school. It is genuinely engaging for adults, not just something to keep children occupied while you wait for the interesting part. There is no waiting for the interesting part — this is the interesting part.</p>
+        <div class="text-portrait-wrap">
+          <div class="body-text">
+            <p>Two things.</p>
+            <p>The first was the capybara — I was not expecting to be as delighted by this as I was. But it is hard not to be.</p>
+            <p>The second was the hands-on science section. I went in thinking it was mostly aimed at children, and left having spent considerably longer than I expected adjusting pendulums and testing physical principles I last thought about in school. It is genuinely engaging for adults, not just something to keep children occupied while you wait for the interesting part. There is no waiting for the interesting part — this is the interesting part.</p>
+          </div>
+          <div class="portrait-img">
+            <img src="assets/images/landmarks/cosmocaixa-barcelona-exterior.webp" alt="Photovoltaic sunflower outside CosmoCaixa Barcelona" onclick="openLightbox(4)" loading="lazy" />
+          </div>
         </div>
       </section>
 
@@ -544,9 +570,11 @@
 
   <script>
     const galleryImages = [
-      { src: 'assets/images/landmarks/cosmocaixa-barcelona-interior-1.webp', alt: 'Science exhibit inside CosmoCaixa Barcelona' },
-      { src: 'assets/images/landmarks/cosmocaixa-barcelona-interior-2.webp', alt: 'Hands-on science experiment area at CosmoCaixa Barcelona' },
-      { src: 'assets/images/landmarks/cosmocaixa-barcelona-flooded-forest-1.webp', alt: 'Flooded forest and aquarium at CosmoCaixa Barcelona' }
+      { src: 'assets/images/landmarks/cosmocaixa-barcelona-interior-1.webp', alt: 'The spiral staircase at CosmoCaixa Barcelona' },
+      { src: 'assets/images/landmarks/cosmocaixa-barcelona-interior-2.webp', alt: 'Fishtank inside CosmoCaixa Barcelona' },
+      { src: 'assets/images/landmarks/cosmocaixa-barcelona-flooded-forest-1.webp', alt: 'Large fishtank inside the flooded forest at CosmoCaixa Barcelona' },
+      { src: 'assets/images/landmarks/cosmocaixa-barcelona-forest-2.webp', alt: 'Inside the flooded forest ecosystem at CosmoCaixa Barcelona' },
+      { src: 'assets/images/landmarks/cosmocaixa-barcelona-exterior.webp', alt: 'Photovoltaic sunflower outside CosmoCaixa Barcelona' }
     ];
     let currentIndex = 0;
 
