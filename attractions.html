@@ -468,7 +468,7 @@
         </article>
 
         <!-- 11. Hospital de Sant Pau -->
-        <article class="landmark-card" role="button" tabindex="0" data-category="architecture hidden-gem" onclick="openModal('santpau')" onkeydown="handleCardKey(event,'santpau')">
+        <article class="landmark-card" role="button" tabindex="0" data-category="architecture hidden-gem" onclick="window.location.href='sant-pau-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='sant-pau-barcelona.html'">
           <div class="unesco-badge">UNESCO SITE</div>
           <div class="card-image">
             <img src="assets/images/landmarks/santpau-0.webp" alt="Hospital de la Santa Creu i Sant Pau" onerror="this.parentElement.style.background='#EDE4CE'">
@@ -476,12 +476,12 @@
           <div class="card-body">
             <h3 class="card-title">Sant Pau</h3>
             <p class="card-summary">Ten minutes from the Sagrada Família and somehow still off most tourist itineraries. One of the most beautiful architectural complexes in the city.</p>
-            <span class="strategy-link">The one you're missing <span class="arrow">→</span></span>
+            <span class="strategy-link"><a href="sant-pau-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
           </div>
         </article>
 
         <!-- 12. CosmoCaixa -->
-        <article class="landmark-card" role="button" tabindex="0" data-category="science" onclick="window.location.href='cosmocaixa-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='cosmocaixa-barcelona.html'">
+        <article class="landmark-card" role="button" tabindex="0" data-category="science hidden-gem" onclick="window.location.href='cosmocaixa-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='cosmocaixa-barcelona.html'">
           <div class="status-badge">SCIENCE MUSEUM</div>
           <div class="card-image"><img src="assets/images/landmarks/cosmocaixa-barcelona-exterior-yourlocal.webp" alt="CosmoCaixa Barcelona science museum exterior" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
@@ -693,33 +693,6 @@
           <h3>Visiting — What to Know</h3>
           <p>The <strong>audio guide is included in your ticket</strong>. You can pick up a device at the entrance or load it directly onto your phone. Given how much detail there is to take in, it is worth using.</p>
           <p>More than any other stop on the Gaudí trail, this is the one that gives you context. Seeing where he started — and then standing later in front of the Sagrada Família — is the only way to truly understand how far he travelled as an artist.</p>
-        `
-      },
-      santpau: {
-        title: "Sant Pau — Barcelona's Best Kept Secret",
-        url: "https://tickets.santpaubarcelona.org/stpmuslinkIV/index.jsp?nom_cache=SANTPAU&property=SANTPAU&grupActiv=1&lang=3",
-        mapUrl: "https://maps.app.goo.gl/mSopKYpocF1z7Dms8",
-        gallery: [
-          "assets/images/landmarks/santpau-1.webp",
-          "assets/images/landmarks/santpau-2.webp",
-          "assets/images/landmarks/santpau-3.webp"
-        ],
-        body: `
-          <p>Most visitors walk straight past it on their way to the Sagrada Família. That's a mistake.</p>
-          <p>The <strong>Hospital de la Santa Creu i Sant Pau</strong> — Hospital of the Holy Cross and Saint Paul — is one of the most stunning architectural complexes in the city, and it still doesn't make it onto most tourist itineraries. If you've spent time with Catalan Modernisme and find yourself wanting more, this is your next stop. It's a ten minute walk from the Sagrada Família. There really is no excuse to skip it.</p>
-          <h3>How It Came to Be</h3>
-          <p>The original hospital had been serving the city since the <strong>15th century</strong>, tucked into El Raval. For hundreds of years it did its job. But Barcelona kept growing, and by the late 19th century the old site simply couldn't keep up.</p>
-          <p>A new plot of land was acquired outside the city boundaries at the time — close to where construction on the Sagrada Família had just begun. In <strong>1902</strong>, architect <strong>Lluís Domènech i Montaner</strong> broke ground on what would become one of the most beautiful hospital complexes ever built.</p>
-          <p>It really is a complex rather than a single building. There's a main pavilion where visitors enter today, and behind it a series of individual buildings, each originally dedicated to treating a specific medical condition. The whole thing is pure Catalan Modernisme — ornate, colourful, and completely unexpected for something that was, until 2009, a fully functioning hospital. It's now a <strong>UNESCO World Heritage Site</strong> and one of the genuine architectural surprises of the city.</p>
-          <h3>Why You Won't Find a Queue</h3>
-          <p>If you're already at the Sagrada Família, this is ten minutes away on foot. The crowds are a fraction of what you'll find at the big Gaudí sites, the architecture is just as extraordinary, and you'll likely have space to stop and actually look at things. That alone makes it worth the detour.</p>
-          <h3>How Long to Allow</h3>
-          <p>Plan for <strong>one to one and a half hours</strong> to see the complex comfortably. If you're into photography, give yourself two hours — the light inside the pavilions and across the courtyards is something else, and there are angles worth taking your time over.</p>
-          <p>Tickets and opening hours at the <a class="inline-link" href="https://tickets.santpaubarcelona.org/stpmuslinkIV/index.jsp?nom_cache=SANTPAU&property=SANTPAU&grupActiv=1&lang=3" target="_blank" rel="noopener">official Sant Pau website</a>.</p>
-          <div class="aside-box">
-            <div class="aside-box-label">Worth Knowing — Christmas at Sant Pau</div>
-            <p>During the Christmas period, the complex hosts a market inside the grounds. You still pay entrance, but what you get in return is the whole place decorated for the season — mulled wine, food stalls, Christmas installations, and one of the most atmospheric settings you'll find in the city at that time of year. It's not widely advertised, which is exactly why it's worth knowing about. More details at <a class="inline-link" href="https://elsllumsdesantpau.com/en/" target="_blank" rel="noopener">elsllumsdesantpau.com</a>.</p>
-          </div>
         `
       },
       miro: {
