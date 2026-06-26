@@ -114,7 +114,11 @@
     .modal-list { margin: 10px 0 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .modal-list li { font-size: 15px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; padding-left: 18px; position: relative; }
     .modal-list li::before { content: '—'; position: absolute; left: 0; color: var(--terracotta); font-weight: 400; }
-    .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: visible; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease; }
+    .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: visible; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.28s ease; }
+    .landmark-card.hidden { opacity: 0; pointer-events: none; position: absolute; visibility: hidden; }
+    .landmark-card.filtering-out { opacity: 0; transform: scale(0.95) translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease; }
+    .landmark-card.filtering-in { animation: filterIn 0.32s ease forwards; }
+    @keyframes filterIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .landmark-card:hover, .landmark-card:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 46px rgba(28,26,23,0.16); outline: none; }
     .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; border-radius: 12px 12px 0 0; }
     .card-image img { width: 100%; height: 238px; display: block; object-fit: cover; transition: transform 0.34s ease; }
@@ -185,7 +189,7 @@
     .filter-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
     .filter-btn.active { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
     .landmark-card { transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.25s ease; }
-    .landmark-card.hidden { display: none; }
+    
     @media (max-width: 768px) {
       .attr-filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
       .filter-btn { flex-shrink: 0; }
@@ -246,6 +250,19 @@
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
     }
+    /* ── GYG AFFILIATE CARD ── */
+    .gyg-card-section { padding: 48px 24px; background: var(--cream); }
+    .gyg-card { max-width: 720px; margin: 0 auto; background: var(--parchment); border: 1px solid var(--sand); border-radius: 12px; overflow: hidden; position: relative; }
+    .gyg-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--terracotta); }
+    .gyg-card-inner { padding: 48px 52px; text-align: center; }
+    .gyg-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 16px; }
+    .gyg-heading { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 300; color: var(--ink); margin-bottom: 16px; line-height: 1.1; }
+    .gyg-body { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.8; color: var(--ink-soft); font-weight: 300; max-width: 480px; margin: 0 auto 28px; }
+    .gyg-btn-row { display: flex; justify-content: center; }
+    .gyg-btn { display: inline-flex; align-items: center; background: var(--terracotta); color: var(--white); padding: 14px 30px; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+    .gyg-btn:hover { background: var(--ink); }
+
+    /* ── PROGRESS FOOTER ── */
     .progress-footer { background: var(--parchment); border-top: 1px solid var(--sand); padding: 26px 40px; text-align: center; }
     .progress-footer p { font-size: 13px; font-weight: 300; letter-spacing: 0.06em; color: var(--ink-soft); text-transform: uppercase; }
   
@@ -471,7 +488,7 @@
         <article class="landmark-card" role="button" tabindex="0" data-category="architecture hidden-gem unesco" onclick="window.location.href='sant-pau-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='sant-pau-barcelona.html'">
           <div class="unesco-badge">UNESCO SITE</div>
           <div class="card-image">
-            <img src="assets/images/landmarks/santpau-0.webp" alt="Hospital de la Santa Creu i Sant Pau" onerror="this.parentElement.style.background='#EDE4CE'">
+            <img src="assets/images/landmarks/sant-pau-barcelona-exterior-yourlocal.webp" alt="Hospital de la Santa Creu i Sant Pau Barcelona" onerror="this.parentElement.style.background='#EDE4CE'">
           </div>
           <div class="card-body">
             <h3 class="card-title">Sant Pau</h3>
@@ -493,6 +510,20 @@
 
       </div><!-- end landmark-grid -->
 
+    </section>
+
+    <!-- GYG AFFILIATE CARD -->
+    <section class="gyg-card-section">
+      <div class="gyg-card">
+        <div class="gyg-card-inner">
+          <p class="gyg-eyebrow">Tours & Tickets</p>
+          <h2 class="gyg-heading">Not sure where to start?</h2>
+          <p class="gyg-body">If you'd rather not plan it all yourself, here's where to browse skip-the-line tickets and tours for Barcelona.</p>
+          <div class="gyg-btn-row">
+            <a href="https://www.getyourguide.com/barcelona-l45/?partner_id=6EBLNFO" target="_blank" rel="noopener sponsored" class="gyg-btn">Browse Barcelona Tours &amp; Tickets →</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="progress-footer">
@@ -827,17 +858,30 @@
     function applyFilters() {
       const showAll = activeFilters.size === 0 || activeFilters.has('all');
       let visibleCards = [];
+
       cards.forEach(card => {
-        if (showAll) {
-          card.classList.remove('hidden');
+        const cats = (card.dataset.category || '').split(' ');
+        const match = showAll || [...activeFilters].every(f => cats.includes(f));
+
+        if (match) {
           visibleCards.push(card);
+          if (card.classList.contains('hidden')) {
+            card.classList.remove('hidden');
+            card.classList.remove('filtering-out');
+            card.classList.add('filtering-in');
+            card.addEventListener('animationend', () => card.classList.remove('filtering-in'), { once: true });
+          }
         } else {
-          const cats = (card.dataset.category || '').split(' ');
-          const match = [...activeFilters].every(f => cats.includes(f));
-          card.classList.toggle('hidden', !match);
-          if (match) visibleCards.push(card);
+          if (!card.classList.contains('hidden')) {
+            card.classList.add('filtering-out');
+            card.addEventListener('transitionend', () => {
+              card.classList.add('hidden');
+              card.classList.remove('filtering-out');
+            }, { once: true });
+          }
         }
       });
+
       updateCounter(visibleCards.length);
       updateSoloCentering(visibleCards);
     }
