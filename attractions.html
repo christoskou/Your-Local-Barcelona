@@ -41,7 +41,7 @@
       "name": "Your Local Barcelona",
       "url": "https://yourlocal.barcelona"
     },
-    "about": ["Sagrada Família", "Park Güell", "Casa Batlló", "La Pedrera", "Palau Güell", "Moco Museum", "Picasso Museum", "Hospital de la Santa Creu i Sant Pau", "Fundació Joan Miró", "Banksy Museum Barcelona", "Casa Vicens", "CosmoCaixa Barcelona"]
+    "about": ["Sagrada Família", "Park Güell", "Casa Batlló", "La Pedrera", "Palau Güell", "Moco Museum", "Picasso Museum", "Hospital de la Santa Creu i Sant Pau", "Fundació Joan Miró", "Banksy Museum Barcelona", "Casa Vicens", "CosmoCaixa Barcelona", "Gaudí Streetlamps Plaça Reial"]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,8 +163,7 @@
     .modal-body a.inline-link { color: var(--terracotta); text-decoration: none; border-bottom: 1px solid rgba(196,96,42,0.38); }
     .modal-body a.inline-link:hover { border-bottom-color: var(--terracotta); }
     .modal-footer { padding: 22px 30px 30px; border-top: 1px solid var(--sand); background: var(--white); }
-    .booking-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; border-radius: 4px; background: var(--ink); color: var(--white); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; transition: all 0.2s; }
-    .booking-btn:hover { background: var(--terracotta); transform: translateY(-2px); }
+    
     .toolbox-row { display: flex; gap: 12px; margin-top: 12px; }
     .toolbox-link { flex: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--sand); border-radius: 4px; background: var(--parchment); color: var(--ink); text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; }
     .toolbox-link:hover { border-color: var(--terracotta); color: var(--terracotta); transform: translateY(-2px); }
@@ -508,6 +507,16 @@
           </div>
         </article>
 
+        <!-- 13. Gaudí Streetlamps -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi hidden-gem" onclick="openModal('gaudistreetlamps')" onkeydown="handleCardKey(event,'gaudistreetlamps')">
+          <div class="card-image"><img src="assets/images/landmarks/gaudi-first-commission-ironwork-detail.webp" alt="Gaudí's first commissioned streetlamps in Plaça Reial Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">The Gaudí Streetlamps</h3>
+            <p class="card-summary">Two lamps in Plaça Reial. Gaudí's first ever commission. Still standing exactly where he put them.</p>
+            <span class="strategy-link">The one you'll walk past <span class="arrow">→</span></span>
+          </div>
+        </article>
+
       </div><!-- end landmark-grid -->
 
     </section>
@@ -553,7 +562,6 @@
       </div>
       <div class="modal-body" id="modal-body"></div>
       <div class="modal-footer">
-        <a class="booking-btn" id="booking-link" href="#" target="_blank" rel="noopener">Official Booking</a>
         <div class="toolbox-row">
           <a class="toolbox-link" id="maps-link" href="#" target="_blank" rel="noopener">⌖ Open in Google Maps</a>
           <a class="toolbox-link" id="tour-link" href="#" target="_blank" rel="noopener" hidden>◎ 360° Visual Tour</a>
@@ -745,6 +753,26 @@
           </div>
         `
       },
+      gaudistreetlamps: {
+        title: "The Gaudí Streetlamps — Where It All Truly Began",
+        url: null,
+        mapUrl: "https://maps.app.goo.gl/ziZngDD832TiSv2H6",
+        gallery: [
+          "assets/images/landmarks/gaudi-first-commission-ironwork-detail.webp",
+          "assets/images/landmarks/gaudi-first-ironwork.webp",
+          "assets/images/landmarks/gaudi-streetlamps-placa-reial-barcelona.webp"
+        ],
+        body: `
+          <p>Congratulations on making it this far down the list. This one isn't really an attraction. It's barely even a stop. It's two lamps in Plaça Reial, one of Barcelona's prettiest squares.</p>
+          <p>And you're probably wondering what on earth is special about two streetlamps.</p>
+          <p>Here's the answer. Before the Sagrada Família, before Casa Vicens, before Gaudí had designed a single building, he designed these; know as <strong>Las Farolas</strong>. Installed in 1879, these are his first ever commissioned work, built exactly to his original drawings, and they are still standing in the same spot in Plaça Reial today. Not a museum piece behind glass. Not a replica. The actual first thing the city of Barcelona ever let him build.</p>
+          <p>It's a strange feeling standing in front of something so small knowing what came after it. The genius who would go on to define an entire architectural movement, who pushed natural shapes and structural engineering further than anyone thought possible, started here. With two lamps in a square.</p>
+          <div class="aside-box">
+            <div class="aside-box-label">Finding Them</div>
+            <p>Find them flanking the fountain in the centre of Plaça Reial — Metro: Liceu (L3), a few minutes off La Rambla.</p>
+          </div>
+        `
+      },
       pedrera: {
         title: "La Pedrera (Casa Milà) — The Architectural Deep-Dive",
         url: "https://lapedrera.com",
@@ -780,7 +808,6 @@
       `;
       document.getElementById('modal-title').textContent = detail.title;
       document.getElementById('modal-body').innerHTML = gallery + detail.body;
-      document.getElementById('booking-link').href = detail.url;
       document.getElementById('maps-link').href = detail.mapUrl;
       const tourLink = document.getElementById('tour-link');
       if (detail.tourUrl) {
