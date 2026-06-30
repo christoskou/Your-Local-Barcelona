@@ -233,6 +233,19 @@
     .ticket-tier:last-child { border-bottom: none; padding-bottom: 0; }
     .ticket-tier-name { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 10px; }
     .ticket-tier-note { font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.75; color: var(--ink-soft); font-weight: 300; font-style: italic; margin-top: 8px; }
+
+    /* ── TICKET COMPARISON TABLE ── */
+    .ticket-table-wrap { overflow-x: auto; margin: 28px 0; border-radius: 8px; border: 1px solid var(--sand); }
+    .ticket-table { width: 100%; border-collapse: collapse; min-width: 560px; background: var(--white); }
+    .ticket-table thead th { background: var(--ink); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 16px 14px; text-align: center; }
+    .ticket-table thead th.ticket-table-feature { text-align: left; color: var(--terracotta-light); }
+    .ticket-table tbody td { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; color: var(--ink-soft); padding: 14px; text-align: center; border-top: 1px solid var(--sand); }
+    .ticket-table tbody td.ticket-table-feature { text-align: left; font-weight: 400; color: var(--ink); }
+    .ticket-table tbody tr:nth-child(even) { background: var(--parchment); }
+    .ticket-table tbody td:not(.ticket-table-feature) { color: var(--terracotta); font-weight: 500; font-size: 16px; }
+    @media (max-width: 860px) {
+      .ticket-table-wrap { -webkit-overflow-scrolling: touch; }
+    }
     .ticket-includes { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
     .ticket-includes li { font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.7; color: var(--ink-soft); font-weight: 300; padding-left: 18px; position: relative; }
     .ticket-includes li::before { content: '—'; position: absolute; left: 0; color: var(--terracotta); font-weight: 400; }
@@ -547,44 +560,48 @@
           <p>This is the part most guides get wrong or skip entirely. Casa Batlló has six ticket categories, and the difference between them is bigger than the price tag suggests.</p>
         </div>
 
-        <div style="margin: 28px 0;">
-          <div class="ticket-tier">
-            <div class="ticket-tier-name">Blue Ticket</div>
-            <ul class="ticket-includes">
-              <li>Entrance to Casa Batlló</li>
-              <li>Audio guide</li>
-              <li>Gaudí Cube — immersive 360° screen room</li>
-            </ul>
-            <div class="ticket-tier-note">The straightforward option if you just want to see the house.</div>
-          </div>
-          <div class="ticket-tier">
-            <div class="ticket-tier-name">Silver Ticket</div>
-            <ul class="ticket-includes">
-              <li>Everything in Blue</li>
-              <li>Dragon's Rooftop — the famous scaled roof itself, not just views of it</li>
-            </ul>
-          </div>
-          <div class="ticket-tier">
-            <div class="ticket-tier-name">Gold Ticket</div>
-            <ul class="ticket-includes">
-              <li>Everything in Silver</li>
-              <li>Augmented reality tablet experience</li>
-              <li>Gaudí Dome — immersive room exploring Gaudí's younger years</li>
-              <li>Concierge Room — the original, fully restored concierge quarters</li>
-              <li>Batlló family's private residence, restored with original furniture</li>
-            </ul>
-            <div class="ticket-tier-note">This is where the experience moves from "see the building" to "understand the people who lived in it."</div>
-          </div>
-          <div class="ticket-tier">
-            <div class="ticket-tier-name">Platinum Ticket</div>
-            <ul class="ticket-includes">
-              <li>Everything in Gold</li>
-              <li>Priority pass to skip the queue</li>
-              <li>Flexible date changes</li>
-              <li>Free cancellation</li>
-            </ul>
-            <div class="ticket-tier-note">The choice if your schedule isn't fixed yet, or you simply don't want to plan around a fixed slot.</div>
-          </div>
+        <div class="ticket-table-wrap">
+          <table class="ticket-table">
+            <thead>
+              <tr>
+                <th class="ticket-table-feature">Feature</th>
+                <th>Blue</th>
+                <th>Silver</th>
+                <th>Gold</th>
+                <th>Platinum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ticket-table-feature">Entrance + audio guide</td>
+                <td>✓</td><td>✓</td><td>✓</td><td>✓</td>
+              </tr>
+              <tr>
+                <td class="ticket-table-feature">Gaudí Cube</td>
+                <td>✓</td><td>✓</td><td>✓</td><td>✓</td>
+              </tr>
+              <tr>
+                <td class="ticket-table-feature">Dragon's Rooftop</td>
+                <td>—</td><td>✓</td><td>✓</td><td>✓</td>
+              </tr>
+              <tr>
+                <td class="ticket-table-feature">AR tablet experience</td>
+                <td>—</td><td>—</td><td>✓</td><td>✓</td>
+              </tr>
+              <tr>
+                <td class="ticket-table-feature">Gaudí Dome + Concierge Room</td>
+                <td>—</td><td>—</td><td>✓</td><td>✓</td>
+              </tr>
+              <tr>
+                <td class="ticket-table-feature">Family's private residence</td>
+                <td>—</td><td>—</td><td>✓</td><td>✓</td>
+              </tr>
+              <tr>
+                <td class="ticket-table-feature">Priority queue + flexible dates + free cancellation</td>
+                <td>—</td><td>—</td><td>—</td><td>✓</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="btn-row">
@@ -609,6 +626,12 @@
         <div class="btn-row">
           <a href="https://gyg.me/YsAMiBuN" target="_blank" rel="nofollow noopener sponsored" class="btn-primary">Book Casa Batlló Morning Access →</a>
         </div>
+
+        <h3 class="section-h3" style="text-align: center;">Compare and Book Directly</h3>
+        <div data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-widget="activities" data-gyg-number-of-items="3" data-gyg-cmp="casa-battlo" data-gyg-partner-id="6EBLNFO" data-gyg-tour-ids="398519,168768,431708">
+          <span>Powered by <a target="_blank" rel="sponsored" href="https://www.getyourguide.com/barcelona-l45/">GetYourGuide</a></span>
+        </div>
+
         <p class="affiliate-disclosure">Affiliate links — I earn a small commission if you book through these links, at no extra cost to you.</p>
         <p class="pricing-note">Casa Batlló uses dynamic pricing, so prices vary by date and time slot. Don't be surprised if two different days show different prices for the same ticket type.</p>
 
