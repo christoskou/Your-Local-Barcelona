@@ -37,6 +37,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yourlocal.barcelona/casa-batllo-barcelona</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yourlocal.barcelona/shopping-barcelona</loc>
     <priority>0.8</priority>
   </url>
