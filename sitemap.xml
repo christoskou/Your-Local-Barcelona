@@ -9,6 +9,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yourlocal.barcelona/airport-transfer-barcelona</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yourlocal.barcelona/attractions</loc>
     <priority>0.8</priority>
   </url>
