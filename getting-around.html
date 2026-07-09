@@ -455,7 +455,8 @@
 <div class="tab-nav">
   <button class="tab-btn active" onclick="showTab(event,'walking')">🚶 Walking</button>
   <button class="tab-btn" onclick="showTab(event,'transport')">🚇 Public Transport</button>
-  <button class="tab-btn" onclick="showTab(event,'airport')">✈️ Airport to City</button>
+  <a class="tab-btn" href="barcelona-transport-tickets.html" style="text-decoration:none; display:inline-flex; align-items:center;">🎫 Tickets</a>
+  <a class="tab-btn" href="airport-transfer-barcelona.html" style="text-decoration:none; display:inline-flex; align-items:center;">✈️ Airport to City</a>
   <button class="tab-btn" onclick="showTab(event,'taxis')">🚕 Taxis</button>
   <button class="tab-btn" onclick="showTab(event,'bikes')">🚲 Bikes & Scooters</button>
   <button class="tab-btn" onclick="showTab(event,'mistakes')">⚠️ Common Mistakes</button>
@@ -521,6 +522,10 @@
   </div>
   <div id="sub-tickets" class="sub-panel">
     <p class="body-text">Choosing the right ticket before you arrive will save you time, money, and confusion at the machine. Here's every option explained clearly.</p>
+    <div style="background:var(--parchment); border:1px solid var(--sand); border-radius:6px; padding:16px 20px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span style="font-family:'DM Sans',sans-serif; font-size:14px; font-weight:300; color:var(--ink-soft);">Want the full picture on T-Casual, Hola Barcelona and Aerobus?</span>
+      <a href="barcelona-transport-tickets.html" style="display:inline-flex; align-items:center; background:var(--terracotta); color:var(--white); padding:10px 20px; border-radius:2px; font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; white-space:nowrap; transition:background 0.2s;" onmouseover="this.style.background='#1C1A17'" onmouseout="this.style.background='#C4602A'">See the full breakdown of every ticket type →</a>
+    </div>
     <div class="ticket-table-wrap">
       <table class="ticket-table">
         <thead>
@@ -564,93 +569,6 @@
       <div class="transfer-rule-title">⏱ The 75-Minute Transfer Rule</div>
       <div class="transfer-rule-text">All integrated tickets (except the Single) allow free transfers between metro, bus, tram and suburban trains within 75 minutes — counted as one journey. Always tap in at every interchange.</div>
     </div>
-  </div>
-</div>
-
-<!-- AIRPORT -->
-<div id="tab-airport" class="tab-content">
-  <div class="section-header"><span class="section-icon">✈️</span><h2 class="section-title">Barcelona Airport to City — What to Take</h2></div>
-  <div style="background:var(--parchment); border:1px solid var(--sand); border-radius:6px; padding:16px 20px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-    <span style="font-family:'DM Sans',sans-serif; font-size:14px; font-weight:300; color:var(--ink-soft);">Looking for the full breakdown — Aerobus, L9, train, taxi and night bus?</span>
-    <a href="airport-transfer-barcelona.html" style="display:inline-flex; align-items:center; background:var(--terracotta); color:var(--white); padding:10px 20px; border-radius:2px; font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; white-space:nowrap; transition:background 0.2s;" onmouseover="this.style.background='#1C1A17'" onmouseout="this.style.background='#C4602A'">Read our full Airport Transfer guide →</a>
-  </div>
-  <p class="body-text">The easiest way to get between Barcelona Airport and the city centre is the <strong>Aerobus</strong> — you'll find the stop right outside the terminal as soon as you exit. It drops you into the heart of the city in about 20 to 30 minutes, depending on traffic.</p>
-  <div class="warning-box"><p><strong>Important:</strong> The Aerobus is not included in your T-Casual or any other city transport card. It requires a separate ticket. If you're planning to use it both ways, buying a return saves you money.</p></div>
-  <div class="aerobus-grid">
-    <div class="aerobus-card">
-      <div class="aerobus-card-header a1"><span class="aerobus-badge">A1</span><span class="aerobus-card-title">Terminal 1</span></div>
-      <div class="aerobus-card-body">
-        <div class="aerobus-schedule-title">🕐 Schedule — 24hrs, every day</div>
-        <div class="aerobus-schedule">
-          <div class="schedule-row"><span>05:00 – 06:40</span><span>Every 10 min</span></div>
-          <div class="schedule-row highlight"><span>06:40 – 21:55</span><span>Every 5 min</span></div>
-          <div class="schedule-row"><span>21:55 – 00:35</span><span>Every 10 min</span></div>
-          <div class="schedule-row"><span>00:35 – 05:00</span><span>Every 20 min</span></div>
-        </div>
-        <div class="aerobus-schedule-title" style="margin-top:16px;">🛑 Stops</div>
-        <div class="aerobus-stops-inline">
-          <span class="astop">✈️ Terminal 1</span><span class="astop-arrow">→</span>
-          <span class="astop">Plaça Espanya</span><span class="astop-arrow">→</span>
-          <span class="astop">Gran Via – Borrell</span><span class="astop-arrow">→</span>
-          <span class="astop">Plaça Universitat</span><span class="astop-arrow">→</span>
-          <span class="astop">⭐ Plaça Catalunya</span>
-        </div>
-      </div>
-    </div>
-    <div class="aerobus-card">
-      <div class="aerobus-card-header a2"><span class="aerobus-badge">A2</span><span class="aerobus-card-title">Terminal 2</span></div>
-      <div class="aerobus-card-body">
-        <div class="aerobus-schedule-title">🕐 Schedule — 24hrs, every day</div>
-        <div class="aerobus-schedule">
-          <div class="schedule-row" style="visibility:hidden;"><span>–</span><span>–</span></div>
-          <div class="schedule-row highlight"><span>05:35 – 23:00</span><span>Every 10 min</span></div>
-          <div class="schedule-row"><span>23:00 – 05:35</span><span>Every 20 min</span></div>
-          <div class="schedule-row" style="visibility:hidden;"><span>–</span><span>–</span></div>
-        </div>
-        <div class="aerobus-schedule-title" style="margin-top:16px;">🛑 Stops</div>
-        <div class="aerobus-stops-inline">
-          <span class="astop">✈️ Terminal 2B</span><span class="astop-arrow">→</span>
-          <span class="astop">Terminal 2C</span><span class="astop-arrow">→</span>
-          <span class="astop">Plaça Espanya</span><span class="astop-arrow">→</span>
-          <span class="astop">Gran Via – Borrell</span><span class="astop-arrow">→</span>
-          <span class="astop">Plaça Universitat</span><span class="astop-arrow">→</span>
-          <span class="astop">⭐ Plaça Catalunya</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="things-to-know">
-    <div class="ttk-title">📋 Things to Know</div>
-    <div class="ttk-item">
-      <div class="ttk-icon">🔄</div>
-      <div>
-        <div class="ttk-item-title">Return journey — same stops, opposite direction</div>
-        <div class="ttk-item-desc">The return stops are the same but in reverse. The key thing: <strong>make sure you board the correct line for your terminal — A1 for Terminal 1, A2 for Terminal 2.</strong> Getting this wrong when you're heading to the airport is not a fun experience.</div>
-      </div>
-    </div>
-    <div class="ttk-item">
-      <div class="ttk-icon">💺</div>
-      <div>
-        <div class="ttk-item-title">Board at Plaça Catalunya for a better chance of a seat</div>
-        <div class="ttk-item-desc">If your hotel isn't near Plaça Espanya, board at Plaça Catalunya instead. The bus can get busy, and starting from the last stop gives you a much better chance of finding a seat.</div>
-      </div>
-    </div>
-    <div class="ttk-item">
-      <div class="ttk-icon">🎫</div>
-      <div>
-        <div class="ttk-item-title">Where to buy your ticket</div>
-        <div class="ttk-item-desc">You have three options:
-          <ul class="ttk-list">
-            <li>Self-service ticket machines at both end-of-line stops (airport and Plaça Catalunya)</li>
-            <li>Online in advance via GetYourGuide below</li>
-            <li>From the driver on board — cards accepted, but buying in advance speeds up boarding for everyone</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div data-gyg-href="https://widget.getyourguide.com/default/activities.frame" data-gyg-locale-code="en-US" data-gyg-widget="activities" data-gyg-number-of-items="1" data-gyg-cmp="Transport" data-gyg-partner-id="6EBLNFO" data-gyg-tour-ids="1106572">
-    <span>Powered by <a target="_blank" rel="sponsored" href="https://www.getyourguide.com/barcelona-l45/">GetYourGuide</a></span>
   </div>
 </div>
 
