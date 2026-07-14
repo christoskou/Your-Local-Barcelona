@@ -37,6 +37,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yourlocal.barcelona/font-magica-montjuic-barcelona.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yourlocal.barcelona/cosmocaixa-barcelona</loc>
     <priority>0.8</priority>
   </url>
