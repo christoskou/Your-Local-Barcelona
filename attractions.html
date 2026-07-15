@@ -107,7 +107,8 @@
 
     .landmark-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 12px); margin: 0 auto; }
-    .landmark-grid .landmark-card.solo-card { grid-column: 1 / -1; max-width: calc(50% - 12px); margin: 0 auto; }
+    .landmark-card.no-match { opacity: 0.45; }
+    .landmark-card.no-match:hover { opacity: 1; }
     .aside-box { background: var(--parchment); border: 1px solid var(--sand); border-radius: 6px; padding: 18px 22px; margin-top: 18px; }
     .aside-box-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 8px; }
     .aside-box p { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.75; margin: 0; }
@@ -115,10 +116,7 @@
     .modal-list li { font-size: 15px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; padding-left: 18px; position: relative; }
     .modal-list li::before { content: '—'; position: absolute; left: 0; color: var(--terracotta); font-weight: 400; }
     .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: visible; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.28s ease; }
-    .landmark-card.hidden { opacity: 0; pointer-events: none; position: absolute; visibility: hidden; }
-    .landmark-card.filtering-out { opacity: 0; transform: scale(0.95) translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease; }
-    .landmark-card.filtering-in { animation: filterIn 0.32s ease forwards; }
-    @keyframes filterIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    
     .landmark-card:hover, .landmark-card:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 46px rgba(28,26,23,0.16); outline: none; }
     .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; border-radius: 12px 12px 0 0; }
     .card-image img { width: 100%; height: 238px; display: block; object-fit: cover; transition: transform 0.34s ease; }
@@ -184,7 +182,7 @@
 
     /* Filter buttons */
     .attr-filters-sticky { position: sticky; top: 92px; z-index: 500; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); padding: 16px 40px; margin: 0 -40px 20px; }
-    .attr-filters { display: flex; gap: 8px; margin-bottom: 0; flex-wrap: wrap; }
+    .attr-filters { display: flex; gap: 8px; margin-bottom: 0; flex-wrap: wrap; justify-content: center; }
     .filter-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 20px; border: 1px solid var(--sand); border-radius: 999px; background: var(--white); color: var(--ink-soft); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
     .filter-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
     .filter-btn.active { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
@@ -192,7 +190,7 @@
     
     @media (max-width: 768px) {
       .attr-filters-sticky { top: 77px; padding: 12px 24px; margin: 0 -24px 16px; }
-      .attr-filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .attr-filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; justify-content: flex-start; }
       .filter-btn { flex-shrink: 0; }
     }
     @media (max-width: 860px) {
@@ -615,31 +613,6 @@
 
   <script>
     const attractionDetails = {
-      sagrada: {
-        title: "Sagrada Família — Gaudí's Unfinished Masterpiece",
-        url: "https://sagradafamilia.org",
-        mapUrl: "https://maps.app.goo.gl/TNXkZe9BH2oyLx869",
-        gallery: [
-          "assets/images/landmarks/sagrada-1.webp",
-          "assets/images/landmarks/sagrada-2.webp",
-          "assets/images/landmarks/sagrada-3.webp"
-        ],
-        body: `
-          <p>There's one name you need to know before you visit Barcelona: <strong>Antoni Gaudí</strong>. Visionary, genius, artist — but above all, an architect who was so far ahead of his time that the city is still catching up with him. His fingerprints are all over Barcelona, but nothing comes close to his magnum opus: the <strong>Sagrada Família</strong>.</p>
-          <p>It is, without question, the most visited and most photographed spot in the city — and once you see it in person, you'll understand why.</p>
-          <p>Construction began in <strong>1882</strong> under the original architect, <strong>Francisco de Paula del Villar</strong>. Gaudí took over just a year later, in 1883, and dedicated the next <strong>43 years of his life</strong> to the project. He knew he would never see it finished — and he was right. He died in 1926 with the church still far from complete.</p>
-          <p>That date matters for another reason too: <strong>February 2026 marked exactly 100 years since Gaudí's death</strong> — and it's also the moment the Sagrada Família officially became the <strong>tallest church in the world</strong>, standing at <strong>172 metres</strong>. Deliberately one metre shorter than <strong>Montjuïc mountain</strong>, which peaks at 173 metres. Gaudí believed no work of man should surpass the work of nature.</p>
-          <h3>The Facades — Three Stories in Stone</h3>
-          <p>Walk around the outside of the church and you're already getting a history lesson. There are two completed facades to admire, and a third still on its way.</p>
-          <p><strong>The Nativity Facade</strong> (East) — This is the one Gaudí got to see during his lifetime, and it shows. Every surface is alive with detail — rounded, organic figures that feel like they've grown out of the stone rather than been carved into it. The whole facade is a celebration of the birth and early life of Jesus, wrapped in heavy inspiration from the natural world. It's joyful, warm, and endlessly intricate.</p>
-          <p><strong>The Passion Facade</strong> (West) — Completed in <strong>1982</strong> to mark 100 years since construction began, this side tells a very different story. Designed by sculptor <strong>Josep Maria Subirachs</strong>, the figures here are angular, skeletal, and deliberately stark. This is the suffering and death of Christ — the scenes walk you through the Passion Week, and the mood is exactly as heavy as that sounds. The contrast with the Nativity Facade is striking and entirely intentional.</p>
-          <p><strong>The Glory Facade</strong> (South) — Still under construction, this will eventually be the main entrance to the church. It's designed to represent the path to God — the most ambitious of the three, and the one Gaudí considered the most important.</p>
-          <h3>Visiting — What You Need to Know</h3>
-          <p><strong>Book early. Like, really early.</strong> Tickets sell out at least two weeks in advance, sometimes more. The moment your travel dates are confirmed, this should be the very first thing you book. Not the hotel. Not the flights. This.</p>
-          <p>Head straight to the <a class="inline-link" href="https://sagradafamilia.org" target="_blank" rel="noopener"><strong>official website</strong></a> or the official app. The internet is full of "Skip the Line" offers from third-party resellers — ignore all of them. Every single ticket holder enters through the same queue regardless of where they bought their ticket, so you'd just be paying more for the privilege of feeling organised.</p>
-          <p><strong>The Towers</strong> — A lift takes you up, but the only way back down is a narrow, winding stone staircase. Worth knowing before you commit. That said, many people find the real magic is actually at ground level: standing inside what feels like a forest made of stone, with kaleidoscopic light pouring through the stained glass. That alone is worth every cent of the ticket.</p>
-        `
-      },
       guell: {
         title: "Park Güell — More Than Just a View",
         url: "https://parkguell.barcelona/en/buy-tickets",
@@ -863,53 +836,36 @@
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('#attractions-grid .landmark-card');
     const resultsCount = document.getElementById('results-count');
+    const grid = document.getElementById('attractions-grid');
     let activeFilters = new Set();
 
-    function updateCounter(visibleCount) {
-      if (activeFilters.size === 0 || activeFilters.has('all')) {
+    function updateCounter(matchCount, showAll) {
+      if (showAll) {
         resultsCount.textContent = '';
       } else {
-        resultsCount.textContent = visibleCount + (visibleCount === 1 ? ' site' : ' sites') + ' shown';
-      }
-    }
-
-    function updateSoloCentering(visibleCards) {
-      // Remove solo class from all first
-      cards.forEach(c => c.classList.remove('solo-card'));
-      if (visibleCards.length === 1) {
-        visibleCards[0].classList.add('solo-card');
+        resultsCount.textContent = matchCount + (matchCount === 1 ? ' match' : ' matches') + ' — shown first';
       }
     }
 
     function applyFilters() {
       const showAll = activeFilters.size === 0 || activeFilters.has('all');
-      let visibleCards = [];
+      const cardArray = Array.from(cards);
+      let matchCount = 0;
 
-      cards.forEach(card => {
+      cardArray.forEach(card => {
         const cats = (card.dataset.category || '').split(' ');
         const match = showAll || [...activeFilters].every(f => cats.includes(f));
-
-        if (match) {
-          visibleCards.push(card);
-          if (card.classList.contains('hidden')) {
-            card.classList.remove('hidden');
-            card.classList.remove('filtering-out');
-            card.classList.add('filtering-in');
-            card.addEventListener('animationend', () => card.classList.remove('filtering-in'), { once: true });
-          }
-        } else {
-          if (!card.classList.contains('hidden')) {
-            card.classList.add('filtering-out');
-            card.addEventListener('transitionend', () => {
-              card.classList.add('hidden');
-              card.classList.remove('filtering-out');
-            }, { once: true });
-          }
-        }
+        card.classList.toggle('no-match', !match && !showAll);
+        if (match) matchCount++;
       });
 
-      updateCounter(visibleCards.length);
-      updateSoloCentering(visibleCards);
+      const reordered = [
+        ...cardArray.filter(c => !c.classList.contains('no-match')),
+        ...cardArray.filter(c => c.classList.contains('no-match'))
+      ];
+      reordered.forEach(card => grid.appendChild(card));
+
+      updateCounter(matchCount, showAll);
     }
 
     filterBtns.forEach(btn => {
