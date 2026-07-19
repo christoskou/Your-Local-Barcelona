@@ -177,6 +177,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+    body.modal-open { overflow: hidden; }
 
     /* ── NAV ── */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
@@ -206,6 +207,29 @@
     /* ── FLOATING BACK BUTTON ── */
     .back-float { position: fixed; top: 128px; left: 32px; z-index: 850; display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand); border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: all 0.2s; }
     .back-float:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); box-shadow: 0 6px 24px rgba(196,96,42,0.25); }
+
+    /* ── SECTION NAV ── */
+    .section-nav { position: fixed; top: 150px; left: 32px; width: 160px; z-index: 840; display: none; }
+    .section-nav.with-back-float { top: 200px; }
+    .section-nav-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 14px; }
+    .section-nav a { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 7px 0 7px 12px; border-left: 2px solid var(--sand); transition: all 0.2s; }
+    .section-nav a:hover { color: var(--terracotta); }
+    .section-nav a.active { color: var(--terracotta); font-weight: 500; border-left-color: var(--terracotta); }
+    @media (min-width: 1300px) {
+      .section-nav { display: block; }
+      .section-nav-trigger, .section-nav-drawer, .section-nav-backdrop { display: none !important; }
+    }
+    .section-nav-trigger { position: fixed; bottom: 24px; right: 16px; z-index: 850; display: inline-flex; align-items: center; gap: 8px; background: var(--terracotta); color: var(--white); border: none; border-radius: 999px; padding: 12px 20px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 4px 20px rgba(28,26,23,0.18); cursor: pointer; }
+    .section-nav-backdrop { display: none; position: fixed; inset: 0; z-index: 950; background: rgba(28,26,23,0.4); }
+    .section-nav-backdrop.open { display: block; }
+    .section-nav-drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 960; background: var(--cream); border-top: 1px solid var(--sand); border-radius: 16px 16px 0 0; padding: 24px 28px 32px; transform: translateY(100%); transition: transform 0.3s ease; max-height: 70vh; overflow-y: auto; }
+    .section-nav-drawer.open { transform: translateY(0); }
+    .section-nav-drawer-handle { width: 36px; height: 4px; background: var(--sand); border-radius: 2px; margin: 0 auto 18px; }
+    .section-nav-drawer a { display: block; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--sand); }
+    .section-nav-drawer a.active { color: var(--terracotta); font-weight: 500; }
+    @media (max-width: 1299px) { .section-nav-trigger { display: inline-flex; } }
+    .content-section[id] { scroll-margin-top: 130px; }
+    @media (max-width: 768px) { .content-section[id] { scroll-margin-top: 100px; } }
 
     /* ── PAGE HERO ── */
     .page-hero { margin-top: 110px; position: relative; overflow: hidden; min-height: 480px; display: flex; align-items: flex-end; }
@@ -348,7 +372,6 @@
       .nav-right { display: none; }
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
-      .back-float { display: none; }
       .nearby-grid { grid-template-columns: 1fr; }
       .text-portrait-wrap, .text-portrait-wrap.portrait-left { grid-template-columns: 1fr; }
       .text-portrait-wrap.portrait-left .portrait-img { order: -1; }
@@ -356,6 +379,7 @@
     @media (max-width: 768px) {
       nav { padding: 12px 16px; }
       .nav-logo img { height: 62px; width: 62px; }
+      .back-float { top: 98px; left: 16px; font-size: 10px; padding: 8px 14px; }
       .page-hero { margin-top: 88px; }
       .page-hero-inner { padding: 52px 24px 44px; }
       .content-wrap { padding: 44px 24px 60px; }
@@ -421,6 +445,16 @@
   <!-- FLOATING BACK BUTTON -->
   <a href="attractions.html" class="back-float">← Attractions</a>
 
+  <!-- SECTION JUMP NAV -->
+  <div class="section-nav with-back-float" id="section-nav">
+    <div class="section-nav-eyebrow">On This Page</div>
+  </div>
+  <button class="section-nav-trigger" id="section-nav-trigger" aria-label="Jump to section">Sections</button>
+  <div class="section-nav-backdrop" id="section-nav-backdrop"></div>
+  <div class="section-nav-drawer" id="section-nav-drawer">
+    <div class="section-nav-drawer-handle"></div>
+  </div>
+
   <!-- HERO -->
   <div class="page-hero">
     <div class="page-hero-bg">
@@ -443,7 +477,7 @@
     <div class="content-wrap">
 
       <!-- What Is Casa Batlló? -->
-      <section class="content-section">
+      <section class="content-section" id="what-is-casa-batllo">
         <h2 class="section-h2">What Is Casa Batlló?</h2>
         <div class="body-text">
           <p>Right on the Passeig de Gràcia, Casa Batlló is hard to miss — its dragon-scale roof and organic, skeletal balconies look like nothing else on the street. Or the planet, really.</p>
@@ -454,7 +488,7 @@
       <div class="section-divider"></div>
 
       <!-- The House That Was Almost Demolished -->
-      <section class="content-section">
+      <section class="content-section" id="history" data-nav-label="History">
         <h2 class="section-h2 multiline">The House That Was Almost Demolished<br>A Story Worth Knowing</h2>
         <div class="body-text">
           <p>Here's the detail most visitors never learn: Casa Batlló wasn't originally Gaudí's building at all. The house already existed — a fairly ordinary residential building designed decades earlier — when textile industrialist Josep Batlló bought it in 1903 and asked Gaudí to do something with it.</p>
@@ -477,7 +511,7 @@
       <div class="section-divider"></div>
 
       <!-- The Dragon, The Saint and The Skeleton -->
-      <section class="content-section">
+      <section class="content-section" id="design-meaning" data-nav-label="Design & Meaning">
         <h2 class="section-h2 multiline">The Dragon, the Saint and the Skeleton<br>What the Design Actually Means</h2>
         <div class="body-text">
           <p>Locals don't just call it Casa Batlló. The building's nickname is Casa dels Ossos — the House of Bones — because of the visceral, skeletal quality of the balconies and columns. You'll also hear it called the House of Yawns, the House of Masks, and the House of the Dragon, depending who you ask.</p>
@@ -491,7 +525,7 @@
       <div class="section-divider"></div>
 
       <!-- The Staircase That Feels Like the Sea -->
-      <section class="content-section">
+      <section class="content-section" id="staircase" data-nav-label="The Staircase">
         <h2 class="section-h2">The Staircase That Feels Like the Sea</h2>
         <div class="staircase-layout">
           <div class="portrait-img">
@@ -510,7 +544,7 @@
       <div class="section-divider"></div>
 
       <!-- The Augmented Reality Experience -->
-      <section class="content-section">
+      <section class="content-section" id="ar-experience" data-nav-label="AR Experience">
         <h2 class="section-h2">The Augmented Reality Experience</h2>
         <div class="body-text">
           <p>The AR tablet, included in Gold and Platinum tickets, isn't just a gimmick layered on top of the visit — it's designed to show you where Gaudí actually got his ideas. As you move through the house, it overlays the natural forms that inspired specific details: the fireplace, for instance, was originally conceived in the shape of a mushroom, and several of the ventilation features take their form from fish gills. The whole point is to make the house's logic visible — Gaudí wasn't decorating randomly, he was translating nature into architecture, room by room, and the AR layer is genuinely good at showing you that connection rather than just pointing a camera at things.</p>
@@ -523,7 +557,7 @@
       <div class="section-divider"></div>
 
       <!-- The Ceiling That Looks Like a Whirlpool -->
-      <section class="content-section">
+      <section class="content-section" id="whirlpool-ceiling" data-nav-label="Whirlpool Ceiling">
         <h2 class="section-h2">The Ceiling That Looks Like a Whirlpool</h2>
         <div class="body-text">
           <p>Stand in the main room and look up. The ceiling spirals outward from a central point like water draining — or filling — depending on how your brain wants to read it. Gaudí carved it to suggest a whirlpool, and the central light fixture sits exactly where the eye is pulled, so the whole room genuinely feels like it's moving even though nothing is.</p>
@@ -537,7 +571,7 @@
       <div class="section-divider"></div>
 
       <!-- Night Experience -->
-      <section class="content-section">
+      <section class="content-section" id="night-experience" data-nav-label="Night Experience">
         <h2 class="section-h2 multiline">Live Music on the Dragon's Rooftop<br>The Night Experience</h2>
         <div class="body-text">
           <p>If you can time your trip around it, the night visit is worth serious consideration. Every evening that there's a live performance, Casa Batlló opens at 20:00 for an evening visit that includes entry to the house plus roughly an hour of live music staged on the rooftop terrace — genre changes night to night, so what you get is genuinely different depending on when you go.</p>
@@ -554,7 +588,7 @@
       <div class="section-divider"></div>
 
       <!-- Ticket Types -->
-      <section class="content-section">
+      <section class="content-section" id="tickets" data-nav-label="Tickets">
         <h2 class="section-h2 multiline">Casa Batlló Ticket Types Explained<br>Which One Should You Book?</h2>
         <div class="body-text">
           <p>This is the part most guides get wrong or skip entirely. Casa Batlló has six ticket categories, and the difference between them is bigger than the price tag suggests.</p>
@@ -644,7 +678,7 @@
       <div class="section-divider"></div>
 
       <!-- Visiting -->
-      <section class="content-section">
+      <section class="content-section" id="visiting" data-nav-label="Visiting">
         <h2 class="section-h2">Visiting Casa Batlló Barcelona</h2>
         <div class="body-text">
           <p>One thing to keep in mind: the interior is on the smaller side, which means it can get crowded fast. Book the earliest morning slot you can — the architecture hits differently when you're not shoulder to shoulder with a tour group. Normal entrance starts at 9:00am; Morning Access gets you in at 8:30 or 8:45am, before the doors officially open to everyone else.</p>
@@ -675,10 +709,10 @@
       <div class="section-divider"></div>
 
       <!-- What's Nearby -->
-      <section class="content-section">
+      <section class="content-section" id="nearby">
         <h2 class="section-h2">What's Nearby</h2>
         <div class="nearby-grid">
-          <a href="#" class="nearby-card">
+          <a href="la-pedrera-barcelona.html" class="nearby-card">
             <div class="nearby-card-label">Same street · 5 min walk</div>
             <div class="nearby-card-title">La Pedrera</div>
             <div class="nearby-card-desc">Gaudí's other major Passeig de Gràcia building, a short walk up the same boulevard — a natural pairing for a Gaudí-focused afternoon.</div>
@@ -699,7 +733,7 @@
       <div class="section-divider"></div>
 
       <!-- FAQ -->
-      <section class="content-section">
+      <section class="content-section" id="faq">
         <h2 class="section-h2">Frequently Asked Questions</h2>
 
         <div class="faq-item">
@@ -834,6 +868,66 @@
       if (e.key === 'ArrowLeft') moveLightbox(-1);
       if (e.key === 'ArrowRight') moveLightbox(1);
     });
+  </script>
+
+  <script>
+    // Section jump nav — auto-build + scrollspy
+    (function() {
+      var sections = Array.prototype.slice.call(
+        document.querySelectorAll('.content-wrap > .content-section[id]')
+      );
+      if (!sections.length) return;
+
+      var rail = document.getElementById('section-nav');
+      var drawer = document.getElementById('section-nav-drawer');
+      var trigger = document.getElementById('section-nav-trigger');
+      var backdrop = document.getElementById('section-nav-backdrop');
+
+      sections.forEach(function(section) {
+        var h2 = section.querySelector('.section-h2');
+        var label = section.dataset.navLabel ||
+          (h2 ? h2.childNodes[0].textContent.trim() : section.id);
+
+        var railLink = document.createElement('a');
+        railLink.href = '#' + section.id;
+        railLink.textContent = label;
+        railLink.dataset.target = section.id;
+        rail.appendChild(railLink);
+
+        var drawerLink = document.createElement('a');
+        drawerLink.href = '#' + section.id;
+        drawerLink.textContent = label;
+        drawerLink.dataset.target = section.id;
+        drawerLink.addEventListener('click', closeDrawer);
+        drawer.appendChild(drawerLink);
+      });
+
+      function setActive(id) {
+        document.querySelectorAll('#section-nav a, #section-nav-drawer a').forEach(function(a) {
+          a.classList.toggle('active', a.dataset.target === id);
+        });
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: '-140px 0px -70% 0px', threshold: 0 });
+      sections.forEach(function(s) { observer.observe(s); });
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        document.body.classList.add('modal-open');
+      }
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        document.body.classList.remove('modal-open');
+      }
+      trigger.addEventListener('click', openDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+    })();
   </script>
 
 </body>

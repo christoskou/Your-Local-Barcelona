@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Barcelona Life — Film, Music & the 1992 Olympics | Your Local Barcelona</title>
-  <meta name="description" content="Barcelona through film, music, the 1992 Olympics and a local's shopping guide. Is Zara cheaper in Barcelona? Maremagnum Sunday opening, Inditex brands, Rebajas sales, VAT refund tips — written by a resident." />
+  <meta name="description" content="Barcelona through film, music and the legacy of the 1992 Olympics — Derek Redmond, Freddie Mercury, the Dream Team, and the transformation that shaped the city today." />
   <link rel="canonical" href="https://yourlocal.barcelona/barcelona-life.html" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
@@ -52,13 +52,10 @@
       "Barcelona films",
       "Barcelona music",
       "Barcelona culture guide",
-      "shopping in Barcelona",
-      "is Zara cheaper in Barcelona",
-      "Inditex brands Spain",
-      "Maremagnum Sunday opening",
-      "Barcelona VAT refund tourist",
-      "Barcelona Rebajas sales",
-      "El Corte Inglés tourist discount"
+      "Barcelona food scene",
+      "El Nacional Barcelona",
+      "Time Out Market Barcelona",
+      "best food halls Barcelona"
     ]
   }
   </script>
@@ -169,6 +166,7 @@
     .cat-badge.music   { background: #2D6A4F; color: var(--white); }
     .cat-badge.moment  { background: var(--ink); color: var(--white); }
     .cat-badge.venue   { background: #5C3D8F; color: var(--white); }
+    .cat-badge.food-hall { background: var(--terracotta); color: var(--white); }
 
     /* ── OLYMPICS EDITORIAL INTRO ── */
     .olympics-intro { margin-bottom: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--sand); }
@@ -223,6 +221,7 @@
     .modal-cat-badge.music  { background: #2D6A4F; color: var(--white); }
     .modal-cat-badge.moment { background: var(--ink); color: var(--white); }
     .modal-cat-badge.venue  { background: #5C3D8F; color: var(--white); }
+    .modal-cat-badge.food-hall { background: var(--terracotta); color: var(--white); }
     .modal-platform-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: rgba(28,26,23,0.08); color: var(--ink); border: 1px solid var(--sand); transition: all 0.2s; }
     .modal-platform-badge:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
     .modal-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 400; color: var(--ink); line-height: 1.05; }
@@ -397,6 +396,7 @@
       <div class="attr-tabs" role="tablist">
         <button class="attr-tab active" onclick="showLifeTab(event,'cultura')" role="tab">🎬 Barcelona Cultura</button>
         <button class="attr-tab" onclick="showLifeTab(event,'olympics')" role="tab">🏅 The 1992 Olympics</button>
+        <button class="attr-tab" onclick="showLifeTab(event,'food')" role="tab">🍽 Barcelona Food</button>
       </div>
 
       <!-- ══════════════════════════════════ -->
@@ -536,6 +536,26 @@
 
       </div><!-- end tab-olympics -->
 
+      <!-- ══════════════════════════════════ -->
+      <!-- TAB 3 — BARCELONA FOOD            -->
+      <!-- ══════════════════════════════════ -->
+      <div id="tab-food" class="attr-panel">
+        <div class="panel-layout">
+
+          <aside class="filter-sidebar" aria-label="Filter by category">
+            <p class="filter-label">Filter by</p>
+            <ul class="filter-list" role="list">
+              <li><button class="filter-btn active" onclick="filterFood('all', this)">All</button></li>
+              <li><button class="filter-btn" onclick="filterFood('food-hall', this)">🍽 Food Halls</button></li>
+            </ul>
+          </aside>
+
+          <div class="landmark-grid" id="food-grid">
+            <!-- Injected by renderFoodCards() -->
+          </div>
+        </div>
+      </div><!-- end tab-food -->
+
 
     </section>
 
@@ -615,6 +635,37 @@
       <div class="modal-footer">
         <a class="modal-footer-btn secondary" id="mo-maps-btn" href="#" target="_blank" rel="noopener" hidden>⌖ Open in Google Maps</a>
         <a class="modal-footer-btn secondary" id="mo-yt-btn" href="#" target="_blank" rel="noopener" hidden>▶ Watch on YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- MODAL — Barcelona Food                                     -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="modal-food" role="dialog" aria-modal="true" aria-labelledby="modal-food-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div style="flex:1; min-width:0;">
+          <div class="modal-header-meta">
+            <span class="modal-cat-badge" id="mf-cat-badge"></span>
+          </div>
+          <h2 class="modal-title" id="modal-food-title"></h2>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close" onclick="closeModal('modal-food')">×</button>
+      </div>
+      <div class="modal-body" id="modal-food-body">
+        <!-- Personal photo -->
+        <img class="modal-location-photo" id="mf-photo" src="" alt="" onerror="this.style.display='none'">
+        <!-- Description -->
+        <div class="modal-description" id="mf-description"></div>
+        <!-- YouTube embed — optional -->
+        <div class="modal-video" id="mf-video-wrap" style="display:none;">
+          <iframe id="mf-video-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen title="Video"></iframe>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a class="modal-footer-btn secondary" id="mf-maps-btn" href="#" target="_blank" rel="noopener" hidden>⌖ Open in Google Maps</a>
+        <a class="modal-footer-btn secondary" id="mf-yt-btn" href="#" target="_blank" rel="noopener" hidden>▶ Watch on YouTube</a>
       </div>
     </div>
   </div>
@@ -728,7 +779,45 @@
       // Add entries here
     };
 
+    /*
+    ──────────────────────────────────────────────
+    HOW TO ADD A FOOD ENTRY
+    ──────────────────────────────────────────────
+    category: 'food-hall' (add more as the tab grows)
+    standaloneUrl: if set, the card links directly to that page and
+      skips the modal entirely — use this for entries that already
+      have a full standalone page (matches how Sagrada Família,
+      Moco, Sant Pau etc. work on attractions.html).
+      Leave unset/empty for entries that should open the modal
+      (matches Park Güell / La Pedrera pattern — content lives here
+      until it earns a standalone page of its own).
+    ──────────────────────────────────────────────
+    */
 
+    const foodItems = {
+      'time-out-market': {
+        title: 'Time Out Market Barcelona',
+        category: 'food-hall',
+        categoryLabel: 'Food Hall',
+        cardImage: 'assets/images/barcelona-life/time-out-market-card.webp',
+        cardSummary: 'A curated food hall inside Maremàgnum, with some of the city\'s best kitchens under one roof.',
+        cardCta: 'Full guide',
+        standaloneUrl: 'time-out-market-barcelona.html'
+      },
+      'el-nacional': {
+        title: 'El Nacional',
+        category: 'food-hall',
+        categoryLabel: 'Food Hall',
+        cardImage: 'assets/images/barcelona-life/el-nacional-card.webp',
+        cardSummary: 'Four restaurant concepts and a bar inside a beautifully restored Modernist building on Passeig de Gràcia.',
+        cardCta: 'Read more',
+        photo: 'assets/images/barcelona-life/el-nacional-interior.webp',
+        photoAlt: 'Interior of El Nacional, Barcelona',
+        mapsUrl: '', // add once confirmed
+        youtubeId: '', // optional
+        description: `<p>Add El Nacional's story and visiting notes here.</p>`
+      }
+    };
 
     /* ────────────────────────────────────────── */
     /* TAB SWITCHING                              */
@@ -803,6 +892,18 @@
       updateGridCenter('olympics-grid');
     }
 
+    /* ────────────────────────────────────────── */
+    /* FILTER — FOOD                              */
+    /* ────────────────────────────────────────── */
+    function filterFood(cat, btn) {
+      document.querySelectorAll('#tab-food .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#food-grid .landmark-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+      });
+      updateGridCenter('food-grid');
+    }
+
     /* Re-evaluate the lone-card centering after filtering */
     function updateGridCenter(gridId) {
       const grid = document.getElementById(gridId);
@@ -868,6 +969,37 @@
         grid.appendChild(card);
       });
       updateGridCenter('olympics-grid');
+    }
+
+    function renderFoodCards() {
+      const grid = document.getElementById('food-grid');
+      grid.innerHTML = '';
+      Object.entries(foodItems).forEach(([key, item]) => {
+        const card = document.createElement('article');
+        card.className = 'landmark-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.dataset.category = item.category;
+
+        if (item.standaloneUrl) {
+          card.onclick = () => window.location.href = item.standaloneUrl;
+          card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.location.href = item.standaloneUrl; } };
+        } else {
+          card.onclick = () => openLifeModal('food', key);
+          card.onkeydown = (e) => handleLifeCardKey(e, 'food', key);
+        }
+
+        card.innerHTML = `
+          <div class="cat-badge ${item.category}">${item.categoryLabel}</div>
+          <div class="card-image"><img src="${item.cardImage}" alt="${item.title}" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-summary">${item.cardSummary}</p>
+            <span class="strategy-link">${item.cardCta} <span class="arrow">→</span></span>
+          </div>`;
+        grid.appendChild(card);
+      });
+      updateGridCenter('food-grid');
     }
 
     /* ────────────────────────────────────────── */
@@ -965,6 +1097,49 @@
         }
 
         document.getElementById('modal-olympics').classList.add('active');
+
+      } else if (tab === 'food') {
+        const item = foodItems[key];
+        document.getElementById('modal-food-title').textContent = item.title;
+
+        const badge = document.getElementById('mf-cat-badge');
+        badge.textContent = item.categoryLabel;
+        badge.className = 'modal-cat-badge ' + item.category;
+
+        const photo = document.getElementById('mf-photo');
+        if (item.photo) {
+          photo.src = item.photo;
+          photo.alt = item.photoAlt || item.title;
+          photo.style.display = '';
+        } else {
+          photo.style.display = 'none';
+        }
+
+        document.getElementById('mf-description').innerHTML = item.description || '';
+
+        const videoWrap = document.getElementById('mf-video-wrap');
+        const iframe = document.getElementById('mf-video-iframe');
+        const ytBtn = document.getElementById('mf-yt-btn');
+        if (item.youtubeId) {
+          iframe.src = 'https://www.youtube.com/embed/' + item.youtubeId;
+          videoWrap.style.display = '';
+          ytBtn.href = 'https://www.youtube.com/watch?v=' + item.youtubeId;
+          ytBtn.hidden = false;
+        } else {
+          iframe.src = '';
+          videoWrap.style.display = 'none';
+          ytBtn.hidden = true;
+        }
+
+        const mapsBtn = document.getElementById('mf-maps-btn');
+        if (item.mapsUrl) {
+          mapsBtn.href = item.mapsUrl;
+          mapsBtn.hidden = false;
+        } else {
+          mapsBtn.hidden = true;
+        }
+
+        document.getElementById('modal-food').classList.add('active');
       }
 
       document.body.classList.add('modal-open');
@@ -1012,6 +1187,17 @@
     /* ────────────────────────────────────────── */
     renderCulturaCards();
     renderOlympicsCards();
+    renderFoodCards();
+
+    // Deep link support — e.g. barcelona-life.html#food lands directly on the Food tab
+    if (location.hash === '#food') {
+      document.querySelectorAll('.attr-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.attr-tab').forEach(b => b.classList.remove('active'));
+      const foodPanel = document.getElementById('tab-food');
+      const foodTabBtn = document.querySelector('.attr-tab[onclick*="\'food\'"]');
+      if (foodPanel) foodPanel.classList.add('active');
+      if (foodTabBtn) foodTabBtn.classList.add('active');
+    }
 
   </script>
 </body>

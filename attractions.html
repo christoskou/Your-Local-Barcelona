@@ -408,7 +408,7 @@
         </article>
 
         <!-- 4. La Pedrera -->
-        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture unesco" onclick="openModal('pedrera')" onkeydown="handleCardKey(event,'pedrera')">
+        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture unesco" onclick="window.location.href='la-pedrera-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='la-pedrera-barcelona.html';}">
           <div class="unesco-badge">UNESCO SITE</div>
           <div class="status-badge">Weather Check</div>
           <div class="card-image"><img src="assets/images/landmarks/pedrera-0.webp" alt="La Pedrera"></div>
@@ -510,7 +510,7 @@
         </article>
 
         <!-- 13. Gaudí Streetlamps -->
-        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi hidden-gem" onclick="openModal('gaudistreetlamps')" onkeydown="handleCardKey(event,'gaudistreetlamps')">
+        <article class="landmark-card" role="button" tabindex="0" data-category="gaudi hidden-gem free-outdoors" onclick="openModal('gaudistreetlamps')" onkeydown="handleCardKey(event,'gaudistreetlamps')">
           <div class="card-image"><img src="assets/images/landmarks/gaudi-first-commission-ironwork-detail.webp" alt="Gaudí's first commissioned streetlamps in Plaça Reial Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">The Gaudí Streetlamps</h3>
@@ -742,25 +742,6 @@
           <div class="aside-box">
             <div class="aside-box-label">Finding Them</div>
             <p>Find them flanking the fountain in the centre of Plaça Reial — Metro: Liceu (L3), a few minutes off La Rambla.</p>
-          </div>
-        `
-      },
-      pedrera: {
-        title: "La Pedrera (Casa Milà) — The Architectural Deep-Dive",
-        url: "https://lapedrera.com",
-        mapUrl: "https://maps.app.goo.gl/DPKMLagoPQGGfcTL9",
-        gallery: [
-          "assets/images/landmarks/pedrera-1.webp",
-          "assets/images/landmarks/pedrera-2.webp",
-          "assets/images/landmarks/pedrera-3.webp"
-        ],
-        body: `
-          <p>A few blocks up from Casa Batlló, La Pedrera ripples along the street like a wave frozen in stone. Where Casa Batlló is dreamlike and sensory, La Pedrera is for those who want to understand how Gaudí's genius actually worked in practice.</p>
-          <p>You can walk through a beautifully preserved early 20th-century apartment, fully furnished, and get a real sense of what it meant to <em>live</em> inside one of his buildings. Then there's the attic, with its famous arch structure, and the rooftop — home to the iconic warrior chimney sculptures that look like they belong in a sci-fi film.</p>
-          <p><strong>Weather note:</strong> the rooftop is exposed to the elements and can close if conditions are poor. Check the forecast before you book, or at least before you go. Tickets at <a class="inline-link" href="https://lapedrera.com" target="_blank" rel="noopener">the official La Pedrera site</a>.</p>
-          <div class="aside-box">
-            <div class="aside-box-label">An Interesting Aside</div>
-            <p>La Pedrera is a UNESCO World Heritage Site and one of the most visited buildings in Barcelona — which makes it all the more remarkable that one of its apartments is still privately inhabited today. The tenant, living quite literally inside one of the world's most famous landmarks, eventually wrote a book about what daily life actually looks like when thousands of tourists pass by your front door every single day. As you can imagine, it is quite the story.</p>
           </div>
         `
       }

@@ -5,35 +5,35 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/getting-around</loc>
+    <loc>https://yourlocal.barcelona/getting-around.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/airport-transfer-barcelona</loc>
+    <loc>https://yourlocal.barcelona/airport-transfer-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/barcelona-transport-tickets</loc>
+    <loc>https://yourlocal.barcelona/barcelona-transport-tickets.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/attractions</loc>
+    <loc>https://yourlocal.barcelona/attractions.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/sagrada-familia</loc>
+    <loc>https://yourlocal.barcelona/sagrada-familia.html</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/banksy-museum-barcelona</loc>
+    <loc>https://yourlocal.barcelona/banksy-museum-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/casa-vicens-barcelona</loc>
+    <loc>https://yourlocal.barcelona/casa-vicens-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/moco-museum-barcelona</loc>
+    <loc>https://yourlocal.barcelona/moco-museum-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
@@ -41,35 +41,43 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/cosmocaixa-barcelona</loc>
+    <loc>https://yourlocal.barcelona/cosmocaixa-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/sant-pau-barcelona</loc>
+    <loc>https://yourlocal.barcelona/sant-pau-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/casa-batllo-barcelona</loc>
+    <loc>https://yourlocal.barcelona/casa-batllo-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/shopping-barcelona</loc>
+    <loc>https://yourlocal.barcelona/la-pedrera-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/barcelona-life</loc>
+    <loc>https://yourlocal.barcelona/shopping-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/stay-safe</loc>
+    <loc>https://yourlocal.barcelona/barcelona-life.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/work-with-me</loc>
+    <loc>https://yourlocal.barcelona/time-out-market-barcelona.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://yourlocal.barcelona/stay-safe.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yourlocal.barcelona/about</loc>
+    <loc>https://yourlocal.barcelona/work-with-me.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yourlocal.barcelona/about.html</loc>
     <priority>0.7</priority>
   </url>
 </urlset>
