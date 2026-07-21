@@ -213,7 +213,8 @@
     .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.48); }
     .page-hero-inner { position: relative; z-index: 1; max-width: 860px; width: 100%; margin: 0 auto; padding: 64px 48px 60px; }
     .eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 18px; }
-    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5.5vw, 68px); font-weight: 300; line-height: 1.06; color: var(--white); margin-bottom: 22px; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5.5vw, 68px); font-weight: 300; line-height: 1.06; color: var(--white); margin-bottom: 12px; }
+    .page-title-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(18px, 2.2vw, 24px); font-weight: 400; color: var(--terracotta-light); margin-bottom: 22px; display: block; }
     .page-intro { font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.8; color: rgba(253,250,244,0.7); max-width: 600px; font-weight: 300; }
 
     /* ── CONTENT ── */
@@ -314,6 +315,7 @@
       .nav-right { display: none; }
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
+      .back-float { display: none; }
       .nearby-grid { grid-template-columns: 1fr; }
       .text-portrait-wrap, .text-portrait-wrap.portrait-left { grid-template-columns: 1fr; }
       .text-portrait-wrap.portrait-left .portrait-img { order: -1; }
@@ -344,7 +346,7 @@
     <a href="index.html" class="nav-logo">
       <img src="logo.png" alt="Your Local Barcelona" />
     </a>
-    <div class="nav-right">
+    <div class="nav-right" style="display:flex; align-items:center;">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
         <li><a href="getting-around.html">Getting Around</a></li>
@@ -409,7 +411,8 @@
     </div>
     <div class="page-hero-inner">
       <div class="eyebrow">Gaudí · Passeig de Gràcia · UNESCO World Heritage Site</div>
-      <h1 class="page-title">La Pedrera<br>Casa Milà's Rooftop & Attic</h1>
+      <h1 class="page-title">Casa Milà</h1>
+      <p class="page-title-sub">La Pedrera</p>
       <p class="page-intro">A wave frozen in stone on Passeig de Gràcia — the deeper architectural visit for anyone who wants to understand how Gaudí's genius actually worked.</p>
     </div>
   </div>
@@ -462,10 +465,6 @@
         <div class="img-landscape">
           <img src="assets/images/landmarks/la-pedrera-rooftop-chimneys-barcelona.webp" alt="Warrior chimney sculptures on La Pedrera's rooftop, Barcelona" onclick="openLightbox(1)" loading="lazy" />
         </div>
-        <div class="btn-row">
-          <a href="#" target="_blank" rel="nofollow noopener sponsored" class="btn-primary" data-gyg-tour-id="TODO">Check La Pedrera Tickets & Prices →</a>
-        </div>
-        <p class="affiliate-disclosure">Affiliate links — I earn a small commission if you book through these links, at no extra cost to you.</p>
       </section>
 
       <div class="section-divider"></div>
@@ -477,6 +476,23 @@
           <div class="aside-box-label">An Interesting Aside</div>
           <p>La Pedrera is a UNESCO World Heritage Site and one of the most visited buildings in Barcelona — which makes it all the more remarkable that one of its apartments is still privately inhabited today. The tenant, living quite literally inside one of the world's most famous landmarks, eventually wrote a book about what daily life actually looks like when thousands of tourists pass by your front door every single day. As you can imagine, it is quite the story.</p>
         </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Tickets -->
+      <section class="content-section" id="tickets" data-nav-label="Tickets">
+        <h2 class="section-h2">Tickets</h2>
+        <div data-gyg-href="https://widget.getyourguide.com/default/activities.frame"
+             data-gyg-locale-code="en-US"
+             data-gyg-widget="activities"
+             data-gyg-number-of-items="3"
+             data-gyg-cmp="La_Pedrera"
+             data-gyg-partner-id="6EBLNFO"
+             data-gyg-tour-ids="1381568,1381571,1381569">
+          <span>Powered by <a target="_blank" rel="sponsored" href="https://www.getyourguide.com/barcelona-l45/">GetYourGuide</a></span>
+        </div>
+        <p class="affiliate-disclosure">Affiliate link — I earn a small commission if you book through these links, at no extra cost to you.</p>
       </section>
 
       <div class="section-divider"></div>
@@ -509,13 +525,26 @@
       <div class="section-divider"></div>
 
       <!-- What's Nearby -->
-      <section class="content-section" id="nearby">
+      <section class="content-section" id="nearby" data-nav-label="Nearby">
         <h2 class="section-h2">What's Nearby</h2>
         <div class="nearby-grid">
           <a href="casa-batllo-barcelona.html" class="nearby-card">
-            <div class="nearby-card-label">Same street · 6 min walk</div>
+            <div class="nearby-card-label">🏛 Gaudí · Eixample</div>
             <div class="nearby-card-title">Casa Batlló</div>
             <div class="nearby-card-desc">A six-minute walk down Passeig de Gràcia — the more dreamlike, sensory counterpart to La Pedrera's architectural focus.</div>
+            <div class="nearby-card-link" style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--terracotta);margin-top:10px;">Full guide →</div>
+          </a>
+          <a href="sagrada-familia.html" class="nearby-card">
+            <div class="nearby-card-label">🏛 Gaudí · Eixample</div>
+            <div class="nearby-card-title">Sagrada Família</div>
+            <div class="nearby-card-desc">The natural endpoint of a Gaudí afternoon — from the architectural logic of La Pedrera to the full spectacle of the basilica.</div>
+            <div class="nearby-card-link" style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--terracotta);margin-top:10px;">Full guide →</div>
+          </a>
+          <a href="casa-vicens-barcelona.html" class="nearby-card">
+            <div class="nearby-card-label">🏛 Gaudí · Gràcia</div>
+            <div class="nearby-card-title">Casa Vicens</div>
+            <div class="nearby-card-desc">Gaudí's first house commission — a completely different, earlier style that shows where it all began before the stone waves of La Pedrera.</div>
+            <div class="nearby-card-link" style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--terracotta);margin-top:10px;">Full guide →</div>
           </a>
         </div>
       </section>
