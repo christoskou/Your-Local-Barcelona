@@ -140,6 +140,33 @@
     /* ── SHARED COMPONENT STYLES (from barcelona-life) ── */
     .mall-entry { margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(217,201,168,0.5); }
     .mall-entry:last-of-type { border-bottom: none; }
+    .timeout-inline-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid var(--sand);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--white);
+      text-decoration: none;
+      margin: 14px 0 4px;
+      transition: box-shadow 0.2s ease;
+    }
+    .timeout-inline-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    .timeout-inline-card img {
+      width: 110px;
+      height: 78px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
+    .timeout-inline-card-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      padding-right: 16px;
+    }
     .mall-name { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: var(--ink); margin-bottom: 14px; }
     .mall-body p { font-size: 15px; line-height: 1.85; color: var(--ink-soft); margin-bottom: 14px; }
     .mall-body p:last-child { margin-bottom: 0; }
@@ -260,7 +287,7 @@
   <!-- NAV -->
   <nav>
     <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
-    <div class="nav-right">
+    <div class="nav-right" style="display:flex; align-items:center;">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
         <li><a href="getting-around.html">Getting Around</a></li>
@@ -339,10 +366,12 @@
               <div class="mall-entry">
                 <div class="mall-name">Maremagnum</div>
                 <div class="mall-body">
-                  <p>Most shops in Barcelona close on Sundays and public holidays. That is just how retail works here — and it catches a lot of visitors off guard. Maremagnum is the exception. It sits at the end of La Rambla on a pier in Port Vell harbour, and it is the only mall in the city open every single day of the year, including bank holidays.</p>
-                  <p>The main reason to go is the third floor. <strong>Time Out Market</strong> is a large food hall where Time Out editors have brought together some of the better local restaurants under one roof. No fast food chains, no standard mall fare — these are actual places worth visiting in their own right, just gathered in one space.</p>
-                  <p>One thing worth knowing before you arrive: none of the restaurants have their own seating. There is one large shared space, indoors and out, for everyone. If you are with a group, each person can order from a completely different place and sit together at the same table. In practice it works better than it sounds. The outdoor terrace has views over the port and the city skyline. Depending on when you visit, there are occasional live events and DJ sets running inside.</p>
-                </div>
+                  <p>Most shops in Barcelona close on Sundays and public holidays. That is just how retail works here and it catches a lot of visitors off guard. Maremagnum is the exception. It sits at the end of La Rambla on a pier in Port Vell harbour, and it is the only mall in the city open 364 days the year, including bank holidays. The only exemption it might be on Christmas Day when it is either closed or working less hours.</p>
+                  <p>The main reason to go is the third floor. <strong>Time Out Market</strong> is a large food hall where Time Out editors have brought together some of the better local restaurants under one roof. No fast food chains, no standard mall fare. These are actual places worth visiting in their own right, just gathered in one space.</p>
+                  <a href="time-out-market-barcelona.html" class="timeout-inline-card">
+                    <img src="assets/images/landmarks/time-out-market-card.webp" alt="Time Out Market Barcelona food hall">
+                    <span class="timeout-inline-card-label">Time Out Market Barcelona</span>
+                  </a>
               </div>
 
               <div class="mall-entry">

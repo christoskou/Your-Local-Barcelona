@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Barcelona Attractions Guide — Sagrada Família, Park Güell, Casa Batlló & More</title>
+  <title>Barcelona Attractions Guide — Sagrada Família, Park Güell, Casa Batlló & More | Your Local Barcelona</title>
   <meta name="description" content="Sagrada Família, Park Güell, Casa Batlló, Moco, Sant Pau and more — honest local tips and no inflated prices. A resident's guide to booking Barcelona's best attractions." />
   <link rel="canonical" href="https://yourlocal.barcelona/attractions.html" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+
+  <!-- Google Analytics — ALWAYS FIRST, before OG tags -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2WR2FY18P');
+  </script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -121,12 +130,11 @@
     .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; border-radius: 12px 12px 0 0; }
     .card-image img { width: 100%; height: 238px; display: block; object-fit: cover; transition: transform 0.34s ease; }
     .landmark-card:hover .card-image img, .landmark-card:focus-visible .card-image img { transform: scale(1.035); }
-    .status-badge { position: absolute; bottom: 14px; right: 14px; background: var(--ink); color: var(--white); border-radius: 999px; padding: 7px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 8px 18px rgba(28,26,23,0.18); z-index: 10; }
     .unesco-badge { position: absolute; top: 14px; right: 14px; background: #2B5EA7; color: var(--white); border-radius: 999px; padding: 7px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 8px 18px rgba(0,0,0,0.22); display: flex; align-items: center; gap: 5px; z-index: 10; }
     .unesco-badge::before { content: '🏛'; font-size: 11px; }
     .results-count { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; color: var(--ink-soft); letter-spacing: 0.06em; margin-bottom: 24px; opacity: 0.65; min-height: 18px; }
     .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
-    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 29px; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.08; }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 29px; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.08; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-summary { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; margin-bottom: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .strategy-link { margin-top: auto; align-self: center; border: 0; background: transparent; color: var(--terracotta); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; cursor: pointer; padding: 6px 0 2px; }
     .strategy-link .arrow { display: inline-block; transition: transform 0.22s ease; }
@@ -181,7 +189,7 @@
     .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
 
     /* Filter buttons */
-    .attr-filters-sticky { position: sticky; top: 92px; z-index: 500; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); padding: 16px 40px; margin: 0 -40px 20px; }
+    .attr-filters-sticky { position: sticky; top: var(--nav-h, 92px); z-index: 500; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); padding: 16px 40px; margin: 0 -40px 20px; }
     .attr-filters { display: flex; gap: 8px; margin-bottom: 0; flex-wrap: wrap; justify-content: center; }
     .filter-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 20px; border: 1px solid var(--sand); border-radius: 999px; background: var(--white); color: var(--ink-soft); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
     .filter-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
@@ -189,7 +197,7 @@
     .landmark-card { transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.25s ease; }
     
     @media (max-width: 768px) {
-      .attr-filters-sticky { top: 77px; padding: 12px 24px; margin: 0 -24px 16px; }
+      .attr-filters-sticky { top: var(--nav-h, 77px); padding: 12px 24px; margin: 0 -24px 16px; }
       .attr-filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; justify-content: flex-start; }
       .filter-btn { flex-shrink: 0; }
     }
@@ -270,19 +278,11 @@
     .footer-social-link:hover { border-color: var(--terracotta); color: var(--terracotta); }
     .footer-social-link svg { width: 18px; height: 18px; fill: currentColor; display: block; }
   </style>
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Q2WR2FY18P');
-  </script>
 </head>
 <body>
   <nav>
     <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
-    <div class="nav-right">
+    <div class="nav-right" style="display:flex; align-items:center;">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
         <li><a href="getting-around.html">Getting Around</a></li>
@@ -375,23 +375,21 @@
         <!-- 1. Sagrada Família -->
         <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture unesco" onclick="window.location='sagrada-familia.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location='sagrada-familia.html'}"  >
           <div class="unesco-badge">UNESCO SITE</div>
-          <div class="status-badge">Book Early</div>
           <div class="card-image"><img src="assets/images/landmarks/sagrada-0.webp" alt="Sagrada Família"></div>
           <div class="card-body">
             <h3 class="card-title">Sagrada Família</h3>
-            <p class="card-summary">Gaudí's unfinished masterpiece, now the tallest church in the world and the city's essential booking.</p>
-            <span class="strategy-link">Plan this stop now <span class="arrow">→</span></span>
+            <p class="card-summary">Gaudí's unfinished masterpiece. Now the tallest church in the world, and the city's essential booking.</p>
+            <span class="strategy-link"><a href="sagrada-familia.html" style="color:inherit;text-decoration:none;">Plan this stop now <span class="arrow">→</span></a></span>
           </div>
         </article>
 
         <!-- 2. Park Güell -->
         <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture unesco" onclick="openModal('guell')" onkeydown="handleCardKey(event,'guell')">
           <div class="unesco-badge">UNESCO SITE</div>
-          <div class="status-badge">Timed Entry</div>
           <div class="card-image"><img src="assets/images/landmarks/guell-0.webp" alt="Park Güell"></div>
           <div class="card-body">
             <h3 class="card-title">Park Güell</h3>
-            <p class="card-summary">More than the mosaic lizard: book the Monumental Zone and leave time for the free forest paths.</p>
+            <p class="card-summary">More than the mosaic lizard. Book the Monumental Zone, then leave time for the free forest paths.</p>
             <span class="strategy-link">See the strategy <span class="arrow">→</span></span>
           </div>
         </article>
@@ -402,7 +400,7 @@
           <div class="card-image"><img src="assets/images/landmarks/casa-batllo-barcelona-exterior-yourlocal.webp" alt="Casa Batlló Barcelona dragon-scale roof and facade on Passeig de Gràcia" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">Casa Batlló</h3>
-            <p class="card-summary">The House of Bones. Gaudí's dragon-scale masterpiece on Passeig de Gràcia — immersive, theatrical, and unlike anything else in the city.</p>
+            <p class="card-summary">The House of Bones. Gaudí's dragon-scale roof and facade on Passeig de Gràcia, immersive and theatrical.</p>
             <span class="strategy-link"><a href="casa-batllo-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
           </div>
         </article>
@@ -410,12 +408,11 @@
         <!-- 4. La Pedrera -->
         <article class="landmark-card" role="button" tabindex="0" data-category="gaudi architecture unesco" onclick="window.location.href='la-pedrera-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='la-pedrera-barcelona.html';}">
           <div class="unesco-badge">UNESCO SITE</div>
-          <div class="status-badge">Weather Check</div>
           <div class="card-image"><img src="assets/images/landmarks/pedrera-0.webp" alt="La Pedrera"></div>
           <div class="card-body">
             <h3 class="card-title">La Pedrera</h3>
-            <p class="card-summary">The deeper architectural visit: apartment, attic, and the warrior-chimney rooftop.</p>
-            <span class="strategy-link">Explore the architecture <span class="arrow">→</span></span>
+            <p class="card-summary">The deeper architectural visit. Apartment, attic, and the warrior-chimney rooftop.</p>
+            <span class="strategy-link"><a href="la-pedrera-barcelona.html" style="color:inherit;text-decoration:none;">Explore the architecture <span class="arrow">→</span></a></span>
           </div>
         </article>
 
@@ -425,7 +422,7 @@
           <div class="card-image"><img src="assets/images/landmarks/palauguell-0.webp" alt="Palau Güell" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">Palau Güell</h3>
-            <p class="card-summary">The project that started it all — a young Gaudí, a blank cheque, and the beginning of one of architecture's most remarkable partnerships.</p>
+            <p class="card-summary">The first commission Eusebi Güell gave Gaudí. Grand and dark, unlike his later, lighter work.</p>
             <span class="strategy-link">Where it all began <span class="arrow">→</span></span>
           </div>
         </article>
@@ -436,51 +433,47 @@
           <div class="card-image"><img src="assets/images/landmarks/casa-vicens-barcelona-exterior-facade-yourlocal.webp" alt="Casa Vicens Barcelona Gaudí Gràcia exterior facade" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">Casa Vicens</h3>
-            <p class="card-summary">Gaudí's very first residential project, tucked away in Gràcia. Smaller and quieter than the Passeig de Gràcia landmarks — and the one that puts all the others into context.</p>
+            <p class="card-summary">Gaudí's first residential project, tucked away in Gràcia. Smaller, quieter, and full of context.</p>
             <span class="strategy-link"><a href="casa-vicens-barcelona.html" style="color:inherit;text-decoration:none;">Casa Vicens Barcelona — Gaudí's First House <span class="arrow">→</span></a></span>
           </div>
         </article>
 
         <!-- 7. Moco Museum -->
         <article class="landmark-card" role="button" tabindex="0" data-category="art museums" onclick="window.location.href='moco-museum-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='moco-museum-barcelona.html'">
-          <div class="status-badge">CONTEMPORARY ART</div>
           <div class="card-image"><img src="assets/images/landmarks/moco-museum-barcelona-exterior-yourlocal.webp" alt="Moco Museum Barcelona entrance El Born" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">Moco Museum</h3>
-            <p class="card-summary">Contemporary art, street art and digital installations inside a 16th-century palace in El Born. More energy than your average gallery.</p>
+            <p class="card-summary">Contemporary art, street art and digital installations. Inside a 16th-century palace in El Born.</p>
             <span class="strategy-link"><a href="moco-museum-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
           </div>
         </article>
 
         <!-- 8. Picasso Museum -->
         <article class="landmark-card" role="button" tabindex="0" data-category="art museums" onclick="openModal('picasso')" onkeydown="handleCardKey(event,'picasso')">
-          <div class="status-badge">CUBISM</div>
           <div class="card-image"><img src="assets/images/landmarks/picasso-0.webp" alt="Picasso Museum Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">Picasso Museum</h3>
-            <p class="card-summary">Not what you're expecting — and that's exactly the point. Five Gothic palaces, 4,000 works, and the story of how a genius learned to break the rules.</p>
+            <p class="card-summary">Not what you expect, and that's the point. Five Gothic palaces and a genius breaking the rules.</p>
             <span class="strategy-link">Read before you go <span class="arrow">→</span></span>
           </div>
         </article>
 
         <!-- 9. Fundació Joan Miró -->
         <article class="landmark-card" role="button" tabindex="0" data-category="art museums" onclick="openModal('miro')" onkeydown="handleCardKey(event,'miro')">
-          <div class="status-badge">SURREALISM</div>
           <div class="card-image"><img src="assets/images/landmarks/miro-0.webp" alt="Fundació Joan Miró Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">Fundació Joan Miró</h3>
-            <p class="card-summary">On the hill of Montjuïc, one of the founding figures of Surrealism asks what art is actually allowed to be. Give it two hours and it gives you quite a lot back.</p>
+            <p class="card-summary">On the hill of Montjuïc, a founding figure of Surrealism. Asks what art is actually allowed to be.</p>
             <span class="strategy-link">Art that breaks the rules <span class="arrow">→</span></span>
           </div>
         </article>
 
         <!-- 10. Banksy Museum -->
         <article class="landmark-card" role="button" tabindex="0" data-category="art" onclick="window.location.href='banksy-museum-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='banksy-museum-barcelona.html'">
-          <div class="status-badge">STREET ART</div>
           <div class="card-image"><img src="assets/images/landmarks/banksy-0.webp" alt="Banksy Museum Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">Banksy Museum</h3>
-            <p class="card-summary">Permanent exhibition in El Born dedicated to the most talked-about anonymous artist of the last thirty years. Funny, uncomfortable, and worth an hour of anyone's afternoon.</p>
+            <p class="card-summary">Permanent exhibition in El Born. Dedicated to the most talked-about anonymous artist in thirty years.</p>
             <span class="strategy-link"><a href="banksy-museum-barcelona.html" style="color:inherit;text-decoration:none;">Banksy Museum Barcelona — Exhibition Guide <span class="arrow">→</span></a></span>
           </div>
         </article>
@@ -493,18 +486,17 @@
           </div>
           <div class="card-body">
             <h3 class="card-title">Sant Pau</h3>
-            <p class="card-summary">Ten minutes from the Sagrada Família and somehow still off most tourist itineraries. One of the most beautiful architectural complexes in the city.</p>
+            <p class="card-summary">Ten minutes from the Sagrada Família and somehow still off most itineraries. Genuinely beautiful.</p>
             <span class="strategy-link"><a href="sant-pau-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
           </div>
         </article>
 
         <!-- 12. CosmoCaixa -->
         <article class="landmark-card" role="button" tabindex="0" data-category="science hidden-gem" onclick="window.location.href='cosmocaixa-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='cosmocaixa-barcelona.html'">
-          <div class="status-badge">SCIENCE MUSEUM</div>
           <div class="card-image"><img src="assets/images/landmarks/cosmocaixa-barcelona-exterior-yourlocal.webp" alt="CosmoCaixa Barcelona science museum exterior" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">CosmoCaixa</h3>
-            <p class="card-summary">Barcelona's best science museum — and one of the most genuinely engaging places in the city. The flooded forest alone is worth the trip up the hill.</p>
+            <p class="card-summary">Barcelona's best science museum, and one of the most engaging places in the city. Worth the hill.</p>
             <span class="strategy-link"><a href="cosmocaixa-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
           </div>
         </article>
@@ -514,7 +506,7 @@
           <div class="card-image"><img src="assets/images/landmarks/gaudi-first-commission-ironwork-detail.webp" alt="Gaudí's first commissioned streetlamps in Plaça Reial Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">The Gaudí Streetlamps</h3>
-            <p class="card-summary">Two lamps in Plaça Reial. Gaudí's first ever commission. Still standing exactly where he put them.</p>
+            <p class="card-summary">Two lamps in Plaça Reial, Gaudí's first ever commission. Still standing exactly where he put them.</p>
             <span class="strategy-link">The one you'll walk past <span class="arrow">→</span></span>
           </div>
         </article>
@@ -524,7 +516,7 @@
           <div class="card-image"><img src="assets/images/landmarks/font-magica-montjuic-show-barcelona-yourlocal.webp" alt="Font Màgica de Montjuïc water and light show at night, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
             <h3 class="card-title">Font Màgica de Montjuïc</h3>
-            <p class="card-summary">Barcelona's free Magic Fountain show — water, light and music at the foot of Montjuïc. One of the best free evenings in the city.</p>
+            <p class="card-summary">Barcelona's free Magic Fountain show. Water, light and music at the foot of Montjuïc.</p>
             <span class="strategy-link"><a href="font-magica-montjuic-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
           </div>
         </article>
@@ -629,20 +621,6 @@
           <p><strong>Do not just show up.</strong> Walk-in availability is rare and unreliable. Book through the <a class="inline-link" href="https://parkguell.barcelona" target="_blank" rel="noopener">official portal</a> and choose your time slot before you travel.</p>
           <p>And yes "Skip the Line" here is marketing. The reality is, if you have your ticket booked, you need to turn up approximately 15 minutes prior to your entry and show your ticket. Hence no need to wait to buy one at the entrance. All ticket holders use the same entrance.</p>
           <p>The good news: the forest paths surrounding the Monumental Zone are completely free to wander. So even if you are not going in, it's a lovely spot to spend a relaxed afternoon without spending a cent.</p>
-        `
-      },
-      moco: {
-        title: "Moco Museum — Art That Actually Has Something to Say",
-        url: "moco-museum-barcelona.html",
-        mapUrl: "https://maps.app.goo.gl/henEeRndY8UaCj5S8",
-        gallery: [
-          "assets/images/landmarks/moco-museum-barcelona-exterior-yourlocal.webp"
-        ],
-        body: `
-          <p>We have put together a full local guide to the Moco Museum — what to expect inside, the highlights, honest tips on visiting, and how to book tickets.</p>
-          <div style="margin-top:24px;">
-            <a href="moco-museum-barcelona.html" class="modal-cta-btn" style="display:inline-flex;align-items:center;background:var(--terracotta);color:var(--white);padding:13px 28px;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;">Read the Full Local Guide →</a>
-          </div>
         `
       },
       picasso: {
@@ -814,6 +792,13 @@
     }
 
     // ── FILTER SYSTEM ──
+    function setNavHeight() {
+      const navH = document.querySelector('nav').getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--nav-h', navH + 'px');
+    }
+    setNavHeight();
+    window.addEventListener('resize', setNavHeight);
+
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('#attractions-grid .landmark-card');
     const resultsCount = document.getElementById('results-count');
@@ -849,6 +834,12 @@
       updateCounter(matchCount, showAll);
     }
 
+    function scrollToGridTop() {
+      const headerH = document.querySelector('.attr-filters-sticky').getBoundingClientRect().bottom;
+      const gridTop = grid.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: gridTop - headerH - 12, behavior: 'smooth' });
+    }
+
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
@@ -870,6 +861,7 @@
           }
         }
         applyFilters();
+        scrollToGridTop();
       });
     });
 
