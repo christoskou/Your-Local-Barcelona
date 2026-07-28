@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barcelona Neighborhoods: Where to Stay, By a Local | Your Local Barcelona</title>
+  <meta name="description" content="The real vibe of Barcelona's neighborhoods, starting with Barceloneta — honest local takes on where to actually stay in the city." />
+  <link rel="canonical" href="https://yourlocal.barcelona/barcelona-neighborhoods.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+
+  <!-- Google Analytics — ALWAYS FIRST, before OG tags -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2WR2FY18P');
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Your Local Barcelona" />
+  <meta property="og:title" content="Barcelona Neighborhoods: Where to Stay, By a Local" />
+  <meta property="og:description" content="The real vibe of Barcelona's neighborhoods, starting with Barceloneta — honest local takes on where to actually stay in the city." />
+  <meta property="og:url" content="https://yourlocal.barcelona/barcelona-neighborhoods.html" />
+  <meta property="og:image" content="https://yourlocal.barcelona/logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Barcelona Neighborhoods: Where to Stay, By a Local" />
+  <meta name="twitter:description" content="The real vibe of Barcelona's neighborhoods, starting with Barceloneta — honest local takes on where to actually stay in the city." />
+  <meta name="twitter:image" content="https://yourlocal.barcelona/logo.png" />
+
+  <!-- Schema: Article (hub-page pattern, matches Attractions/Shopping) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Barcelona Neighborhoods Guide",
+    "description": "A local resident's guide to Barcelona's neighborhoods — where to stay and the real character of each area.",
+    "url": "https://yourlocal.barcelona/barcelona-neighborhoods.html",
+    "author": {
+      "@type": "Person",
+      "name": "Christos",
+      "url": "https://yourlocal.barcelona/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Your Local Barcelona",
+      "url": "https://yourlocal.barcelona"
+    },
+    "about": ["Barceloneta"]
+  }
+  </script>
+
+  <!-- Schema: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://yourlocal.barcelona/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Neighborhoods",
+        "item": "https://yourlocal.barcelona/barcelona-neighborhoods.html"
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --terracotta: #C4602A;
+      --terracotta-light: #D97A45;
+      --cream: #F5EFE0;
+      --parchment: #EDE4CE;
+      --sand: #D9C9A8;
+      --ink: #1C1A17;
+      --ink-soft: #3D3830;
+      --tile-blue: #3A6B8A;
+      --blue-soft: #D9E6EA;
+      --white: #FDFAF4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
+    .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
+    .nav-right { display: flex; align-items: center; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--terracotta); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 8px 20px; border-radius: 2px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .nav-links a.nav-cta::after { display: none; }
+    .nav-links a.nav-cta:hover { background: var(--ink); }
+
+    /* Practical Info dropdown — desktop */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; position: relative; transition: color 0.2s; }
+    .nav-dropdown-toggle::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-dropdown-toggle:hover, .nav-dropdown-toggle.active { color: var(--terracotta); }
+    .nav-dropdown-toggle:hover::after, .nav-dropdown-toggle.active::after { width: 100%; }
+    .dropdown-arrow { font-size: 9px; transition: transform 0.2s; }
+    .nav-dropdown:hover .dropdown-arrow, .nav-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
+    .nav-dropdown-menu { list-style: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-6px); margin-top: 14px; min-width: 168px; background: var(--white); border: 1px solid var(--sand); border-radius: 6px; box-shadow: 0 12px 28px rgba(28,26,23,0.16); padding: 6px; opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; z-index: 950; }
+    .nav-dropdown-menu::before { content: ''; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown-menu li { list-style: none; }
+    .nav-dropdown-menu a { display: block; padding: 9px 14px; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-radius: 4px; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+    .nav-dropdown-menu a::after { display: none; }
+    .nav-dropdown-menu a:hover, .nav-dropdown-menu a.active { background: var(--parchment); color: var(--terracotta); }
+
+    /* Practical Info dropdown — mobile expandable sub-list */
+    .mobile-dropdown-toggle { width: 100%; background: none; border: none; padding: 14px 0; border-bottom: 1px solid var(--sand); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
+    .mobile-dropdown-toggle:hover { color: var(--terracotta); }
+    .mobile-dropdown.open .mobile-dropdown-toggle .dropdown-arrow { transform: rotate(180deg); }
+    .mobile-dropdown-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .mobile-dropdown.open .mobile-dropdown-menu { max-height: 160px; }
+    .mobile-dropdown-menu a { padding: 14px 0 14px 18px; font-size: 13px; }
+
+    .page-hero { margin-top: 92px; background: var(--ink); padding: 72px 48px 62px; }
+    .page-hero-inner { max-width: 1060px; margin: 0 auto; }
+    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 18px; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 78px); font-weight: 300; line-height: 1.04; color: var(--white); margin-bottom: 22px; }
+    .page-title em { color: var(--sand); font-style: italic; }
+    .intro { font-size: 16px; font-weight: 300; color: rgba(253,250,244,0.75); line-height: 1.82; max-width: 620px; }
+
+    main { background: var(--cream); }
+    .section-wrap { max-width: 1060px; margin: 0 auto; padding: 72px 40px 86px; }
+
+    .landmark-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 12px); margin: 0 auto; }
+    .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: visible; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease; }
+    .landmark-card:hover, .landmark-card:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 46px rgba(28,26,23,0.16); outline: none; }
+    .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; border-radius: 12px 12px 0 0; }
+    .card-image img { width: 100%; height: 238px; display: block; object-fit: cover; transition: transform 0.34s ease; }
+    .landmark-card:hover .card-image img, .landmark-card:focus-visible .card-image img { transform: scale(1.035); }
+    .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 29px; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.08; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-summary { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; margin-bottom: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .strategy-link { margin-top: auto; align-self: center; border: 0; background: transparent; color: var(--terracotta); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; cursor: pointer; padding: 6px 0 2px; }
+    .strategy-link .arrow { display: inline-block; transition: transform 0.22s ease; }
+    .landmark-card:hover .strategy-link .arrow, .landmark-card:focus-visible .strategy-link .arrow { transform: translateX(5px); }
+
+    footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(253,250,244,0.08); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .footer-logo img { height: 72px; width: 72px; object-fit: contain; filter: brightness(0) invert(1); }
+    .footer-links { display: flex; gap: 24px; align-items: center; flex-wrap: nowrap; }
+    .footer-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--terracotta); }
+    .footer-links a.footer-about { color: rgba(253,250,244,0.8); border: 1px solid rgba(253,250,244,0.2); padding: 6px 16px; border-radius: 2px; }
+    .footer-links a.footer-about:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .footer-divider { height: 1px; background: rgba(253,250,244,0.08); margin-bottom: 20px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
+    .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
+    .footer-social { display: flex; gap: 12px; align-items: center; justify-content: flex-end; padding: 5px 0 10px; }
+    .footer-social-link { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(253,250,244,0.15); color: rgba(253,250,244,0.45); transition: all 0.2s; text-decoration: none; }
+    .footer-social-link:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .footer-social-link svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+
+    @media (max-width: 768px) {
+      .footer-links { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 4px; justify-content: flex-start; gap: 16px; }
+      .footer-links a { flex-shrink: 0; }
+      nav { padding: 12px 16px; }
+      .nav-logo img { height: 62px; width: 62px; }
+      .nav-divider { margin: 0 12px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 10px; }
+      .nav-links a.nav-cta { padding: 7px 12px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+      .page-hero { margin-top: 77px; padding: 54px 24px 46px; }
+      .section-wrap { padding: 52px 24px 62px; }
+      .landmark-grid { grid-template-columns: 1fr; gap: 20px; }
+      .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: 1; max-width: 100%; margin: 0; }
+      .card-image img { height: 210px; }
+      .footer-inner { flex-direction: column; gap: 20px; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    /* HAMBURGER NAV */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; z-index: 1000; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 800; background: var(--cream); border-bottom: 1px solid var(--sand); padding: 100px 32px 32px; flex-direction: column; gap: 8px; transform: translateY(-100%); transition: transform 0.35s ease; }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a { font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--sand); display: block; transition: color 0.2s; }
+    .mobile-menu a:hover { color: var(--terracotta); }
+    .mobile-menu a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 14px 20px; border-radius: 2px; border: none; text-align: center; margin-top: 8px; }
+    .mobile-menu a.nav-cta:hover { background: var(--ink); }
+    @media (max-width: 860px) {
+      .nav-right { display: none; }
+      .nav-divider { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
+    <div class="nav-right" style="display:flex; align-items:center;">
+      <div class="nav-divider"></div>
+      <ul class="nav-links" role="list">
+        <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="barcelona-neighborhoods.html" class="active">Neighborhoods</a></li>
+        <li><a href="shopping-barcelona.html">Shopping</a></li>
+        <li><a href="barcelona-life.html">Barcelona Life</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" onclick="toggleDesktopDropdown(this)">Practical Info <span class="dropdown-arrow">▾</span></button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="getting-around.html">Getting Around</a></li>
+            <li><a href="stay-safe.html">Stay Safe</a></li>
+          </ul>
+        </li>
+        <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+    </div>
+    <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="attractions.html">Attractions</a>
+    <a href="barcelona-neighborhoods.html" class="active">Neighborhoods</a>
+    <a href="shopping-barcelona.html">Shopping</a>
+    <a href="barcelona-life.html">Barcelona Life</a>
+    <div class="mobile-dropdown" id="mobile-dropdown">
+      <button type="button" class="mobile-dropdown-toggle" aria-expanded="false" onclick="toggleMobileDropdown(this)">
+        Practical Info <span class="dropdown-arrow">▾</span>
+      </button>
+      <div class="mobile-dropdown-menu">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="stay-safe.html">Stay Safe</a>
+      </div>
+    </div>
+    <a href="work-with-me.html" class="nav-cta">Work With Me</a>
+  </div>
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('hamburger-btn');
+      menu.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('open');
+        document.getElementById('hamburger-btn').classList.remove('open');
+      });
+    });
+
+    // Practical Info dropdown — desktop (hover handles most cases; click covers keyboard/touch)
+    function toggleDesktopDropdown(btn) {
+      const item = btn.closest('.nav-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      item.classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (item) {
+        if (!item.contains(e.target)) {
+          item.classList.remove('open');
+          item.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Practical Info dropdown — mobile expandable sub-list
+    function toggleMobileDropdown(btn) {
+      const wrap = btn.closest('.mobile-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      wrap.classList.toggle('open');
+    }
+  </script>
+
+  <header class="page-hero">
+    <div class="page-hero-inner">
+      <p class="eyebrow">A Local's Guide</p>
+      <h1 class="page-title">Neighborhoods<br><em>in Barcelona</em></h1>
+      <p class="intro">Where to actually stay, and the real vibe of each corner of the city — the parts a local picks up on that don't show up in a guidebook.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-wrap" aria-labelledby="neighborhoods-title">
+      <div class="landmark-grid" id="neighborhoods-grid">
+
+        <!-- 1. Barceloneta (MVP — only live entry) -->
+        <article class="landmark-card" role="button" tabindex="0" onclick="window.location.href='barceloneta-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='barceloneta-barcelona.html';}">
+          <div class="card-image"><img src="assets/images/landmarks/barceloneta-beach-barcelona-yourlocal.webp" alt="Barceloneta beach and promenade, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'; this.style.display='none';"></div>
+          <div class="card-body">
+            <h3 class="card-title">Barceloneta</h3>
+            <p class="card-summary">Barceloneta packs real fishing-quarter local life alongside one of the city's most-visited beaches. Ten minutes from the Gothic Quarter, it's as much about the promenade and the neighborhood behind it as it is about the sand.</p>
+            <span class="strategy-link"><a href="barceloneta-barcelona.html" style="color:inherit;text-decoration:none;">Explore Barceloneta <span class="arrow">→</span></a></span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="logo.png" alt="Your Local Barcelona" />
+      </div>
+      <div class="footer-links">
+        <a href="attractions.html">Attractions</a>
+        <a href="barcelona-neighborhoods.html">Neighborhoods</a>
+        <a href="shopping-barcelona.html">Shopping</a>
+        <a href="barcelona-life.html">Barcelona Life</a>
+        <a href="getting-around.html">Getting Around</a>
+        <a href="stay-safe.html">Stay Safe</a>
+        <a href="work-with-me.html">Work With Me</a>
+        <a href="about.html" class="footer-about">About Me →</a>
+      </div>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/yourlocal.bcn/" target="_blank" rel="noopener" aria-label="Your Local Barcelona on Instagram" class="footer-social-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm4.5 3.75A4.25 4.25 0 1 1 7.75 12 4.25 4.25 0 0 1 12 7.75zm0 2A2.25 2.25 0 1 0 14.25 12 2.25 2.25 0 0 0 12 9.75zM17.25 6.7a1.05 1.05 0 1 1-1.05 1.05 1.05 1.05 0 0 1 1.05-1.05z"/></svg></a>
+      <a href="https://www.facebook.com/yourlocal.bcn/" target="_blank" rel="noopener" aria-label="Your Local Barcelona on Facebook" class="footer-social-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.77c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z"/></svg></a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="footer-tagline">Honest advice. No algorithms.</span>
+      <span class="footer-copy">© 2026 Your Local Barcelona</span>
+    </div>
+    <div style="text-align:center; padding: 12px 48px 0; border-top: 1px solid rgba(253,250,244,0.06); margin-top: 12px;">
+      <span style="font-size:10px; color:rgba(253,250,244,0.2); font-weight:300; line-height:1.6;">© 2026 Your Local Barcelona. All rights reserved. All content and photography are original and may not be reproduced without written permission.</span>
+    </div>
+  </footer>
+</body>
+</html>
