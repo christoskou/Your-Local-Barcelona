@@ -228,20 +228,26 @@
     .mobile-dropdown-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
     .mobile-dropdown.open .mobile-dropdown-menu { max-height: 160px; }
     .mobile-dropdown-menu a { padding: 14px 0 14px 18px; font-size: 13px; }
-    @media (max-width: 860px) {
+    @media (max-width: 768px) {
+      nav { padding: 12px 16px; }
+      .nav-logo img { height: 62px; width: 62px; }
       .nav-right { display: none; }
-      .nav-divider { display: none; }
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
     }
 
     /* BACK FLOAT */
-    .back-float { position: fixed; top: calc(var(--nav-h, 110px) + 18px); left: 32px; z-index: 850; display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand); border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: all 0.2s; }
+    .back-float { position: fixed; top: calc(var(--nav-h, 110px) + 14px); left: 16px; z-index: 850; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 40px; height: 40px; padding: 0; background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand); border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s; }
+    .back-float .back-label { display: none; }
     .back-float:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); box-shadow: 0 6px 24px rgba(196,96,42,0.25); }
-    @media (max-width: 860px) { .back-float { display: none; } }
+    @media (min-width: 861px) {
+      .back-float { left: 32px; width: auto; height: auto; padding: 10px 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+      .back-float .back-label { display: inline; }
+    }
 
     /* SECTION JUMP NAV */
-    .section-nav { position: fixed; top: 150px; left: 32px; width: 160px; z-index: 840; display: none; }
+    .section-nav { position: fixed; top: 150px; left: 32px; width: 160px; z-index: 840; display: none; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .section-nav.scrolled-past-hero { opacity: 1; transform: translateY(0); pointer-events: auto; }
     .section-nav.with-back-float { top: 200px; }
     .section-nav-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 14px; }
     .section-nav a { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 7px 0 7px 12px; border-left: 2px solid var(--sand); transition: all 0.2s; }
@@ -352,8 +358,6 @@
     @media (max-width: 768px) {
       .footer-links { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 4px; justify-content: flex-start; gap: 16px; }
       .footer-links a { flex-shrink: 0; }
-      nav { padding: 12px 16px; }
-      .nav-logo img { height: 62px; width: 62px; }
       .page-hero { margin-top: 77px; }
       .content-wrap { padding: 48px 24px 64px; }
       .page-hero-inner { padding: 48px 24px 44px; }
@@ -367,7 +371,7 @@
 <body>
   <nav>
     <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
-    <div class="nav-right" style="display:flex; align-items:center;">
+    <div class="nav-right">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
         <li><a href="attractions.html">Attractions</a></li>
@@ -406,7 +410,7 @@
     <a href="work-with-me.html" class="nav-cta">Work With Me</a>
   </div>
 
-  <a href="barcelona-neighborhoods.html" class="back-float">← Neighborhoods</a>
+  <a href="barcelona-neighborhoods.html" class="back-float" aria-label="Back to Neighborhoods"><span aria-hidden="true">←</span><span class="back-label">Neighborhoods</span></a>
 
   <div class="section-nav with-back-float" id="section-nav">
     <div class="section-nav-eyebrow">On This Page</div>
@@ -789,6 +793,20 @@
       }
       trigger.addEventListener('click', openDrawer);
       backdrop.addEventListener('click', closeDrawer);
+    })();
+
+    // Reveal the section-nav rail only once the hero has scrolled past — keeps it from
+    // floating on top of the hero photo. Back Float is always visible (see CSS), not gated here.
+    (function() {
+      var hero = document.querySelector('.page-hero');
+      var rail = document.getElementById('section-nav');
+      if (!hero) return;
+      function checkScroll() {
+        var past = hero.getBoundingClientRect().bottom <= 0;
+        if (rail) rail.classList.toggle('scrolled-past-hero', past);
+      }
+      window.addEventListener('scroll', checkScroll, { passive: true });
+      checkScroll();
     })();
   </script>
 </body>

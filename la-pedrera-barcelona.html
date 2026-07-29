@@ -159,7 +159,7 @@
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
     .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
     .nav-right { display: flex; align-items: center; }
-    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 24px; flex-shrink: 0; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
     .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
     .nav-links a { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
     .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
@@ -181,11 +181,17 @@
     .mobile-menu a.nav-cta:hover { background: var(--ink); }
 
     /* ── FLOATING BACK BUTTON ── */
-    .back-float { position: fixed; top: 128px; left: 32px; z-index: 850; display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand); border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: all 0.2s; }
+    .back-float { position: fixed; top: calc(var(--nav-h, 110px) + 14px); left: 16px; z-index: 850; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 40px; height: 40px; padding: 0; background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand); border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s; }
+    .back-float .back-label { display: none; }
     .back-float:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); box-shadow: 0 6px 24px rgba(196,96,42,0.25); }
+    @media (min-width: 861px) {
+      .back-float { left: 32px; width: auto; height: auto; padding: 10px 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+      .back-float .back-label { display: inline; }
+    }
 
     /* ── SECTION NAV ── */
-    .section-nav { position: fixed; top: 150px; left: 32px; width: 160px; z-index: 840; display: none; }
+    .section-nav { position: fixed; top: 150px; left: 32px; width: 160px; z-index: 840; display: none; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .section-nav.scrolled-past-hero { opacity: 1; transform: translateY(0); pointer-events: auto; }
     .section-nav.with-back-float { top: 200px; }
     .section-nav-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 14px; }
     .section-nav a { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 7px 0 7px 12px; border-left: 2px solid var(--sand); transition: all 0.2s; }
@@ -219,6 +225,7 @@
 
     /* ── CONTENT ── */
     .content-wrap { max-width: 860px; margin: 0 auto; padding: 64px 48px 80px; }
+    .unesco-badge-strip { display: inline-flex; align-items: center; gap: 6px; background: #2B5EA7; color: var(--white); border-radius: 999px; padding: 7px 14px; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px; }
     .content-section { margin-bottom: 56px; }
     .content-section:last-child { margin-bottom: 0; }
     .section-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 46px); font-weight: 300; color: var(--ink); margin-bottom: 24px; line-height: 1.15; text-wrap: balance; }
@@ -310,12 +317,7 @@
     .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
     .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
 
-    /* ── MOBILE ── */
     @media (max-width: 860px) {
-      .nav-right { display: none; }
-      .hamburger { display: flex; }
-      .mobile-menu { display: flex; }
-      .back-float { display: none; }
       .nearby-grid { grid-template-columns: 1fr; }
       .text-portrait-wrap, .text-portrait-wrap.portrait-left { grid-template-columns: 1fr; }
       .text-portrait-wrap.portrait-left .portrait-img { order: -1; }
@@ -323,7 +325,9 @@
     @media (max-width: 768px) {
       nav { padding: 12px 16px; }
       .nav-logo img { height: 62px; width: 62px; }
-      .back-float { top: 98px; left: 16px; font-size: 10px; padding: 8px 14px; }
+      .nav-right { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
       .page-hero { margin-top: 88px; }
       .page-hero-inner { padding: 52px 24px 44px; }
       .content-wrap { padding: 44px 24px 60px; }
@@ -346,7 +350,7 @@
     <a href="index.html" class="nav-logo">
       <img src="logo.png" alt="Your Local Barcelona" />
     </a>
-    <div class="nav-right" style="display:flex; align-items:center;">
+    <div class="nav-right">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
         <li><a href="getting-around.html">Getting Around</a></li>
@@ -387,7 +391,7 @@
   </script>
 
   <!-- FLOATING BACK BUTTON -->
-  <a href="attractions.html" class="back-float">← Attractions</a>
+  <a href="attractions.html" class="back-float" aria-label="Back to Attractions"><span aria-hidden="true">←</span><span class="back-label">Attractions</span></a>
 
   <!-- SECTION JUMP NAV -->
   <div class="section-nav with-back-float" id="section-nav">
@@ -420,6 +424,9 @@
   <!-- MAIN -->
   <main>
     <div class="content-wrap">
+
+      <!-- UNESCO badge — only for UNESCO World Heritage Sites, first element in content-wrap -->
+      <div class="unesco-badge-strip">🏛 UNESCO World Heritage Site</div>
 
       <!-- La Pedrera vs Casa Batlló -->
       <section class="content-section" id="gaudi-comparison" data-nav-label="Vs. Casa Batlló">
@@ -673,6 +680,15 @@
   </script>
 
   <script>
+    function setNavHeight() {
+      var nav = document.querySelector('nav');
+      if (nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+    }
+    setNavHeight();
+    window.addEventListener('resize', setNavHeight);
+  </script>
+
+  <script>
     // Section jump nav — auto-build + scrollspy
     (function() {
       var sections = Array.prototype.slice.call(
@@ -729,6 +745,20 @@
       }
       trigger.addEventListener('click', openDrawer);
       backdrop.addEventListener('click', closeDrawer);
+    })();
+
+    // Reveal the section-nav rail only once the hero has scrolled past — keeps it from
+    // floating on top of the hero photo. Back Float is always visible (see CSS), not gated here.
+    (function() {
+      var hero = document.querySelector('.page-hero');
+      var rail = document.getElementById('section-nav');
+      if (!hero) return;
+      function checkScroll() {
+        var past = hero.getBoundingClientRect().bottom <= 0;
+        if (rail) rail.classList.toggle('scrolled-past-hero', past);
+      }
+      window.addEventListener('scroll', checkScroll, { passive: true });
+      checkScroll();
     })();
   </script>
 
