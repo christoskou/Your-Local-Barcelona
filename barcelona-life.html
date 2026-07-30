@@ -94,6 +94,22 @@
     .nav-links a.nav-cta::after { display: none; }
     .nav-links a.nav-cta:hover { background: var(--ink); }
 
+    /* ── PRACTICAL INFO DROPDOWN — desktop ── */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; position: relative; transition: color 0.2s; }
+    .nav-dropdown-toggle::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-dropdown-toggle:hover, .nav-dropdown-toggle.active { color: var(--terracotta); }
+    .nav-dropdown-toggle:hover::after, .nav-dropdown-toggle.active::after { width: 100%; }
+    .dropdown-arrow { font-size: 9px; transition: transform 0.2s; }
+    .nav-dropdown:hover .dropdown-arrow, .nav-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
+    .nav-dropdown-menu { list-style: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-6px); margin-top: 14px; min-width: 168px; background: var(--white); border: 1px solid var(--sand); border-radius: 6px; box-shadow: 0 12px 28px rgba(28,26,23,0.16); padding: 6px; opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; z-index: 950; }
+    .nav-dropdown-menu::before { content: ''; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown-menu li { list-style: none; }
+    .nav-dropdown-menu a { display: block; padding: 9px 14px; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-radius: 4px; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+    .nav-dropdown-menu a::after { display: none; }
+    .nav-dropdown-menu a:hover, .nav-dropdown-menu a.active { background: var(--parchment); color: var(--terracotta); }
+
     /* ── HAMBURGER ── */
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; z-index: 1000; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s ease; }
@@ -107,16 +123,21 @@
     .mobile-menu a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 14px 20px; border-radius: 2px; border: none; text-align: center; margin-top: 8px; }
     .mobile-menu a.nav-cta:hover { background: var(--ink); }
 
+    /* ── PRACTICAL INFO DROPDOWN — mobile expandable sub-list ── */
+    .mobile-dropdown-toggle { width: 100%; background: none; border: none; padding: 14px 0; border-bottom: 1px solid var(--sand); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
+    .mobile-dropdown-toggle:hover { color: var(--terracotta); }
+    .mobile-dropdown.open .mobile-dropdown-toggle .dropdown-arrow { transform: rotate(180deg); }
+    .mobile-dropdown-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .mobile-dropdown.open .mobile-dropdown-menu { max-height: 160px; }
+    .mobile-dropdown-menu a { padding: 14px 0 14px 18px; font-size: 13px; }
+
     /* ── HERO ── */
-    .page-hero { margin-top: 110px; position: relative; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; background: linear-gradient(135deg, #1C1A17 0%, #2E2A24 40%, #3D3020 70%, #4A3828 100%); }
-    .page-hero-bg { position: absolute; inset: 0; z-index: 0; }
-    .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.48); }
-    .page-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, #1C1A17 0%, #2E2A24 40%, #3D3020 70%, #4A3828 100%); z-index: -1; }
-    .page-hero-inner { position: relative; z-index: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 64px 48px 60px; }
-    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 16px; }
-    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 7vw, 86px); font-weight: 300; line-height: 1.02; color: var(--white); margin-bottom: 18px; }
+    .page-hero { margin-top: 92px; background: var(--ink); padding: 72px 48px 62px; }
+    .page-hero-inner { max-width: 1060px; margin: 0 auto; }
+    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 18px; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 78px); font-weight: 300; line-height: 1.04; color: var(--white); margin-bottom: 22px; }
     .page-title em { color: var(--sand); font-style: italic; }
-    .hero-intro { font-size: 16px; font-weight: 300; color: rgba(253,250,244,0.78); line-height: 1.8; max-width: 580px; }
+    .intro { font-size: 16px; font-weight: 300; color: rgba(253,250,244,0.75); line-height: 1.82; max-width: 620px; }
 
     /* ── MAIN LAYOUT ── */
     main { background: var(--cream); }
@@ -145,14 +166,14 @@
     .filter-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); font-weight: 500; }
 
     /* ── CARD GRID ── */
-    .landmark-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-    .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 12px); margin: 0 auto; }
-    .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: visible; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: column; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease; }
+    .landmark-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: auto; max-width: 100%; margin: 0; }
+    .landmark-card { position: relative; background: var(--white); border: 1px solid rgba(217,201,168,0.74); border-radius: 12px; overflow: visible; box-shadow: 0 16px 34px rgba(28,26,23,0.1); display: flex; flex-direction: row; min-height: 100%; cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease; }
     .landmark-card:hover, .landmark-card:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 46px rgba(28,26,23,0.16); outline: none; }
-    .card-image { min-height: 238px; background: var(--parchment); overflow: hidden; border-radius: 12px 12px 0 0; }
-    .card-image img { width: 100%; height: 238px; display: block; object-fit: cover; transition: transform 0.34s ease; }
+    .card-image { min-height: 100%; width: 280px; flex-shrink: 0; background: var(--parchment); overflow: hidden; border-radius: 12px 0 0 12px; }
+    .card-image img { width: 100%; height: 100%; min-height: 200px; display: block; object-fit: cover; transition: transform 0.34s ease; }
     .landmark-card:hover .card-image img, .landmark-card:focus-visible .card-image img { transform: scale(1.035); }
-    .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .card-body { padding: 24px 28px; display: flex; flex-direction: column; flex: 1; justify-content: center; }
     .card-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--ink); margin-bottom: 8px; line-height: 1.08; }
     .card-summary { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; margin-bottom: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .strategy-link { margin-top: auto; align-self: flex-start; background: transparent; border: 0; color: var(--terracotta); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; cursor: pointer; padding: 6px 0 2px; }
@@ -279,10 +300,7 @@
 
     /* ── MOBILE ── */
     @media (max-width: 860px) {
-      .nav-right { display: none; }
-      .nav-divider { display: none; }
-      .hamburger { display: flex; }
-      .mobile-menu { display: flex; }
+      /* any other tablet-width layout reflows that aren't nav-related go here */
       .panel-layout { grid-template-columns: 1fr; gap: 0; }
       .filter-sidebar { position: static; margin-bottom: 28px; }
       .filter-list { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 4px; }
@@ -293,12 +311,12 @@
       .footer-links a { flex-shrink: 0; }
       nav { padding: 12px 16px; }
       .nav-logo img { height: 62px; width: 62px; }
-      .page-hero { margin-top: 88px; min-height: 320px; }
-      .page-hero-inner { padding: 44px 24px 42px; }
+      .nav-right { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .page-hero { margin-top: 77px; padding: 54px 24px 46px; }
       .section-wrap { padding: 48px 20px 64px; }
-      .landmark-grid { grid-template-columns: 1fr; gap: 20px; }
-      .landmark-grid .landmark-card:last-child:nth-child(odd) { grid-column: 1; max-width: 100%; margin: 0; }
-      .card-image img { height: 210px; }
+      .card-image img { height: 100%; }
       .modal-backdrop { padding: 0; align-items: flex-end; }
       .modal { width: 100%; max-height: 94vh; border-radius: 16px 16px 0 0; }
       .modal-header { padding: 20px 20px 14px; }
@@ -312,6 +330,14 @@
       .olympics-stats { grid-template-columns: 1fr; }
       .video-strip { grid-template-columns: 1fr; gap: 32px; }
       .moments-video-section { margin-top: 28px; }
+    }
+    @media (max-width: 560px) {
+      /* Landscape card layout (image left / text right) gets too cramped
+         below phone width — stack back to portrait here only. */
+      .landmark-card { flex-direction: column; }
+      .card-image { width: 100%; min-height: 200px; border-radius: 12px 12px 0 0; }
+      .card-image img { height: 200px; }
+      .card-body { padding: 20px; }
     }
     .progress-footer { background: var(--parchment); border-top: 1px solid var(--sand); padding: 26px 40px; text-align: center; }
     .progress-footer p { font-size: 13px; font-weight: 300; letter-spacing: 0.06em; color: var(--ink-soft); text-transform: uppercase; }
@@ -339,11 +365,17 @@
     <div class="nav-right">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
-        <li><a href="getting-around.html">Getting Around</a></li>
         <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="barcelona-neighborhoods.html">Neighborhoods</a></li>
         <li><a href="shopping-barcelona.html">Shopping</a></li>
         <li><a href="barcelona-life.html" class="active">Barcelona Life</a></li>
-        <li><a href="stay-safe.html">Stay Safe</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" onclick="toggleDesktopDropdown(this)">Practical Info <span class="dropdown-arrow">▾</span></button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="getting-around.html">Getting Around</a></li>
+            <li><a href="stay-safe.html">Stay Safe</a></li>
+          </ul>
+        </li>
         <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
       </ul>
     </div>
@@ -353,12 +385,20 @@
   </nav>
 
   <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobile-menu">
-    <a href="getting-around.html">Getting Around</a>
+  <div class="mobile-menu" id="mobile-menu">
     <a href="attractions.html">Attractions</a>
+    <a href="barcelona-neighborhoods.html">Neighborhoods</a>
     <a href="shopping-barcelona.html">Shopping</a>
     <a href="barcelona-life.html">Barcelona Life</a>
-    <a href="stay-safe.html">Stay Safe</a>
+    <div class="mobile-dropdown" id="mobile-dropdown">
+      <button type="button" class="mobile-dropdown-toggle" aria-expanded="false" onclick="toggleMobileDropdown(this)">
+        Practical Info <span class="dropdown-arrow">▾</span>
+      </button>
+      <div class="mobile-dropdown-menu">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="stay-safe.html">Stay Safe</a>
+      </div>
+    </div>
     <a href="work-with-me.html" class="nav-cta">Work With Me</a>
   </div>
   <script>
@@ -374,17 +414,38 @@
         document.getElementById('hamburger-btn').classList.remove('open');
       });
     });
+
+    // Practical Info dropdown — desktop (hover handles most cases; click covers keyboard/touch)
+    function toggleDesktopDropdown(btn) {
+      const item = btn.closest('.nav-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      item.classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (item) {
+        if (!item.contains(e.target)) {
+          item.classList.remove('open');
+          item.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Practical Info dropdown — mobile expandable sub-list
+    function toggleMobileDropdown(btn) {
+      const wrap = btn.closest('.mobile-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      wrap.classList.toggle('open');
+    }
   </script>
 
   <!-- ── HERO ── -->
   <header class="page-hero">
-    <div class="page-hero-bg">
-      <img src="assets/images/barcelona-life-hero.webp" alt="Barcelona" onerror="this.parentElement.style.background='var(--ink)'">
-    </div>
     <div class="page-hero-inner">
       <p class="eyebrow">Barcelona Life</p>
       <h1 class="page-title">The city<br><em>beyond the map.</em></h1>
-      <p class="hero-intro">Film, music, sport. The stories and places that shaped Barcelona — and why they're still worth knowing about.</p>
+      <p class="intro">Film, music, sport. The stories and places that shaped Barcelona — and why they're still worth knowing about.</p>
     </div>
   </header>
 
@@ -602,7 +663,7 @@
         <div class="modal-description" id="mc-description"></div>
       </div>
       <div class="modal-footer">
-        <a class="modal-footer-btn primary" id="mc-stream-btn" href="#" target="_blank" rel="noopener">▶ Watch / Listen Now</a>
+        <a class="modal-footer-btn primary" id="mc-stream-btn" href="#" target="_blank" rel="noopener">▶ Watch Now</a>
         <a class="modal-footer-btn secondary" id="mc-maps-btn" href="#" target="_blank" rel="noopener" hidden>⌖ Open in Google Maps</a>
       </div>
     </div>
@@ -677,10 +738,11 @@
         <img src="logo.png" alt="Your Local Barcelona" />
       </div>
       <div class="footer-links">
-        <a href="getting-around.html">Getting Around</a>
         <a href="attractions.html">Attractions</a>
+        <a href="barcelona-neighborhoods.html">Neighborhoods</a>
         <a href="shopping-barcelona.html">Shopping</a>
         <a href="barcelona-life.html">Barcelona Life</a>
+        <a href="getting-around.html">Getting Around</a>
         <a href="stay-safe.html">Stay Safe</a>
         <a href="work-with-me.html">Work With Me</a>
         <a href="about.html" class="footer-about">About Me →</a>
@@ -726,6 +788,10 @@
     commentary: your 2-3 line personal take (shown in italic)
     description: longer HTML body (optional extra detail)
 
+    cardCta wording rule: 'Watch now' for film/series, 'Listen now'
+    for music. The modal's stream/platform button follows the same
+    rule automatically based on category — no need to set it by hand.
+
     Example:
     'vicky-cristina': {
       title: 'Vicky Cristina Barcelona',
@@ -736,7 +802,7 @@
       youtubeId: 'YOUTUBE_ID_HERE',
       cardImage: 'assets/images/barcelona-life/vicky-cristina-0.webp',
       cardSummary: 'Woody Allen's most Barcelonista film. Gaudy, romantic, a little chaotic — much like the city.',
-      cardCta: 'Watch the trailer',
+      cardCta: 'Watch now',
       locationPhoto: 'assets/images/barcelona-life/vicky-cristina-location.webp',
       locationPhotoAlt: 'Park Güell, where the film was partly shot',
       mapsUrl: 'https://maps.app.goo.gl/...',
@@ -747,7 +813,22 @@
     */
 
     const culturaItems = {
-      // Add entries here
+      'ciudad-de-sombras': {
+        title: 'Ciudad de Sombras (City of Shadows)',
+        category: 'series',
+        categoryLabel: 'Series',
+        platform: 'Netflix',
+        platformUrl: 'https://www.netflix.com/title/81709438',
+        youtubeId: 'LVm-HRwiLO8',
+        cardImage: '',
+        cardSummary: 'A body burned onto La Pedrera\u2019s facade pulls a suspended inspector back into service — and through six of Gaudí\u2019s most iconic buildings. Dark, fast-moving, and shot almost entirely on real Barcelona locations.',
+        cardCta: 'Watch now',
+        locationPhoto: '',
+        locationPhotoAlt: '',
+        mapsUrl: '',
+        commentary: 'What stays with you isn\u2019t really the crime plot — it\u2019s the portrait of a city changing faster than some of its people could handle. I watched this after living here seven years and still found myself seeing familiar places slightly differently afterwards. That\u2019s not something most shows manage.',
+        description: `<p>A body turns up burned on the facade of La Pedrera. That's how <em>Ciudad de Sombras</em> starts. From there, a suspended police inspector is dragged back into service, and the investigation takes him through some of the most iconic buildings in the city — <a href="sagrada-familia.html">Sagrada Família</a>, <a href="attractions.html#open=guell">Park Güell</a>, <a href="attractions.html#open=palauguell">Palau Güell</a>, and <a href="la-pedrera-barcelona.html">La Pedrera</a> itself, along with the Crypt of the Colònia Güell and Bellesguard. Six episodes, each named after a different Gaudí work.</p><p>The Spanish and Catalan mix throughout feels completely natural, because in Barcelona, that's just how people talk.</p>`
+      }
     };
 
     /*
@@ -1044,6 +1125,7 @@
 
         const streamBtn = document.getElementById('mc-stream-btn');
         streamBtn.href = item.platformUrl;
+        streamBtn.textContent = item.category === 'music' ? '▶ Listen Now' : '▶ Watch Now';
 
         const mapsBtn = document.getElementById('mc-maps-btn');
         if (item.mapsUrl) {
