@@ -4,7 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Google Analytics -->
+  <title>Time Out Market Barcelona — Guide, Hours & Maremàgnum</title>
+  <meta name="description" content="Barcelona's best food hall inside Maremàgnum at Port Vell. Local kitchens, sea-view terraces, and hours that beat almost every closing time in the city." />
+  <link rel="canonical" href="https://yourlocal.barcelona/time-out-market-barcelona.html" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Time Out Market Barcelona — Guide, Hours & Maremàgnum" />
+  <meta property="og:description" content="Barcelona's best food hall inside Maremàgnum at Port Vell. Local kitchens, sea-view terraces, and hours that beat almost every closing time in the city." />
+  <meta property="og:url" content="https://yourlocal.barcelona/time-out-market-barcelona.html" />
+  <meta property="og:image" content="https://yourlocal.barcelona/assets/images/landmarks/maremagnum-barcelona-port-vell-yourlocal.webp" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Time Out Market Barcelona — Guide, Hours & Maremàgnum" />
+  <meta name="twitter:description" content="Barcelona's best food hall inside Maremàgnum at Port Vell. Local kitchens, sea-view terraces, and hours that beat almost every closing time in the city." />
+  <meta name="twitter:image" content="https://yourlocal.barcelona/assets/images/landmarks/maremagnum-barcelona-port-vell-yourlocal.webp" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+
+  <!-- Google Analytics — ALWAYS FIRST, before OG tags -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -12,26 +32,6 @@
     gtag('js', new Date());
     gtag('config', 'G-Q2WR2FY18P');
   </script>
-
-  <title>Time Out Market Barcelona — Guide, Hours & Maremàgnum</title>
-  <meta name="description" content="Barcelona's best food hall, tucked inside Maremàgnum at Port Vell. Local kitchens, sea-view terraces, and hours that beat almost every other closing time in the city." />
-  <link rel="canonical" href="https://yourlocal.barcelona/time-out-market-barcelona" />
-  <meta name="robots" content="index, follow" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="Time Out Market Barcelona — Guide, Hours & Maremàgnum" />
-  <meta property="og:description" content="Barcelona's best food hall, tucked inside Maremàgnum at Port Vell. Local kitchens, sea-view terraces, and hours that beat almost every other closing time in the city." />
-  <meta property="og:url" content="https://yourlocal.barcelona/time-out-market-barcelona" />
-  <meta property="og:image" content="https://yourlocal.barcelona/assets/images/landmarks/maremagnum-barcelona-port-vell-yourlocal.webp" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Time Out Market Barcelona — Guide, Hours & Maremàgnum" />
-  <meta name="twitter:description" content="Barcelona's best food hall, tucked inside Maremàgnum at Port Vell. Local kitchens, sea-view terraces, and hours that beat almost every other closing time in the city." />
-  <meta name="twitter:image" content="https://yourlocal.barcelona/assets/images/landmarks/maremagnum-barcelona-port-vell-yourlocal.webp" />
-
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +46,7 @@
         "@type": "FoodEstablishment",
         "name": "Time Out Market Barcelona",
         "description": "A curated food hall on the second floor of Maremàgnum at Port Vell, bringing together kitchens from local chefs and restaurateurs selected by Time Out's editorial team, alongside bars and an outdoor terrace with sea views.",
-        "url": "https://yourlocal.barcelona/time-out-market-barcelona",
+        "url": "https://yourlocal.barcelona/time-out-market-barcelona.html",
         "image": "https://yourlocal.barcelona/assets/images/landmarks/maremagnum-barcelona-port-vell-yourlocal.webp",
         "address": {
           "@type": "PostalAddress",
@@ -73,6 +73,14 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the Time Out Market Barcelona opening hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The market is open from 10am to midnight, every day of the week. The outdoor Monk bar stays open a little later, until 1am."
+            }
+          },
           {
             "@type": "Question",
             "name": "Is Maremàgnum open on public holidays in Barcelona?",
@@ -129,6 +137,7 @@
       --ink: #1C1A17;
       --ink-soft: #3D3830;
       --white: #FDFAF4;
+      --tile-blue: #3A6B8A; /* transport/map contexts only */
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -152,7 +161,7 @@
       border-bottom: 1px solid var(--sand);
     }
     .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
-    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 24px; flex-shrink: 0; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
     .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
     .nav-links a {
       font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400;
@@ -172,6 +181,30 @@
     }
     .nav-links a.nav-cta::after { display: none; }
     .nav-links a.nav-cta:hover { background: var(--ink); }
+
+    /* Practical Info dropdown — desktop */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; position: relative; transition: color 0.2s; }
+    .nav-dropdown-toggle::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-dropdown-toggle:hover, .nav-dropdown-toggle.active { color: var(--terracotta); }
+    .nav-dropdown-toggle:hover::after, .nav-dropdown-toggle.active::after { width: 100%; }
+    .dropdown-arrow { font-size: 9px; transition: transform 0.2s; }
+    .nav-dropdown:hover .dropdown-arrow, .nav-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
+    .nav-dropdown-menu { list-style: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-6px); margin-top: 14px; min-width: 168px; background: var(--white); border: 1px solid var(--sand); border-radius: 6px; box-shadow: 0 12px 28px rgba(28,26,23,0.16); padding: 6px; opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; z-index: 950; }
+    .nav-dropdown-menu::before { content: ''; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown-menu li { list-style: none; }
+    .nav-dropdown-menu a { display: block; padding: 9px 14px; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-radius: 4px; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+    .nav-dropdown-menu a::after { display: none; }
+    .nav-dropdown-menu a:hover, .nav-dropdown-menu a.active { background: var(--parchment); color: var(--terracotta); }
+
+    /* Practical Info dropdown — mobile expandable sub-list */
+    .mobile-dropdown-toggle { width: 100%; background: none; border: none; padding: 14px 0; border-bottom: 1px solid var(--sand); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
+    .mobile-dropdown-toggle:hover { color: var(--terracotta); }
+    .mobile-dropdown.open .mobile-dropdown-toggle .dropdown-arrow { transform: rotate(180deg); }
+    .mobile-dropdown-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .mobile-dropdown.open .mobile-dropdown-menu { max-height: 160px; }
+    .mobile-dropdown-menu a { padding: 14px 0 14px 18px; font-size: 13px; }
 
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; z-index: 1000; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s ease; }
@@ -200,18 +233,17 @@
     .mobile-menu a.nav-cta:hover { background: var(--ink); }
 
     /* ── BACK FLOAT ── */
-    .back-float {
-      position: fixed; top: 128px; left: 32px; z-index: 850;
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand);
-      border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif;
-      font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
-      text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: all 0.2s;
-    }
+    .back-float { position: fixed; top: calc(var(--nav-h, 110px) + 14px); left: 16px; z-index: 850; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 40px; height: 40px; padding: 0; background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand); border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s; }
+    .back-float .back-label { display: none; }
     .back-float:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); box-shadow: 0 6px 24px rgba(196,96,42,0.25); }
+    @media (min-width: 861px) {
+      .back-float { left: 32px; width: auto; height: auto; padding: 10px 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+      .back-float .back-label { display: inline; }
+    }
 
     /* ── SECTION NAV ── */
-    .section-nav { position: fixed; top: 150px; left: 32px; width: 160px; z-index: 840; display: none; }
+    .section-nav { position: fixed; top: 150px; left: 32px; width: 160px; z-index: 840; display: none; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .section-nav.scrolled-past-hero { opacity: 1; transform: translateY(0); pointer-events: auto; }
     .section-nav.with-back-float { top: 200px; }
     .section-nav-eyebrow {
       font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500;
@@ -363,7 +395,7 @@
     .faq-answer { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85; color: var(--ink-soft); font-weight: 300; }
 
     /* ── NEARBY ── */
-    .nearby-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
+    .nearby-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
     .nearby-card {
       background: var(--white); border: 1px solid var(--sand); border-radius: 10px; padding: 22px;
       text-decoration: none; transition: all 0.22s; display: block;
@@ -374,6 +406,15 @@
     .nearby-card-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-weight: 300; }
     .nearby-card-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--terracotta); margin-top: 12px; letter-spacing: 0.06em; }
     @media (max-width: 768px) { .nearby-grid { grid-template-columns: 1fr; } }
+
+    /* Nearby card — photo variant, locked 30 July 2026, exact values from live palau-guell-barcelona.html */
+    .nearby-card.has-photo { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+    .nearby-card.has-photo:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(28,26,23,0.12); }
+    .nearby-card-photo { aspect-ratio: 4 / 3; background: var(--parchment); overflow: hidden; }
+    .nearby-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nearby-card.has-photo .nearby-card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .nearby-card-name { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--ink); }
+    .nearby-card-distance { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 300; color: var(--ink-soft); }
 
     /* ── WIP BANNER ── */
     .progress-footer { background: var(--parchment); border-top: 1px solid var(--sand); padding: 26px 40px; text-align: center; }
@@ -409,7 +450,6 @@
       .nav-right { display: none; }
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
-      .back-float { top: 98px; left: 16px; font-size: 10px; padding: 8px 14px; }
       footer { padding: 28px 20px; }
       .footer-inner { flex-direction: column; gap: 20px; }
       .footer-links { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 4px; justify-content: flex-start; gap: 16px; }
@@ -424,14 +464,20 @@
     <a href="index.html" class="nav-logo">
       <img src="logo.png" alt="Your Local Barcelona" />
     </a>
-    <div class="nav-right" style="display:flex; align-items:center;">
+    <div class="nav-right">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
-        <li><a href="getting-around.html">Getting Around</a></li>
         <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="barcelona-neighborhoods.html">Neighborhoods</a></li>
         <li><a href="shopping-barcelona.html">Shopping</a></li>
         <li><a href="barcelona-life.html" class="active">Barcelona Life</a></li>
-        <li><a href="stay-safe.html">Stay Safe</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" onclick="toggleDesktopDropdown(this)">Practical Info <span class="dropdown-arrow">▾</span></button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="getting-around.html">Getting Around</a></li>
+            <li><a href="stay-safe.html">Stay Safe</a></li>
+          </ul>
+        </li>
         <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
       </ul>
     </div>
@@ -441,11 +487,19 @@
   </nav>
 
   <div class="mobile-menu" id="mobile-menu">
-    <a href="getting-around.html">Getting Around</a>
     <a href="attractions.html">Attractions</a>
+    <a href="barcelona-neighborhoods.html">Neighborhoods</a>
     <a href="shopping-barcelona.html">Shopping</a>
     <a href="barcelona-life.html" class="active">Barcelona Life</a>
-    <a href="stay-safe.html">Stay Safe</a>
+    <div class="mobile-dropdown" id="mobile-dropdown">
+      <button type="button" class="mobile-dropdown-toggle" aria-expanded="false" onclick="toggleMobileDropdown(this)">
+        Practical Info <span class="dropdown-arrow">▾</span>
+      </button>
+      <div class="mobile-dropdown-menu">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="stay-safe.html">Stay Safe</a>
+      </div>
+    </div>
     <a href="work-with-me.html" class="nav-cta">Work With Me</a>
   </div>
   <script>
@@ -461,9 +515,43 @@
         document.getElementById('hamburger-btn').classList.remove('open');
       });
     });
+
+    // Practical Info dropdown — desktop (hover handles most cases; click covers keyboard/touch)
+    function toggleDesktopDropdown(btn) {
+      const item = btn.closest('.nav-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      item.classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (item) {
+        if (!item.contains(e.target)) {
+          item.classList.remove('open');
+          item.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Practical Info dropdown — mobile expandable sub-list
+    function toggleMobileDropdown(btn) {
+      const wrap = btn.closest('.mobile-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      wrap.classList.toggle('open');
+    }
+
+    // Nav height, measured at runtime — required for Back Float / Section Jump Nav positioning
+    function setNavHeight() {
+      const navH = document.querySelector('nav').getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--nav-h', navH + 'px');
+    }
+    setNavHeight();
+    window.addEventListener('resize', setNavHeight);
   </script>
 
-  <a href="barcelona-life.html#food" class="back-float">← Barcelona Life</a>
+  <a href="barcelona-life.html#food" class="back-float" aria-label="Back to Barcelona Life">
+    <span aria-hidden="true">←</span><span class="back-label">Barcelona Life</span>
+  </a>
 
   <div class="section-nav with-back-float" id="section-nav">
     <div class="section-nav-eyebrow">On This Page</div>
@@ -551,9 +639,23 @@
       </div>
     </section>
 
-    <section class="content-section" id="faq">
+    <section class="content-section" id="events" data-nav-label="Birthdays">
+      <h2 class="section-h2">Something Worth Knowing: Birthdays at the Market</h2>
+      <div class="body-text">
+        <p>If your visit happens to line up with your birthday, it's worth booking ahead. The Market runs a standing birthday offer that's currently open right through to 31 July 2027 — book a table in advance, mention it's your birthday, and the team treats you and your group to a small celebration built into the visit.</p>
+        <p>What's included: a birthday cocktail for you and up to ten friends, a Classic Cheesecake from JonCake on the house, and an exclusive Time Out Market Barcelona anniversary T-shirt. Your whole group also gets a special €20-per-person menu price across the Market's restaurants, and the team walks you through the space and lets you know what else is waiting for you once you arrive.</p>
+        <p>A few practical notes: it's free to reserve, but reservation is required — walk-ins don't qualify. You'll need ID to confirm the date. Groups need at least four people to unlock the offer, and the cocktails specifically are capped at ten; larger groups still get everything else. You don't have to celebrate on the actual day either — any date works, as long as your birthday falls within the promotional window.</p>
+        <p><em>Correct as of July 2026 — offers like this can change, so it's worth confirming directly with Time Out Market before you build a trip around it. <a href="https://www.timeout.com/time-out-market-barcelona/things-to-do/laniversari-del-time-out-market-i-el-teu-al-juliol" target="_blank" rel="nofollow noopener">Full details and booking on Time Out's official page</a>.</em></p>
+      </div>
+    </section>
+
+    <section class="content-section" id="faq" data-nav-label="FAQ">
       <h2 class="section-h2">Frequently Asked Questions</h2>
 
+      <div class="faq-item">
+        <div class="faq-question">What are the Time Out Market Barcelona opening hours?</div>
+        <div class="faq-answer">The market is open from 10am to midnight, every day of the week. The outdoor Monk bar stays open a little later, until 1am.</div>
+      </div>
       <div class="faq-item">
         <div class="faq-question">Is Maremàgnum open on public holidays in Barcelona?</div>
         <div class="faq-answer">Yes. Maremàgnum is the one shopping centre in Barcelona open on Sundays and public holidays, when most other shops in the city are closed by law. It's worth double-checking hours around Christmas specifically, as some sources note a December 25th closure.</div>
@@ -579,17 +681,31 @@
     <section class="content-section" id="nearby">
       <h2 class="section-h2">What's Nearby</h2>
       <div class="nearby-grid">
+        <!-- PLACEHOLDER IMAGE — filename to be confirmed/replaced by Christos -->
+        <a href="palau-guell-barcelona.html" class="nearby-card has-photo">
+          <div class="nearby-card-photo">
+            <img src="assets/images/landmarks/palau-guell-interior-barcelona-yourlocal.webp" alt="Palau Güell, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'" loading="lazy">
+          </div>
+          <div class="nearby-card-body">
+            <span class="nearby-card-name">Palau Güell</span>
+            <span class="nearby-card-distance">~15–20 min walk</span>
+          </div>
+        </a>
+        <!-- PLACEHOLDER IMAGE — filename to be confirmed/replaced by Christos -->
+        <a href="barceloneta-barcelona.html" class="nearby-card has-photo">
+          <div class="nearby-card-photo">
+            <img src="assets/images/landmarks/barceloneta-beach-barcelona-yourlocal.webp" alt="Barceloneta, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'" loading="lazy">
+          </div>
+          <div class="nearby-card-body">
+            <span class="nearby-card-name">Barceloneta</span>
+            <span class="nearby-card-distance">~10–15 min walk</span>
+          </div>
+        </a>
         <a href="shopping-barcelona.html" class="nearby-card">
           <div class="nearby-card-badge">🛍 Shopping · Port Vell & Beyond</div>
           <div class="nearby-card-title">Shopping in Barcelona</div>
           <div class="nearby-card-desc">The full guide to Maremàgnum, Passeig de Gràcia, VAT refunds and where the rebajas actually pay off.</div>
           <div class="nearby-card-link">View the guide →</div>
-        </a>
-        <a href="barcelona-life.html#food" class="nearby-card">
-          <div class="nearby-card-badge">🍽 Food Hall · Passeig de Gràcia</div>
-          <div class="nearby-card-title">El Nacional</div>
-          <div class="nearby-card-desc">A second food hall worth knowing about, set inside a restored Modernist building near Passeig de Gràcia.</div>
-          <div class="nearby-card-link">View on Barcelona Life →</div>
         </a>
       </div>
     </section>
@@ -614,10 +730,11 @@
         <img src="logo.png" alt="Your Local Barcelona" />
       </div>
       <div class="footer-links">
-        <a href="getting-around.html">Getting Around</a>
         <a href="attractions.html">Attractions</a>
+        <a href="barcelona-neighborhoods.html">Neighborhoods</a>
         <a href="shopping-barcelona.html">Shopping</a>
         <a href="barcelona-life.html">Barcelona Life</a>
+        <a href="getting-around.html">Getting Around</a>
         <a href="stay-safe.html">Stay Safe</a>
         <a href="work-with-me.html">Work With Me</a>
         <a href="about.html" class="footer-about">About Me →</a>
@@ -697,6 +814,19 @@
       }
       trigger.addEventListener('click', openDrawer);
       backdrop.addEventListener('click', closeDrawer);
+    })();
+
+    // Section nav rail scroll-reveal — rail waits for hero to scroll past; Back Float stays always visible
+    (function() {
+      var hero = document.querySelector('.page-hero');
+      var rail = document.getElementById('section-nav');
+      if (!hero) return;
+      function checkScroll() {
+        var past = hero.getBoundingClientRect().bottom <= 0;
+        if (rail) rail.classList.toggle('scrolled-past-hero', past);
+      }
+      window.addEventListener('scroll', checkScroll, { passive: true });
+      checkScroll();
     })();
 
     // Lightbox
