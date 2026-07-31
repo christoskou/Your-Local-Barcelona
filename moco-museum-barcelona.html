@@ -5,9 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moco Museum Barcelona: Tickets, Tips & What to Know | Your Local Barcelona</title>
   <meta name="description" content="Moco Museum Barcelona brings contemporary art, Banksy, Dalí and immersive digital installations into a 16th-century palace in El Born. Honest local tips, what to expect and how to book." />
-  <link rel="canonical" href="https://yourlocal.barcelona/moco-museum-barcelona" />
+  <link rel="canonical" href="https://yourlocal.barcelona/moco-museum-barcelona.html" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+
+  <!-- Google Analytics — ALWAYS FIRST, before OG tags -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q2WR2FY18P');
+  </script>
+
+  <!-- GetYourGuide Analytics — only on pages using GYG widgets -->
+  <script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="6EBLNFO"></script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -123,18 +135,6 @@
   }
   </script>
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Q2WR2FY18P');
-  </script>
-
-  <!-- GetYourGuide Analytics -->
-  <script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="6EBLNFO"></script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -149,16 +149,18 @@
       --ink: #1C1A17;
       --ink-soft: #3D3830;
       --white: #FDFAF4;
+      --tile-blue: #3A6B8A; /* transport/map contexts only */
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+    body.modal-open { overflow: hidden; }
 
     /* ── NAV ── */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
     .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
     .nav-right { display: flex; align-items: center; }
-    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 24px; flex-shrink: 0; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
     .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
     .nav-links a { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
     .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
@@ -179,9 +181,61 @@
     .mobile-menu a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 14px 20px; border-radius: 2px; border: none; text-align: center; margin-top: 8px; }
     .mobile-menu a.nav-cta:hover { background: var(--ink); }
 
+    /* Practical Info dropdown — desktop */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; position: relative; transition: color 0.2s; }
+    .nav-dropdown-toggle::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-dropdown-toggle:hover, .nav-dropdown-toggle.active { color: var(--terracotta); }
+    .nav-dropdown-toggle:hover::after, .nav-dropdown-toggle.active::after { width: 100%; }
+    .dropdown-arrow { font-size: 9px; transition: transform 0.2s; }
+    .nav-dropdown:hover .dropdown-arrow, .nav-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
+    .nav-dropdown-menu { list-style: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-6px); margin-top: 14px; min-width: 168px; background: var(--white); border: 1px solid var(--sand); border-radius: 6px; box-shadow: 0 12px 28px rgba(28,26,23,0.16); padding: 6px; opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; z-index: 950; }
+    .nav-dropdown-menu::before { content: ''; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown-menu li { list-style: none; }
+    .nav-dropdown-menu a { display: block; padding: 9px 14px; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-radius: 4px; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+    .nav-dropdown-menu a::after { display: none; }
+    .nav-dropdown-menu a:hover, .nav-dropdown-menu a.active { background: var(--parchment); color: var(--terracotta); }
+
+    /* Practical Info dropdown — mobile expandable sub-list */
+    .mobile-dropdown-toggle { width: 100%; background: none; border: none; padding: 14px 0; border-bottom: 1px solid var(--sand); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
+    .mobile-dropdown-toggle:hover { color: var(--terracotta); }
+    .mobile-dropdown.open .mobile-dropdown-toggle .dropdown-arrow { transform: rotate(180deg); }
+    .mobile-dropdown-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .mobile-dropdown.open .mobile-dropdown-menu { max-height: 160px; }
+    .mobile-dropdown-menu a { padding: 14px 0 14px 18px; font-size: 13px; }
+
     /* ── FLOATING BACK BUTTON ── */
-    .back-float { position: fixed; top: 128px; left: 32px; z-index: 850; display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand); border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: all 0.2s; }
+    .back-float { position: fixed; top: calc(var(--nav-h, 110px) + 14px); left: 16px; z-index: 850; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 40px; height: 40px; padding: 0; background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand); border-radius: 999px; font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s; }
+    .back-float .back-label { display: none; }
     .back-float:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); box-shadow: 0 6px 24px rgba(196,96,42,0.25); }
+
+    @media (min-width: 861px) {
+      .back-float { left: 32px; width: auto; height: auto; padding: 10px 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+      .back-float .back-label { display: inline; }
+    }
+
+    /* ── SECTION JUMP NAV ── */
+    .section-nav { position: fixed; top: 150px; left: 32px; width: 160px; z-index: 840; display: none; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .section-nav.scrolled-past-hero { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .section-nav.with-back-float { top: 200px; }
+    .section-nav-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 14px; }
+    .section-nav a { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 7px 0 7px 12px; border-left: 2px solid var(--sand); transition: all 0.2s; }
+    .section-nav a:hover { color: var(--terracotta); }
+    .section-nav a.active { color: var(--terracotta); font-weight: 500; border-left-color: var(--terracotta); }
+    @media (min-width: 1300px) {
+      .section-nav { display: block; }
+      .section-nav-trigger, .section-nav-drawer, .section-nav-backdrop { display: none !important; }
+    }
+    .section-nav-trigger { position: fixed; bottom: 24px; right: 16px; z-index: 850; display: none; align-items: center; gap: 8px; background: var(--terracotta); color: var(--white); border: none; border-radius: 999px; padding: 12px 20px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 4px 20px rgba(28,26,23,0.18); cursor: pointer; }
+    .section-nav-backdrop { display: none; position: fixed; inset: 0; z-index: 950; background: rgba(28,26,23,0.4); }
+    .section-nav-backdrop.open { display: block; }
+    .section-nav-drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 960; background: var(--cream); border-top: 1px solid var(--sand); border-radius: 16px 16px 0 0; padding: 24px 28px 32px; transform: translateY(100%); transition: transform 0.3s ease; max-height: 70vh; overflow-y: auto; }
+    .section-nav-drawer.open { transform: translateY(0); }
+    .section-nav-drawer-handle { width: 36px; height: 4px; background: var(--sand); border-radius: 2px; margin: 0 auto 18px; }
+    .section-nav-drawer a { display: block; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--sand); }
+    .section-nav-drawer a.active { color: var(--terracotta); font-weight: 500; }
+    @media (max-width: 1299px) { .section-nav-trigger { display: inline-flex; } }
 
     /* ── PAGE HERO ── */
     .page-hero { margin-top: 110px; position: relative; overflow: hidden; min-height: 480px; display: flex; align-items: flex-end; background: linear-gradient(135deg, #1C1A17 0%, #2E2A24 40%, #3D3020 70%, #4A3828 100%); }
@@ -189,14 +243,16 @@
     .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.48); }
     .page-hero-inner { position: relative; z-index: 1; max-width: 860px; width: 100%; margin: 0 auto; padding: 64px 48px 60px; }
     .eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 18px; }
-    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5.5vw, 68px); font-weight: 300; line-height: 1.06; color: var(--white); margin-bottom: 22px; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5.5vw, 68px); font-weight: 300; line-height: 1.06; color: var(--white); margin-bottom: 22px; text-wrap: balance; }
+    .page-title-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(18px, 2.2vw, 24px); font-weight: 400; color: var(--terracotta-light); margin-top: -8px; margin-bottom: 22px; }
     .page-intro { font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.8; color: rgba(253,250,244,0.7); max-width: 600px; font-weight: 300; }
 
     /* ── CONTENT ── */
     .content-wrap { max-width: 860px; margin: 0 auto; padding: 64px 48px 80px; }
     .content-section { margin-bottom: 56px; }
     .content-section:last-child { margin-bottom: 0; }
-    .section-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 46px); font-weight: 300; color: var(--ink); margin-bottom: 24px; line-height: 1.15; }
+    .content-section[id] { scroll-margin-top: 130px; }
+    .section-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 46px); font-weight: 300; color: var(--ink); margin-bottom: 24px; line-height: 1.15; text-wrap: balance; }
     .body-text p { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85; color: var(--ink-soft); font-weight: 300; margin-bottom: 18px; }
     .body-text p:last-child { margin-bottom: 0; }
     .body-text strong { font-weight: 500; color: var(--ink); }
@@ -216,12 +272,12 @@
     .practical-value { font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.7; color: var(--ink-soft); font-weight: 300; }
 
     /* ── BUTTONS ── */
-    .btn-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+    .btn-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; justify-content: center; }
     .btn-primary { display: inline-flex; align-items: center; background: var(--terracotta); color: var(--white); padding: 12px 26px; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
     .btn-primary:hover { background: var(--ink); }
     .btn-secondary { display: inline-flex; align-items: center; background: transparent; color: var(--ink); padding: 12px 26px; border-radius: 2px; border: 1px solid var(--sand); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; }
     .btn-secondary:hover { border-color: var(--terracotta); color: var(--terracotta); }
-    .affiliate-note { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 300; color: rgba(60,56,48,0.5); font-style: italic; margin-top: 12px; line-height: 1.6; }
+    .affiliate-disclosure { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 300; color: rgba(60,56,48,0.5); font-style: italic; margin-top: 12px; line-height: 1.6; text-align: center; }
 
     /* ── FAQ ── */
     .faq-item { border-bottom: 1px solid var(--sand); padding: 24px 0; }
@@ -287,14 +343,14 @@
       .nav-right { display: none; }
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
-      .back-float { top: 98px; left: 16px; font-size: 10px; padding: 8px 14px; }
       .page-hero { margin-top: 88px; min-height: 320px; }
       .page-hero-inner { padding: 48px 24px 44px; }
       .content-wrap { padding: 44px 24px 60px; }
+      .content-section[id] { scroll-margin-top: 100px; }
       .nearby-grid { grid-template-columns: 1fr; }
       .practical-row { flex-direction: column; gap: 6px; }
       .practical-label { min-width: unset; }
-      .btn-row { flex-direction: column; }
+      .btn-row { flex-direction: column; align-items: center; }
       .btn-primary, .btn-secondary { justify-content: center; }
       .img-portrait-center { max-width: 100%; }
       footer { padding: 28px 20px; }
@@ -312,14 +368,20 @@
     <a href="index.html" class="nav-logo">
       <img src="logo.png" alt="Your Local Barcelona" />
     </a>
-    <div class="nav-right" style="display:flex; align-items:center;">
+    <div class="nav-right">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
-        <li><a href="getting-around.html">Getting Around</a></li>
         <li><a href="attractions.html" class="active">Attractions</a></li>
+        <li><a href="barcelona-neighborhoods.html">Neighborhoods</a></li>
         <li><a href="shopping-barcelona.html">Shopping</a></li>
         <li><a href="barcelona-life.html">Barcelona Life</a></li>
-        <li><a href="stay-safe.html">Stay Safe</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" onclick="toggleDesktopDropdown(this)">Practical Info <span class="dropdown-arrow">▾</span></button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="getting-around.html">Getting Around</a></li>
+            <li><a href="stay-safe.html">Stay Safe</a></li>
+          </ul>
+        </li>
         <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
       </ul>
     </div>
@@ -330,11 +392,19 @@
 
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobile-menu">
-    <a href="getting-around.html">Getting Around</a>
     <a href="attractions.html">Attractions</a>
+    <a href="barcelona-neighborhoods.html">Neighborhoods</a>
     <a href="shopping-barcelona.html">Shopping</a>
     <a href="barcelona-life.html">Barcelona Life</a>
-    <a href="stay-safe.html">Stay Safe</a>
+    <div class="mobile-dropdown" id="mobile-dropdown">
+      <button type="button" class="mobile-dropdown-toggle" aria-expanded="false" onclick="toggleMobileDropdown(this)">
+        Practical Info <span class="dropdown-arrow">▾</span>
+      </button>
+      <div class="mobile-dropdown-menu">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="stay-safe.html">Stay Safe</a>
+      </div>
+    </div>
     <a href="work-with-me.html" class="nav-cta">Work With Me</a>
   </div>
   <script>
@@ -350,10 +420,54 @@
         document.getElementById('hamburger-btn').classList.remove('open');
       });
     });
+
+    // Practical Info dropdown — desktop (hover handles most cases; click covers keyboard/touch)
+    function toggleDesktopDropdown(btn) {
+      const item = btn.closest('.nav-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      item.classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (item) {
+        if (!item.contains(e.target)) {
+          item.classList.remove('open');
+          item.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Practical Info dropdown — mobile expandable sub-list
+    function toggleMobileDropdown(btn) {
+      const wrap = btn.closest('.mobile-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      wrap.classList.toggle('open');
+    }
+
+    // Nav height, measured at runtime — required for Back Float / Section Jump Nav positioning
+    function setNavHeight() {
+      const navH = document.querySelector('nav').getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--nav-h', navH + 'px');
+    }
+    setNavHeight();
+    window.addEventListener('resize', setNavHeight);
   </script>
 
   <!-- FLOATING BACK BUTTON -->
-  <a href="attractions.html" class="back-float">← Attractions</a>
+  <a href="attractions.html" class="back-float" aria-label="Back to Attractions">
+    <span aria-hidden="true">←</span><span class="back-label">Attractions</span>
+  </a>
+
+  <!-- SECTION JUMP NAV -->
+  <div class="section-nav with-back-float" id="section-nav">
+    <div class="section-nav-eyebrow">On This Page</div>
+  </div>
+  <button class="section-nav-trigger" id="section-nav-trigger" aria-label="Jump to section">Sections</button>
+  <div class="section-nav-backdrop" id="section-nav-backdrop"></div>
+  <div class="section-nav-drawer" id="section-nav-drawer">
+    <div class="section-nav-drawer-handle"></div>
+  </div>
 
   <!-- HERO -->
   <div class="page-hero">
@@ -362,7 +476,8 @@
     </div>
     <div class="page-hero-inner">
       <div class="eyebrow">Contemporary Art · El Born · Barcelona</div>
-      <h1 class="page-title">Moco Museum Barcelona — Art That Actually Has Something to Say</h1>
+      <h1 class="page-title">Moco Museum Barcelona</h1>
+      <p class="page-title-sub">Art That Actually Has Something to Say</p>
       <p class="page-intro">Contemporary art, Banksy, Dalí and immersive digital rooms inside a 16th-century palace. It earns the hype.</p>
     </div>
   </div>
@@ -372,7 +487,7 @@
     <div class="content-wrap">
 
       <!-- What Is the Moco Museum -->
-      <section class="content-section">
+      <section class="content-section" id="what-is-moco">
         <h2 class="section-h2">What Is the Moco Museum?</h2>
         <div class="body-text">
           <p>The Moco is one of those places that sounds like it might be trying too hard — a trendy contemporary art museum in the middle of one of Barcelona's most historic neighbourhoods. And then you actually go in, and it earns it completely.</p>
@@ -384,7 +499,7 @@
       <div class="section-divider"></div>
 
       <!-- The Building -->
-      <section class="content-section">
+      <section class="content-section" id="building" data-nav-label="The Building">
         <h2 class="section-h2">The Building — A 16th-Century Palace in El Born Barcelona</h2>
         <div class="body-text">
           <p>The Moco Museum occupies the Palau Cervelló on Carrer de Montcada — one of El Born's most striking medieval streets, lined with the former palaces of Barcelona's noble and merchant families. The building dates to the 16th century and combines Gothic and Renaissance architecture: arched stone galleries, vaulted ceilings, a central courtyard. The Cervelló family lived here until the 18th century.</p>
@@ -395,7 +510,7 @@
       <div class="section-divider"></div>
 
       <!-- What's Inside -->
-      <section class="content-section">
+      <section class="content-section" id="whats-inside" data-nav-label="What's Inside">
         <h2 class="section-h2">What's Inside — The Highlights</h2>
         <div class="body-text">
           <p>The collection rotates, so I cannot promise every work will be there when you visit. But the names you will likely encounter include Banksy, Andy Warhol, Jean-Michel Basquiat, Keith Haring, Yayoi Kusama, Salvador Dalí, and KAWS — alongside immersive digital rooms that change the pace of the whole experience completely.</p>
@@ -430,7 +545,7 @@
       <div class="section-divider"></div>
 
       <!-- The Banksy Connection -->
-      <section class="content-section">
+      <section class="content-section" id="banksy-connection">
         <h2 class="section-h2">The Banksy Connection</h2>
         <div class="body-text">
           <p>If you are trying to decide between the Moco Museum and the standalone Banksy Museum Barcelona, here is my honest take: do both, but start here.</p>
@@ -446,12 +561,32 @@
 
       <div class="section-divider"></div>
 
+      <!-- Tickets -->
+      <section class="content-section" id="tickets">
+        <h2 class="section-h2">Tickets</h2>
+        <div class="body-text">
+          <p>Book in advance. Not because it sells out weeks ahead like Sagrada Família — but because booking online is simply faster and easier than queuing on the day. It takes two minutes, and it's the same price as the official website.</p>
+        </div>
+        <div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" 
+             data-gyg-tour-id="406467" 
+             data-gyg-locale-code="en-US" 
+             data-gyg-currency="EUR" 
+             data-gyg-widget="availability" 
+             data-gyg-variant="vertical" 
+             data-gyg-partner-id="6EBLNFO"
+             style="margin-top: 24px;">
+          <span>Powered by <a target="_blank" rel="sponsored" href="https://www.getyourguide.com/barcelona-l45/">GetYourGuide</a></span>
+        </div>
+        <p class="affiliate-disclosure">This is an affiliate widget. If you book through it, I earn a small commission at no extra cost to you — same price as the official website.</p>
+      </section>
+
+      <div class="section-divider"></div>
+
       <!-- Visiting -->
-      <section class="content-section">
+      <section class="content-section" id="visiting" data-nav-label="Visiting">
         <h2 class="section-h2">Visiting Moco Museum Barcelona — What You Need to Know</h2>
         <div class="body-text">
-          <p>Book in advance. Not because it sells out weeks ahead like Sagrada Família — but because booking online is simply faster and easier than queuing on the day. It takes two minutes.</p>
-          <p>Tickets are available through GetYourGuide at the same price as the official website.</p>
+          <p>Here's everything else you need before you go.</p>
         </div>
 
         <!-- Portrait image - patio -->
@@ -478,48 +613,19 @@
           </div>
           <div class="practical-row">
             <span class="practical-label">Tickets</span>
-            <span class="practical-value">Book online — faster and easier than queuing on the day</span>
+            <span class="practical-value">Book via the availability widget above — same price as the official site</span>
           </div>
         </div>
 
         <div class="btn-row">
           <a href="https://maps.app.goo.gl/henEeRndY8UaCj5S8" target="_blank" rel="noopener" class="btn-secondary">View on Google Maps</a>
-          <a href="https://www.getyourguide.com/barcelona-l45/moco-museum-barcelona-modern-contemporary-art-t406467/?partner_id=6EBLNFO&utm_medium=online_publisher&cmp=Moco" target="_blank" rel="nofollow noopener sponsored" class="btn-primary">Book Moco Museum Tickets →</a>
-        </div>
-        <p class="affiliate-note">This is an affiliate link. If you book through it, I earn a small commission at no extra cost to you — same price as the official website.</p>
-      </section>
-
-      <div class="section-divider"></div>
-
-      <!-- What's Nearby -->
-      <section class="content-section">
-        <h2 class="section-h2">What's Nearby</h2>
-        <div class="nearby-grid">
-          <a href="attractions.html#open=picasso" class="nearby-card">
-            <div class="nearby-card-badge">🏛 Museum · El Born</div>
-            <div class="nearby-card-title">Picasso Museum</div>
-            <div class="nearby-card-desc">Literally next door on the same street. A completely different experience — historical, chronological, deeply Catalan. The contrast with Moco is interesting if you have the appetite for two museums in a day.</div>
-            <div class="nearby-card-link">View on Attractions →</div>
-          </a>
-          <a href="banksy-museum-barcelona.html" class="nearby-card">
-            <div class="nearby-card-badge">🎨 Street Art · El Born</div>
-            <div class="nearby-card-title">Banksy Museum</div>
-            <div class="nearby-card-desc">A 10-minute walk away. If the Moco's Banksy collection has made you want more, this is the logical next stop. Start at Moco, finish at Banksy.</div>
-            <div class="nearby-card-link">Read the full guide →</div>
-          </a>
-          <a href="getting-around.html" class="nearby-card">
-            <div class="nearby-card-badge">🚇 Transport</div>
-            <div class="nearby-card-title">Getting Around Barcelona</div>
-            <div class="nearby-card-desc">Everything you need to move around El Born and the rest of the city — metro, bus, on foot.</div>
-            <div class="nearby-card-link">See the guide →</div>
-          </a>
         </div>
       </section>
 
       <div class="section-divider"></div>
 
       <!-- FAQ -->
-      <section class="content-section">
+      <section class="content-section" id="faq">
         <h2 class="section-h2">Frequently Asked Questions</h2>
 
         <div class="faq-item">
@@ -550,17 +656,28 @@
 
       <div class="section-divider"></div>
 
-      <!-- GYG Availability Widget -->
-      <section class="content-section">
-        <h2 class="section-h2">Check Availability & Book</h2>
-        <div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" 
-             data-gyg-tour-id="406467" 
-             data-gyg-locale-code="en-US" 
-             data-gyg-currency="EUR" 
-             data-gyg-widget="availability" 
-             data-gyg-variant="vertical" 
-             data-gyg-partner-id="6EBLNFO">
-          <span>Powered by <a target="_blank" rel="sponsored" href="https://www.getyourguide.com/barcelona-l45/">GetYourGuide</a></span>
+      <!-- What's Nearby -->
+      <section class="content-section" id="nearby">
+        <h2 class="section-h2">What's Nearby</h2>
+        <div class="nearby-grid">
+          <a href="attractions.html#open=picasso" class="nearby-card">
+            <div class="nearby-card-badge">🏛 Museum · El Born</div>
+            <div class="nearby-card-title">Picasso Museum</div>
+            <div class="nearby-card-desc">Literally next door on the same street. A completely different experience — historical, chronological, deeply Catalan. The contrast with Moco is interesting if you have the appetite for two museums in a day.</div>
+            <div class="nearby-card-link">View on Attractions →</div>
+          </a>
+          <a href="banksy-museum-barcelona.html" class="nearby-card">
+            <div class="nearby-card-badge">🎨 Street Art · El Born</div>
+            <div class="nearby-card-title">Banksy Museum</div>
+            <div class="nearby-card-desc">A 10-minute walk away. If the Moco's Banksy collection has made you want more, this is the logical next stop. Start at Moco, finish at Banksy.</div>
+            <div class="nearby-card-link">Read the full guide →</div>
+          </a>
+          <a href="getting-around.html" class="nearby-card">
+            <div class="nearby-card-badge">🚇 Transport</div>
+            <div class="nearby-card-title">Getting Around Barcelona</div>
+            <div class="nearby-card-desc">Everything you need to move around El Born and the rest of the city — metro, bus, on foot.</div>
+            <div class="nearby-card-link">See the guide →</div>
+          </a>
         </div>
       </section>
 
@@ -587,10 +704,11 @@
         <img src="logo.png" alt="Your Local Barcelona" />
       </div>
       <div class="footer-links">
-        <a href="getting-around.html">Getting Around</a>
         <a href="attractions.html">Attractions</a>
+        <a href="barcelona-neighborhoods.html">Neighborhoods</a>
         <a href="shopping-barcelona.html">Shopping</a>
         <a href="barcelona-life.html">Barcelona Life</a>
+        <a href="getting-around.html">Getting Around</a>
         <a href="stay-safe.html">Stay Safe</a>
         <a href="work-with-me.html">Work With Me</a>
         <a href="about.html" class="footer-about">About Me →</a>
@@ -652,6 +770,74 @@
       if (e.key === 'ArrowLeft') moveLightbox(-1);
       if (e.key === 'ArrowRight') moveLightbox(1);
     });
+  </script>
+
+  <!-- SECTION JUMP NAV JS -->
+  <script>
+  (function() {
+    var sections = Array.prototype.slice.call(
+      document.querySelectorAll('.content-wrap > .content-section[id]')
+    );
+    if (!sections.length) return;
+    var rail = document.getElementById('section-nav');
+    var drawer = document.getElementById('section-nav-drawer');
+    var trigger = document.getElementById('section-nav-trigger');
+    var backdrop = document.getElementById('section-nav-backdrop');
+    sections.forEach(function(section) {
+      var h2 = section.querySelector('.section-h2');
+      var label = section.dataset.navLabel ||
+        (h2 ? h2.childNodes[0].textContent.trim() : section.id);
+      var railLink = document.createElement('a');
+      railLink.href = '#' + section.id;
+      railLink.textContent = label;
+      railLink.dataset.target = section.id;
+      rail.appendChild(railLink);
+      var drawerLink = document.createElement('a');
+      drawerLink.href = '#' + section.id;
+      drawerLink.textContent = label;
+      drawerLink.dataset.target = section.id;
+      drawerLink.addEventListener('click', closeDrawer);
+      drawer.appendChild(drawerLink);
+    });
+    function setActive(id) {
+      document.querySelectorAll('#section-nav a, #section-nav-drawer a').forEach(function(a) {
+        a.classList.toggle('active', a.dataset.target === id);
+      });
+    }
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-140px 0px -70% 0px', threshold: 0 });
+    sections.forEach(function(s) { observer.observe(s); });
+    function openDrawer() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+    trigger.addEventListener('click', openDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+  })();
+  </script>
+
+  <!-- SECTION NAV RAIL SCROLL-REVEAL JS -->
+  <script>
+  (function() {
+    var hero = document.querySelector('.page-hero');
+    var rail = document.getElementById('section-nav');
+    if (!hero) return;
+    function checkScroll() {
+      var past = hero.getBoundingClientRect().bottom <= 0;
+      if (rail) rail.classList.toggle('scrolled-past-hero', past);
+    }
+    window.addEventListener('scroll', checkScroll, { passive: true });
+    checkScroll();
+  })();
   </script>
 
 </body>
