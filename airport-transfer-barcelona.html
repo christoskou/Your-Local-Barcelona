@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Barcelona Airport Transfer Guide | Your Local Barcelona</title>
   <meta name="description" content="A Barcelona local's honest guide to getting from El Prat Airport to the city — Aerobus, metro L9, train or taxi, with real advice on what to actually take." />
-  <link rel="canonical" href="https://yourlocal.barcelona/airport-transfer-barcelona" />
+  <link rel="canonical" href="https://yourlocal.barcelona/airport-transfer-barcelona.html" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 
@@ -26,7 +26,7 @@
   <meta property="og:site_name" content="Your Local Barcelona" />
   <meta property="og:title" content="Barcelona Airport Transfer Guide | Your Local Barcelona" />
   <meta property="og:description" content="A Barcelona local's honest guide to getting from El Prat Airport to the city — Aerobus, metro L9, train or taxi, with real advice on what to actually take." />
-  <meta property="og:url" content="https://yourlocal.barcelona/airport-transfer-barcelona" />
+  <meta property="og:url" content="https://yourlocal.barcelona/airport-transfer-barcelona.html" />
   <meta property="og:image" content="https://yourlocal.barcelona/assets/images/barcelona-airport-transfer-yourlocal.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Barcelona Airport Transfer Guide | Your Local Barcelona" />
@@ -40,7 +40,7 @@
     "@type": "HowTo",
     "name": "How to Get from Barcelona Airport to the City Centre",
     "description": "A local's guide to every transport option from El Prat Airport to Barcelona city centre — Aerobus, metro L9, train R2 Nord, taxi, and night bus.",
-    "url": "https://yourlocal.barcelona/airport-transfer-barcelona",
+    "url": "https://yourlocal.barcelona/airport-transfer-barcelona.html",
     "step": [
       { "@type": "HowToStep", "name": "Aerobus", "text": "Take the A1 (Terminal 1) or A2 (Terminal 2) Aerobus directly to Plaça Catalunya. Runs 24 hours. Separate ticket required — not included in any city transport card." },
       { "@type": "HowToStep", "name": "Metro L9 Sud", "text": "Take the L9 Sud metro from Terminal 1 or Terminal 2 and connect to L1, L3, or L5. Requires Hola BCN, T-Dia, or T-Mes — the T-Casual does not cover this line." },
@@ -82,12 +82,13 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+    body.modal-open { overflow: hidden; }
 
     /* NAV */
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
     .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
     .nav-right { display: flex; align-items: center; }
-    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 24px; flex-shrink: 0; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
     .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
     .nav-links a { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
     .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
@@ -96,6 +97,30 @@
     .nav-links a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 8px 20px; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; }
     .nav-links a.nav-cta::after { display: none; }
     .nav-links a.nav-cta:hover { background: var(--ink); }
+
+    /* Practical Info dropdown — desktop */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; position: relative; transition: color 0.2s; }
+    .nav-dropdown-toggle::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-dropdown-toggle:hover, .nav-dropdown-toggle.active { color: var(--terracotta); }
+    .nav-dropdown-toggle:hover::after, .nav-dropdown-toggle.active::after { width: 100%; }
+    .dropdown-arrow { font-size: 9px; transition: transform 0.2s; }
+    .nav-dropdown:hover .dropdown-arrow, .nav-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
+    .nav-dropdown-menu { list-style: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-6px); margin-top: 14px; min-width: 168px; background: var(--white); border: 1px solid var(--sand); border-radius: 6px; box-shadow: 0 12px 28px rgba(28,26,23,0.16); padding: 6px; opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; z-index: 950; }
+    .nav-dropdown-menu::before { content: ''; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown-menu li { list-style: none; }
+    .nav-dropdown-menu a { display: block; padding: 9px 14px; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-radius: 4px; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+    .nav-dropdown-menu a::after { display: none; }
+    .nav-dropdown-menu a:hover, .nav-dropdown-menu a.active { background: var(--parchment); color: var(--terracotta); }
+
+    /* Practical Info dropdown — mobile expandable sub-list */
+    .mobile-dropdown-toggle { width: 100%; background: none; border: none; padding: 14px 0; border-bottom: 1px solid var(--sand); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
+    .mobile-dropdown-toggle:hover { color: var(--terracotta); }
+    .mobile-dropdown.open .mobile-dropdown-toggle .dropdown-arrow { transform: rotate(180deg); }
+    .mobile-dropdown-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .mobile-dropdown.open .mobile-dropdown-menu { max-height: 160px; }
+    .mobile-dropdown-menu a { padding: 14px 0 14px 18px; font-size: 13px; }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; z-index: 1000; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s ease; }
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -107,22 +132,46 @@
     .mobile-menu a:hover { color: var(--terracotta); }
     .mobile-menu a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 14px 20px; border-radius: 2px; border: none; text-align: center; margin-top: 8px; }
 
-    /* BACK BUTTON */
-    .back-float { position: fixed; top: 128px; left: 32px; z-index: 850; display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--ink-soft); border: 1px solid var(--sand); border-radius: 999px; padding: 10px 18px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; box-shadow: 0 4px 20px rgba(28,26,23,0.12); transition: all 0.2s; }
-    .back-float:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
-
-    /* HERO */
-    .page-hero { margin-top: 110px; position: relative; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; }
-    .page-hero-bg { position: absolute; inset: 0; z-index: 0; }
-    .page-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.48); }
-    .page-hero-inner { position: relative; z-index: 1; max-width: 860px; width: 100%; margin: 0 auto; padding: 64px 48px 60px; }
+    /* HERO — matches getting-around.html exactly */
+    .page-hero { margin-top: 92px; background: var(--ink); padding: 72px 48px 62px; }
+    .page-hero-inner { max-width: 1060px; margin: 0 auto; }
     .eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 18px; }
-    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 62px); font-weight: 300; line-height: 1.06; color: var(--white); margin-bottom: 22px; text-wrap: balance; }
-    .page-intro { font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.8; color: rgba(253,250,244,0.7); max-width: 600px; font-weight: 300; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 78px); font-weight: 300; line-height: 1.04; color: var(--white); margin-bottom: 22px; }
+    .intro { font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.82; color: rgba(253,250,244,0.75); max-width: 620px; font-weight: 300; }
+
+    /* ── SECTION JUMP NAV ── */
+    .section-nav { position: fixed; top: 150px; left: 32px; width: 160px; z-index: 840; display: none; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .section-nav.scrolled-past-hero { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .section-nav-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 14px; }
+    .section-nav a { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 7px 0 7px 12px; border-left: 2px solid var(--sand); transition: all 0.2s; }
+    .section-nav a:hover { color: var(--terracotta); }
+    .section-nav a.active { color: var(--terracotta); font-weight: 500; border-left-color: var(--terracotta); }
+    @media (min-width: 1300px) {
+      .section-nav { display: block; }
+      .section-nav-trigger, .section-nav-drawer, .section-nav-backdrop { display: none !important; }
+    }
+    .section-nav-trigger { position: fixed; bottom: 24px; right: 16px; z-index: 850; display: none; align-items: center; gap: 8px; background: var(--terracotta); color: var(--white); border: none; border-radius: 999px; padding: 12px 20px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 4px 20px rgba(28,26,23,0.18); cursor: pointer; }
+    .section-nav-backdrop { display: none; position: fixed; inset: 0; z-index: 950; background: rgba(28,26,23,0.4); }
+    .section-nav-backdrop.open { display: block; }
+    .section-nav-drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 960; background: var(--cream); border-top: 1px solid var(--sand); border-radius: 16px 16px 0 0; padding: 24px 28px 32px; transform: translateY(100%); transition: transform 0.3s ease; max-height: 70vh; overflow-y: auto; }
+    .section-nav-drawer.open { transform: translateY(0); }
+    .section-nav-drawer-handle { width: 36px; height: 4px; background: var(--sand); border-radius: 2px; margin: 0 auto 18px; }
+    .section-nav-drawer a { display: block; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--sand); }
+    .section-nav-drawer a.active { color: var(--terracotta); font-weight: 500; }
+    @media (max-width: 1299px) { .section-nav-trigger { display: inline-flex; } }
+
+
+    /* TAB NAV — shared with getting-around.html and barcelona-transport-tickets.html */
+    .tab-nav { background: var(--parchment); border-bottom: 1px solid var(--sand); padding: 0 48px; display: flex; justify-content: center; }
+    .tab-nav-inner { max-width: 1060px; width: 100%; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .tab-nav-inner::-webkit-scrollbar { display: none; }
+    .tab-btn { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; border-bottom: 2px solid transparent; padding: 16px 18px; cursor: pointer; white-space: nowrap; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; }
+    .tab-btn:hover { color: var(--terracotta); }
+    .tab-btn.active { color: var(--terracotta); border-bottom-color: var(--terracotta); cursor: default; }
 
     /* CONTENT */
     .content-wrap { max-width: 860px; margin: 0 auto; padding: 64px 48px 80px; }
-    .content-section { margin-bottom: 56px; }
+    .content-section { margin-bottom: 56px; scroll-margin-top: 130px; }
     .content-section:last-child { margin-bottom: 0; }
     .section-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3.8vw, 44px); font-weight: 300; color: var(--ink); margin-bottom: 24px; line-height: 1.15; text-wrap: balance; }
     .section-h2.centered { text-align: center; }
@@ -159,7 +208,6 @@
     .rec-reset:hover { color: var(--white); }
 
     /* TRANSPORT SECTIONS */
-    .transport-section { scroll-margin-top: 130px; }
     .transport-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
     .transport-icon { font-size: 28px; flex-shrink: 0; padding-top: 4px; }
     .transport-title-group { flex: 1; }
@@ -246,14 +294,12 @@
     .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
 
     /* MOBILE */
-    @media (max-width: 860px) {
-      .nav-right { display: none; } .hamburger { display: flex; } .mobile-menu { display: flex; }
-      .back-float { display: none; }
-      .aerobus-grid { grid-template-columns: 1fr; }
-    }
     @media (max-width: 768px) {
       nav { padding: 12px 16px; } .nav-logo img { height: 62px; width: 62px; }
-      .page-hero { margin-top: 88px; } .page-hero-inner { padding: 52px 24px 44px; }
+      .nav-right { display: none; } .hamburger { display: flex; } .mobile-menu { display: flex; }
+      .aerobus-grid { grid-template-columns: 1fr; }
+      .page-hero { margin-top: 77px; padding: 54px 24px 46px; }
+      .tab-nav { padding: 0 12px; }
       .content-wrap { padding: 44px 24px 60px; }
       .decision-tree { padding: 24px 20px; } .rec-card { padding: 24px 20px; }
       .btn-row { flex-direction: column; align-items: center; }
@@ -273,11 +319,17 @@
     <div class="nav-right">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
-        <li><a href="getting-around.html" class="active">Getting Around</a></li>
         <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="barcelona-neighborhoods.html">Neighborhoods</a></li>
         <li><a href="shopping-barcelona.html">Shopping</a></li>
         <li><a href="barcelona-life.html">Barcelona Life</a></li>
-        <li><a href="stay-safe.html">Stay Safe</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle active" aria-haspopup="true" aria-expanded="false" onclick="toggleDesktopDropdown(this)">Practical Info <span class="dropdown-arrow">▾</span></button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="getting-around.html" class="active">Getting Around</a></li>
+            <li><a href="stay-safe.html">Stay Safe</a></li>
+          </ul>
+        </li>
         <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
       </ul>
     </div>
@@ -287,11 +339,19 @@
   </nav>
 
   <div class="mobile-menu" id="mobile-menu">
-    <a href="getting-around.html">Getting Around</a>
     <a href="attractions.html">Attractions</a>
+    <a href="barcelona-neighborhoods.html">Neighborhoods</a>
     <a href="shopping-barcelona.html">Shopping</a>
     <a href="barcelona-life.html">Barcelona Life</a>
-    <a href="stay-safe.html">Stay Safe</a>
+    <div class="mobile-dropdown open" id="mobile-dropdown">
+      <button type="button" class="mobile-dropdown-toggle" aria-expanded="true" onclick="toggleMobileDropdown(this)">
+        Practical Info <span class="dropdown-arrow">▾</span>
+      </button>
+      <div class="mobile-dropdown-menu">
+        <a href="getting-around.html" class="active">Getting Around</a>
+        <a href="stay-safe.html">Stay Safe</a>
+      </div>
+    </div>
     <a href="work-with-me.html" class="nav-cta">Work With Me</a>
   </div>
   <script>
@@ -303,19 +363,68 @@
       document.getElementById('mobile-menu').classList.remove('open');
       document.getElementById('hamburger-btn').classList.remove('open');
     }));
+
+    // Practical Info dropdown — desktop
+    function toggleDesktopDropdown(btn) {
+      const item = btn.closest('.nav-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      item.classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (item) {
+        if (!item.contains(e.target)) {
+          item.classList.remove('open');
+          item.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Practical Info dropdown — mobile
+    function toggleMobileDropdown(btn) {
+      const wrap = btn.closest('.mobile-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      wrap.classList.toggle('open');
+    }
+
+    // Nav height, measured at runtime — required for Section Jump Nav positioning
+    function setNavHeight() {
+      const navH = document.querySelector('nav').getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--nav-h', navH + 'px');
+    }
+    setNavHeight();
+    window.addEventListener('resize', setNavHeight);
   </script>
 
-  <a href="getting-around.html" class="back-float">← Getting Around</a>
+  <!-- SECTION JUMP NAV -->
+  <div class="section-nav" id="section-nav">
+    <div class="section-nav-eyebrow">On This Page</div>
+  </div>
+  <button class="section-nav-trigger" id="section-nav-trigger" aria-label="Jump to section">Sections</button>
+  <div class="section-nav-backdrop" id="section-nav-backdrop"></div>
+  <div class="section-nav-drawer" id="section-nav-drawer">
+    <div class="section-nav-drawer-handle"></div>
+  </div>
 
   <!-- HERO -->
   <div class="page-hero">
-    <div class="page-hero-bg">
-      <img src="assets/images/barcelona-airport-transfer-yourlocal.webp" alt="El Prat Airport arrivals hall with Barcelona transport signage" width="1200" loading="eager" />
-    </div>
     <div class="page-hero-inner">
       <div class="eyebrow">El Prat Airport · Transport Guide</div>
       <h1 class="page-title">Getting from Barcelona Airport<br>to the City</h1>
-      <p class="page-intro">Whether you land at Terminal 1 or Terminal 2, there are four main ways to get into Barcelona — and the right one depends on when you arrive, where you're heading, and how much luggage you have. Here's what I'd actually tell a friend.</p>
+      <p class="intro">Whether you land at Terminal 1 or Terminal 2, there are four main ways to get into Barcelona — and the right one depends on when you arrive, where you're heading, and how much luggage you have. Here's what I'd actually tell a friend.</p>
+    </div>
+  </div>
+
+  <div class="tab-nav">
+    <div class="tab-nav-inner">
+      <a class="tab-btn" href="getting-around.html#walking">🚶 Walking</a>
+      <a class="tab-btn" href="getting-around.html#transport">🚇 Public Transport</a>
+      <a class="tab-btn" href="barcelona-transport-tickets.html">🎫 Tickets</a>
+      <span class="tab-btn active">✈️ Airport to City</span>
+      <a class="tab-btn" href="getting-around.html#taxis">🚕 Taxis</a>
+      <a class="tab-btn" href="getting-around.html#bikes">🚲 Bikes & Scooters</a>
+      <a class="tab-btn" href="getting-around.html#mistakes">⚠️ Common Mistakes</a>
     </div>
   </div>
 
@@ -323,7 +432,7 @@
     <div class="content-wrap">
 
       <!-- DECISION TREE -->
-      <section class="content-section">
+      <section class="content-section" id="decision-tool" data-nav-label="Quick Decision Tool">
         <h2 class="section-h2 centered">Not Sure What to Take?<br>Answer Three Questions</h2>
 
         <div class="decision-tree" id="decision-tree">
@@ -379,7 +488,7 @@
       <div class="section-divider"></div>
 
       <!-- 1. AEROBUS -->
-      <section class="content-section transport-section" id="section-aerobus">
+      <section class="content-section transport-section" id="section-aerobus" data-nav-label="Aerobus">
         <div class="transport-header">
           <span class="transport-icon">🚌</span>
           <div class="transport-title-group">
@@ -479,7 +588,7 @@
       <div class="section-divider"></div>
 
       <!-- 2. METRO L9 -->
-      <section class="content-section transport-section" id="section-l9">
+      <section class="content-section transport-section" id="section-l9" data-nav-label="Metro L9 Sud">
         <div class="transport-header">
           <span class="transport-icon">🚇</span>
           <div class="transport-title-group">
@@ -506,7 +615,7 @@
       <div class="section-divider"></div>
 
       <!-- 3. TRAIN -->
-      <section class="content-section transport-section" id="section-train">
+      <section class="content-section transport-section" id="section-train" data-nav-label="Train R2 Nord">
         <div class="transport-header">
           <span class="transport-icon">🚆</span>
           <div class="transport-title-group">
@@ -527,7 +636,7 @@
       <div class="section-divider"></div>
 
       <!-- 4. TAXI -->
-      <section class="content-section transport-section" id="section-taxi">
+      <section class="content-section transport-section" id="section-taxi" data-nav-label="Taxis">
         <div class="transport-header">
           <span class="transport-icon">🚕</span>
           <div class="transport-title-group">
@@ -556,7 +665,7 @@
       <div class="section-divider"></div>
 
       <!-- 5. NITBUS -->
-      <section class="content-section transport-section" id="section-nitbus">
+      <section class="content-section transport-section" id="section-nitbus" data-nav-label="Night Bus">
         <div class="transport-header">
           <span class="transport-icon">🌙</span>
           <div class="transport-title-group">
@@ -576,7 +685,7 @@
       <div class="section-divider"></div>
 
       <!-- FAQ -->
-      <section class="content-section">
+      <section class="content-section" id="faq" data-nav-label="FAQ">
         <h2 class="section-h2">Frequently Asked Questions</h2>
         <div class="faq-item">
           <div class="faq-question">Does the Aerobus accept contactless payment?</div>
@@ -619,10 +728,11 @@
     <div class="footer-inner">
       <div class="footer-logo"><img src="logo.png" alt="Your Local Barcelona" /></div>
       <div class="footer-links">
-        <a href="getting-around.html">Getting Around</a>
         <a href="attractions.html">Attractions</a>
+        <a href="barcelona-neighborhoods.html">Neighborhoods</a>
         <a href="shopping-barcelona.html">Shopping</a>
         <a href="barcelona-life.html">Barcelona Life</a>
+        <a href="getting-around.html">Getting Around</a>
         <a href="stay-safe.html">Stay Safe</a>
         <a href="work-with-me.html">Work With Me</a>
         <a href="about.html" class="footer-about">About Me →</a>
@@ -720,6 +830,74 @@
       setDots(0);
       document.getElementById('decision-tree').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  </script>
+
+  <!-- SECTION JUMP NAV JS -->
+  <script>
+  (function() {
+    var sections = Array.prototype.slice.call(
+      document.querySelectorAll('.content-wrap > .content-section[id]')
+    );
+    if (!sections.length) return;
+    var rail = document.getElementById('section-nav');
+    var drawer = document.getElementById('section-nav-drawer');
+    var trigger = document.getElementById('section-nav-trigger');
+    var backdrop = document.getElementById('section-nav-backdrop');
+    sections.forEach(function(section) {
+      var h2 = section.querySelector('.section-h2');
+      var label = section.dataset.navLabel ||
+        (h2 ? h2.childNodes[0].textContent.trim() : section.id);
+      var railLink = document.createElement('a');
+      railLink.href = '#' + section.id;
+      railLink.textContent = label;
+      railLink.dataset.target = section.id;
+      rail.appendChild(railLink);
+      var drawerLink = document.createElement('a');
+      drawerLink.href = '#' + section.id;
+      drawerLink.textContent = label;
+      drawerLink.dataset.target = section.id;
+      drawerLink.addEventListener('click', closeDrawer);
+      drawer.appendChild(drawerLink);
+    });
+    function setActive(id) {
+      document.querySelectorAll('#section-nav a, #section-nav-drawer a').forEach(function(a) {
+        a.classList.toggle('active', a.dataset.target === id);
+      });
+    }
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-140px 0px -70% 0px', threshold: 0 });
+    sections.forEach(function(s) { observer.observe(s); });
+    function openDrawer() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+    trigger.addEventListener('click', openDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+  })();
+  </script>
+
+  <!-- SECTION NAV RAIL SCROLL-REVEAL JS -->
+  <script>
+  (function() {
+    var hero = document.querySelector('.page-hero');
+    var rail = document.getElementById('section-nav');
+    if (!hero) return;
+    function checkScroll() {
+      var past = hero.getBoundingClientRect().bottom <= 0;
+      if (rail) rail.classList.toggle('scrolled-past-hero', past);
+    }
+    window.addEventListener('scroll', checkScroll, { passive: true });
+    checkScroll();
+  })();
   </script>
 
 </body>
