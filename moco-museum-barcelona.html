@@ -279,26 +279,33 @@
     .btn-secondary:hover { border-color: var(--terracotta); color: var(--terracotta); }
     .affiliate-disclosure { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 300; color: rgba(60,56,48,0.5); font-style: italic; margin-top: 12px; line-height: 1.6; text-align: center; }
 
-    /* ── FAQ ── */
-    .faq-item { border-bottom: 1px solid var(--sand); padding: 24px 0; }
-    .faq-item:first-child { padding-top: 0; }
-    .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .faq-question { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-bottom: 12px; line-height: 1.2; }
-    .faq-answer { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85; color: var(--ink-soft); font-weight: 300; }
+    /* ── FAQ (accordion — Section 11.1) ── */
+    .faq-accordion { margin: 8px 0 0; border: 1px solid var(--sand); border-radius: 6px; overflow: hidden; }
+    .faq-item { border-bottom: 1px solid var(--sand); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; background: var(--parchment); border: none; cursor: pointer; text-align: left; transition: background 0.2s; }
+    .faq-btn:hover, .faq-btn.open { background: var(--white); }
+    .faq-question { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .faq-icon { font-size: 20px; color: var(--terracotta); transition: transform 0.3s; flex-shrink: 0; }
+    .faq-btn.open .faq-icon { transform: rotate(45deg); }
+    .faq-body { display: none; padding: 4px 24px 22px; background: var(--white); }
+    .faq-body.open { display: block; }
+    .faq-body p { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85; color: var(--ink-soft); font-weight: 300; }
 
     /* ── EDITORIAL IMAGES ── */
     .img-portrait-center { margin: 32px auto; max-width: 420px; border-radius: 8px; overflow: hidden; border: 1px solid var(--sand); }
     .img-portrait-center img { width: 100%; display: block; cursor: pointer; transition: transform 0.3s; }
     .img-portrait-center img:hover { transform: scale(1.01); }
 
-    /* ── WHAT'S NEARBY CARDS ── */
-    .nearby-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
-    .nearby-card { background: var(--white); border: 1px solid var(--sand); border-radius: 10px; padding: 22px; text-decoration: none; transition: all 0.22s; display: block; }
-    .nearby-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(28,26,23,0.1); border-color: var(--terracotta); }
-    .nearby-card-badge { font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 8px; }
-    .nearby-card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--ink); margin-bottom: 8px; line-height: 1.1; }
-    .nearby-card-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; font-weight: 300; }
-    .nearby-card-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--terracotta); margin-top: 12px; letter-spacing: 0.06em; }
+    /* ── WHAT'S NEARBY CARDS — locked spec, Section 21, 30 Jul 2026 ── */
+    .nearby-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px; }
+    .nearby-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--sand); border-radius: 10px; overflow: hidden; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+    .nearby-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(28,26,23,0.12); }
+    .nearby-card-img { aspect-ratio: 4 / 3; background: var(--parchment); overflow: hidden; }
+    .nearby-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nearby-card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .nearby-card-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--ink); }
+    .nearby-card-distance { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 300; color: var(--ink-soft); }
 
     /* ── LIGHTBOX ── */
     .lightbox { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(28,26,23,0.96); align-items: center; justify-content: center; }
@@ -452,6 +459,16 @@
     }
     setNavHeight();
     window.addEventListener('resize', setNavHeight);
+
+    // FAQ accordion toggle — Section 11.1
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const body = item.querySelector('.faq-body');
+      const isOpen = btn.classList.contains('open');
+      btn.classList.toggle('open', !isOpen);
+      body.classList.toggle('open', !isOpen);
+      btn.querySelector('.faq-icon').textContent = !isOpen ? '×' : '+';
+    }
   </script>
 
   <!-- FLOATING BACK BUTTON -->
@@ -561,28 +578,7 @@
 
       <div class="section-divider"></div>
 
-      <!-- Tickets -->
-      <section class="content-section" id="tickets">
-        <h2 class="section-h2">Tickets</h2>
-        <div class="body-text">
-          <p>Book in advance. Not because it sells out weeks ahead like Sagrada Família — but because booking online is simply faster and easier than queuing on the day. It takes two minutes, and it's the same price as the official website.</p>
-        </div>
-        <div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" 
-             data-gyg-tour-id="406467" 
-             data-gyg-locale-code="en-US" 
-             data-gyg-currency="EUR" 
-             data-gyg-widget="availability" 
-             data-gyg-variant="vertical" 
-             data-gyg-partner-id="6EBLNFO"
-             style="margin-top: 24px;">
-          <span>Powered by <a target="_blank" rel="sponsored" href="https://www.getyourguide.com/barcelona-l45/">GetYourGuide</a></span>
-        </div>
-        <p class="affiliate-disclosure">This is an affiliate widget. If you book through it, I earn a small commission at no extra cost to you — same price as the official website.</p>
-      </section>
-
-      <div class="section-divider"></div>
-
-      <!-- Visiting -->
+      <!-- Visiting — single section, parts (a) practical info, (b) location/getting-there, (c) tickets & booking -->
       <section class="content-section" id="visiting" data-nav-label="Visiting">
         <h2 class="section-h2">Visiting Moco Museum Barcelona — What You Need to Know</h2>
         <div class="body-text">
@@ -613,44 +609,62 @@
           </div>
           <div class="practical-row">
             <span class="practical-label">Tickets</span>
-            <span class="practical-value">Book via the availability widget above — same price as the official site</span>
+            <span class="practical-value">Book via the availability widget below — same price as the official site</span>
           </div>
         </div>
 
         <div class="btn-row">
           <a href="https://maps.app.goo.gl/henEeRndY8UaCj5S8" target="_blank" rel="noopener" class="btn-secondary">View on Google Maps</a>
         </div>
+
+        <!-- Subsection (c) — tickets & booking. Tier 2 (single official ticket type): no sub-heading needed, reads as a continuation of Visiting. -->
+        <div class="body-text" style="margin-top: 28px;">
+          <p>Book in advance. Not because it sells out weeks ahead like Sagrada Família — but because booking online is simply faster and easier than queuing on the day. It takes two minutes, and it's the same price as the official website.</p>
+        </div>
+        <div data-gyg-href="https://widget.getyourguide.com/default/availability.frame" 
+             data-gyg-tour-id="406467" 
+             data-gyg-locale-code="en-US" 
+             data-gyg-currency="EUR" 
+             data-gyg-widget="availability" 
+             data-gyg-variant="vertical" 
+             data-gyg-partner-id="6EBLNFO"
+             style="margin-top: 24px;">
+          <span>Powered by <a target="_blank" rel="sponsored" href="https://www.getyourguide.com/barcelona-l45/">GetYourGuide</a></span>
+        </div>
+        <p class="affiliate-disclosure">This is an affiliate widget. If you book through it, I earn a small commission at no extra cost to you — same price as the official website.</p>
       </section>
 
       <div class="section-divider"></div>
 
       <!-- FAQ -->
-      <section class="content-section" id="faq">
+      <section class="content-section" id="faq" data-nav-label="FAQ">
         <h2 class="section-h2">Frequently Asked Questions</h2>
 
-        <div class="faq-item">
-          <div class="faq-question">Is Moco Museum Barcelona worth it?</div>
-          <div class="faq-answer">Yes — genuinely. It is one of the few Barcelona museums where the experience matches the hype. The combination of the building, the collection and the immersive rooms makes it worth a visit even if contemporary art is not usually your thing.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">How long do you need at Moco Museum Barcelona?</div>
-          <div class="faq-answer">Around 1.5 hours is the right amount of time to see everything without rushing. The immersive rooms reward slowing down — do not walk straight through them.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">Where is Moco Museum Barcelona?</div>
-          <div class="faq-answer">Carrer de Montcada, 25 in El Born, Barcelona. Metro: Jaume I (L4). A short walk from the station — look for the entrance arch on the left side of the street.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">Do I need to book Moco Museum Barcelona tickets in advance?</div>
-          <div class="faq-answer">You do not need to book weeks ahead, but booking online is faster and easier than queuing on the day. You can book at the same price as the official website through GetYourGuide.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">Is Moco Museum Barcelona the same as the Banksy Museum?</div>
-          <div class="faq-answer">No — they are two separate museums. The Moco has a permanent Banksy collection alongside works by Warhol, Dalí, Basquiat and others. The Banksy Museum is a dedicated solo exhibition. Both are worth visiting — start at Moco if you are doing both.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">Can you take photos inside Moco Museum Barcelona?</div>
-          <div class="faq-answer">Yes, photography is generally permitted inside the museum.</div>
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-question">Is Moco Museum Barcelona worth it?</span><span class="faq-icon">+</span></button>
+            <div class="faq-body"><p>Yes — genuinely. It is one of the few Barcelona museums where the experience matches the hype. The combination of the building, the collection and the immersive rooms makes it worth a visit even if contemporary art is not usually your thing.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-question">How long do you need at Moco Museum Barcelona?</span><span class="faq-icon">+</span></button>
+            <div class="faq-body"><p>Around 1.5 hours is the right amount of time to see everything without rushing. The immersive rooms reward slowing down — do not walk straight through them.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-question">Where is Moco Museum Barcelona?</span><span class="faq-icon">+</span></button>
+            <div class="faq-body"><p>Carrer de Montcada, 25 in El Born, Barcelona. Metro: Jaume I (L4). A short walk from the station — look for the entrance arch on the left side of the street.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-question">Do I need to book Moco Museum Barcelona tickets in advance?</span><span class="faq-icon">+</span></button>
+            <div class="faq-body"><p>You do not need to book weeks ahead, but booking online is faster and easier than queuing on the day. You can book at the same price as the official website through GetYourGuide.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-question">Is Moco Museum Barcelona the same as the Banksy Museum?</span><span class="faq-icon">+</span></button>
+            <div class="faq-body"><p>No — they are two separate museums. The Moco has a permanent Banksy collection alongside works by Warhol, Dalí, Basquiat and others. The Banksy Museum is a dedicated solo exhibition. Both are worth visiting — start at Moco if you are doing both.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-question">Can you take photos inside Moco Museum Barcelona?</span><span class="faq-icon">+</span></button>
+            <div class="faq-body"><p>Yes, photography is generally permitted inside the museum.</p></div>
+          </div>
         </div>
       </section>
 
@@ -661,22 +675,25 @@
         <h2 class="section-h2">What's Nearby</h2>
         <div class="nearby-grid">
           <a href="attractions.html#open=picasso" class="nearby-card">
-            <div class="nearby-card-badge">🏛 Museum · El Born</div>
-            <div class="nearby-card-title">Picasso Museum</div>
-            <div class="nearby-card-desc">Literally next door on the same street. A completely different experience — historical, chronological, deeply Catalan. The contrast with Moco is interesting if you have the appetite for two museums in a day.</div>
-            <div class="nearby-card-link">View on Attractions →</div>
+            <div class="nearby-card-img"><img src="assets/images/landmarks/picasso-0.webp" alt="Picasso Museum, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'" loading="lazy" /></div>
+            <div class="nearby-card-body">
+              <span class="nearby-card-title">Picasso Museum</span>
+              <span class="nearby-card-distance">Literally next door, same street</span>
+            </div>
           </a>
           <a href="banksy-museum-barcelona.html" class="nearby-card">
-            <div class="nearby-card-badge">🎨 Street Art · El Born</div>
-            <div class="nearby-card-title">Banksy Museum</div>
-            <div class="nearby-card-desc">A 10-minute walk away. If the Moco's Banksy collection has made you want more, this is the logical next stop. Start at Moco, finish at Banksy.</div>
-            <div class="nearby-card-link">Read the full guide →</div>
+            <div class="nearby-card-img"><img src="assets/images/landmarks/banksy-0.webp" alt="Banksy Museum, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'" loading="lazy" /></div>
+            <div class="nearby-card-body">
+              <span class="nearby-card-title">Banksy Museum</span>
+              <span class="nearby-card-distance">About a 10-minute walk away</span>
+            </div>
           </a>
-          <a href="getting-around.html" class="nearby-card">
-            <div class="nearby-card-badge">🚇 Transport</div>
-            <div class="nearby-card-title">Getting Around Barcelona</div>
-            <div class="nearby-card-desc">Everything you need to move around El Born and the rest of the city — metro, bus, on foot.</div>
-            <div class="nearby-card-link">See the guide →</div>
+          <a href="barceloneta-barcelona.html" class="nearby-card">
+            <div class="nearby-card-img"><img src="assets/images/landmarks/barceloneta-beach-barcelona-yourlocal.webp" alt="Barceloneta, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'" loading="lazy" /></div>
+            <div class="nearby-card-body">
+              <span class="nearby-card-title">Barceloneta</span>
+              <span class="nearby-card-distance">About a 15-minute walk to the beach</span>
+            </div>
           </a>
         </div>
       </section>

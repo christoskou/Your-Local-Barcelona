@@ -98,7 +98,7 @@
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
     .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
     .nav-right { display: flex; align-items: center; }
-    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 24px; flex-shrink: 0; }
+    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 32px; flex-shrink: 0; }
     .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
     .nav-links a { font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
     .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
@@ -118,6 +118,30 @@
     .mobile-menu a:hover { color: var(--terracotta); }
     .mobile-menu a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 14px 20px; border-radius: 2px; border: none; text-align: center; margin-top: 8px; }
     .mobile-menu a.nav-cta:hover { background: var(--ink); }
+
+    /* Practical Info dropdown — desktop */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; position: relative; transition: color 0.2s; }
+    .nav-dropdown-toggle::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    .nav-dropdown-toggle:hover, .nav-dropdown-toggle.active { color: var(--terracotta); }
+    .nav-dropdown-toggle:hover::after, .nav-dropdown-toggle.active::after { width: 100%; }
+    .dropdown-arrow { font-size: 9px; transition: transform 0.2s; }
+    .nav-dropdown:hover .dropdown-arrow, .nav-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
+    .nav-dropdown-menu { list-style: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-6px); margin-top: 14px; min-width: 168px; background: var(--white); border: 1px solid var(--sand); border-radius: 6px; box-shadow: 0 12px 28px rgba(28,26,23,0.16); padding: 6px; opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; z-index: 950; }
+    .nav-dropdown-menu::before { content: ''; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+    .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown.open .nav-dropdown-menu, .nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown-menu li { list-style: none; }
+    .nav-dropdown-menu a { display: block; padding: 9px 14px; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-radius: 4px; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+    .nav-dropdown-menu a::after { display: none; }
+    .nav-dropdown-menu a:hover, .nav-dropdown-menu a.active { background: var(--parchment); color: var(--terracotta); }
+
+    /* Practical Info dropdown — mobile expandable sub-list */
+    .mobile-dropdown-toggle { width: 100%; background: none; border: none; padding: 14px 0; border-bottom: 1px solid var(--sand); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
+    .mobile-dropdown-toggle:hover { color: var(--terracotta); }
+    .mobile-dropdown.open .mobile-dropdown-toggle .dropdown-arrow { transform: rotate(180deg); }
+    .mobile-dropdown-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .mobile-dropdown.open .mobile-dropdown-menu { max-height: 160px; }
+    .mobile-dropdown-menu a { padding: 14px 0 14px 18px; font-size: 13px; }
 
     /* ── PAGE HEADER ── */
     .page-hero { margin-top: 92px; background: var(--ink); padding: 72px 48px 62px; }
@@ -287,14 +311,20 @@
   <!-- NAV -->
   <nav>
     <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
-    <div class="nav-right" style="display:flex; align-items:center;">
+    <div class="nav-right">
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
-        <li><a href="getting-around.html">Getting Around</a></li>
         <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="barcelona-neighborhoods.html">Neighborhoods</a></li>
         <li><a href="shopping-barcelona.html" class="active">Shopping</a></li>
         <li><a href="barcelona-life.html">Barcelona Life</a></li>
-        <li><a href="stay-safe.html">Stay Safe</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" onclick="toggleDesktopDropdown(this)">Practical Info <span class="dropdown-arrow">▾</span></button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="getting-around.html">Getting Around</a></li>
+            <li><a href="stay-safe.html">Stay Safe</a></li>
+          </ul>
+        </li>
         <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
       </ul>
     </div>
@@ -303,12 +333,21 @@
     </button>
   </nav>
 
+  <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobile-menu">
-    <a href="getting-around.html">Getting Around</a>
     <a href="attractions.html">Attractions</a>
-    <a href="shopping-barcelona.html">Shopping</a>
+    <a href="barcelona-neighborhoods.html">Neighborhoods</a>
+    <a href="shopping-barcelona.html" class="active">Shopping</a>
     <a href="barcelona-life.html">Barcelona Life</a>
-    <a href="stay-safe.html">Stay Safe</a>
+    <div class="mobile-dropdown" id="mobile-dropdown">
+      <button type="button" class="mobile-dropdown-toggle" aria-expanded="false" onclick="toggleMobileDropdown(this)">
+        Practical Info <span class="dropdown-arrow">▾</span>
+      </button>
+      <div class="mobile-dropdown-menu">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="stay-safe.html">Stay Safe</a>
+      </div>
+    </div>
     <a href="work-with-me.html" class="nav-cta">Work With Me</a>
   </div>
   <script>
@@ -324,6 +363,30 @@
         document.getElementById('hamburger-btn').classList.remove('open');
       });
     });
+
+    // Practical Info dropdown — desktop (hover handles most cases; click covers keyboard/touch)
+    function toggleDesktopDropdown(btn) {
+      const item = btn.closest('.nav-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      item.classList.toggle('open');
+    }
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (item) {
+        if (!item.contains(e.target)) {
+          item.classList.remove('open');
+          item.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Practical Info dropdown — mobile expandable sub-list
+    function toggleMobileDropdown(btn) {
+      const wrap = btn.closest('.mobile-dropdown');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      wrap.classList.toggle('open');
+    }
   </script>
 
   <!-- PAGE HEADER -->
@@ -372,6 +435,7 @@
                     <img src="assets/images/landmarks/time-out-market-card.webp" alt="Time Out Market Barcelona food hall">
                     <span class="timeout-inline-card-label">Time Out Market Barcelona</span>
                   </a>
+                </div>
               </div>
 
               <div class="mall-entry">
@@ -526,10 +590,11 @@
         <img src="logo.png" alt="Your Local Barcelona" />
       </div>
       <div class="footer-links">
-        <a href="getting-around.html">Getting Around</a>
         <a href="attractions.html">Attractions</a>
+        <a href="barcelona-neighborhoods.html">Neighborhoods</a>
         <a href="shopping-barcelona.html">Shopping</a>
         <a href="barcelona-life.html">Barcelona Life</a>
+        <a href="getting-around.html">Getting Around</a>
         <a href="stay-safe.html">Stay Safe</a>
         <a href="work-with-me.html">Work With Me</a>
         <a href="about.html" class="footer-about">About Me →</a>
