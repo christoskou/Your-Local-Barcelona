@@ -73,6 +73,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yourlocal.barcelona/fundacio-joan-miro-barcelona.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yourlocal.barcelona/shopping-barcelona.html</loc>
     <priority>0.8</priority>
   </url>
