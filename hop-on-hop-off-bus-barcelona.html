@@ -9,6 +9,11 @@
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 
+  <!-- Prefetch — Getting Around cluster pages, so tab switches feel instant -->
+  <link rel="prefetch" href="getting-around.html" as="document">
+  <link rel="prefetch" href="barcelona-transport-tickets.html" as="document">
+  <link rel="prefetch" href="airport-transfer-barcelona.html" as="document">
+
   <!-- Google Analytics — ALWAYS FIRST, before OG tags -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
   <script>
@@ -239,6 +244,14 @@
     .page-title-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(18px, 2.2vw, 24px); font-weight: 400; color: var(--terracotta-light); margin-top: -8px; margin-bottom: 22px; }
     .page-intro { font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.8; color: rgba(253,250,244,0.7); max-width: 600px; font-weight: 300; }
 
+    /* ===== TAB NAV — shared with getting-around.html, barcelona-transport-tickets.html, airport-transfer-barcelona.html ===== */
+    .tab-nav { background: var(--parchment); border-bottom: 1px solid var(--sand); padding: 0 48px; display: flex; justify-content: center; }
+    .tab-nav-inner { max-width: 1060px; width: 100%; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .tab-nav-inner::-webkit-scrollbar { display: none; }
+    .tab-btn { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; border-bottom: 2px solid transparent; padding: 16px 18px; cursor: pointer; white-space: nowrap; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; }
+    .tab-btn:hover { color: var(--terracotta); }
+    .tab-btn.active { color: var(--terracotta); border-bottom-color: var(--terracotta); cursor: default; }
+
     /* ===== CONTENT WRAP & SECTIONS ===== */
     .content-wrap { max-width: 860px; margin: 0 auto; padding: 64px 48px 80px; }
     .content-section { margin-bottom: 56px; }
@@ -344,6 +357,7 @@
       .nav-right { display: none; }
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
+      .tab-nav { padding: 0 12px; }
       .page-hero { margin-top: 88px; }
       .page-hero-inner { padding: 52px 24px 44px; }
       .content-wrap { padding: 44px 24px 60px; }
@@ -434,6 +448,19 @@
       <h1 class="page-title">Hop On Hop Off Bus Barcelona</h1>
       <p class="page-title-sub">The Easiest Way to See the City</p>
       <p class="page-intro">Two companies, one open top bus experience. Here is the honest breakdown of both and which one actually suits your trip.</p>
+    </div>
+  </div>
+
+  <div class="tab-nav">
+    <div class="tab-nav-inner">
+      <a class="tab-btn" href="getting-around.html#walking">🚶 Walking</a>
+      <a class="tab-btn" href="getting-around.html#transport">🚇 Public Transport</a>
+      <a class="tab-btn" href="barcelona-transport-tickets.html">🎫 Tickets</a>
+      <a class="tab-btn" href="airport-transfer-barcelona.html">✈️ Airport to City</a>
+      <a class="tab-btn" href="getting-around.html#taxis">🚕 Taxis</a>
+      <span class="tab-btn active">🚌 Hop On Hop Off Bus</span>
+      <a class="tab-btn" href="getting-around.html#bikes">🚲 Bikes & Scooters</a>
+      <a class="tab-btn" href="getting-around.html#mistakes">⚠️ Common Mistakes</a>
     </div>
   </div>
 
