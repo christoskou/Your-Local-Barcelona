@@ -39,7 +39,7 @@
   "description": "Barcelona's big annual festivals and celebrations, month by month, with typical dates and local tips on which ones are worth planning a trip around.",
   "url": "https://yourlocal.barcelona/events-barcelona.html",
   "datePublished": "2026-10-12",
-  "dateModified": "2026-10-12",
+  "dateModified": "2026-10-23",
   "author": {
     "@type": "Person",
     "name": "Christos",
@@ -380,13 +380,51 @@
       .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
     }
 
-    /* Events page additions (scoped to this file) */
+    /* Events page additions (scoped to this file: documented page-specific exception) */
     .page-hero { background: var(--ink); }
-    .event-entry { margin-bottom: 34px; }
-    .event-entry:last-child { margin-bottom: 0; }
-    .event-when { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terracotta); margin: 0 0 10px; }
-    .event-entry .section-h3 { margin-bottom: 8px; }
     .last-updated { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 22px; }
+    .season-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .season-chip { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 20px; min-height: 44px; border-radius: 999px; border: 1px solid var(--sand); background: transparent; color: var(--ink-soft); cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .season-chip:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .season-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .season-chip:focus-visible, .event-card.has-link:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+    .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .event-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .event-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--sand); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; }
+    .event-card[hidden] { display: none; }
+    .event-card.has-link { cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+    .event-card.has-link:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(28,26,23,0.14); }
+    .event-photo { position: relative; aspect-ratio: 16 / 10; background: var(--tile-blue); }
+    .event-card[data-season="spring"] .event-photo { background: var(--terracotta); }
+    .event-card[data-season="summer"] .event-photo { background: var(--sand); }
+    .event-card[data-season="autumn"] .event-photo { background: var(--ink); }
+    .event-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .event-badge { position: absolute; left: 12px; bottom: 12px; background: var(--ink); color: var(--white); border-radius: 999px; padding: 6px 12px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2; }
+    .event-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; flex: 1; }
+    .event-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+    .event-line { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; line-height: 1.55; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .event-link { margin-top: auto; padding-top: 4px; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); }
+    .event-link .arrow { display: inline-block; transition: transform 0.22s ease; }
+    .event-card.has-link:hover .event-link .arrow { transform: translateX(5px); }
+    .event-strip .event-line, .event-strip .event-link { display: none; }
+    .event-strip .event-title { font-size: 22px; }
+    .event-strip .event-body { padding: 14px 16px 16px; }
+    @media (max-width: 768px) {
+      .event-grid, .event-strip { grid-template-columns: 1fr; }
+      .event-strip .event-photo { aspect-ratio: 16 / 7; }
+      .footer-inner { min-width: 0; max-width: 100%; }
+      .footer-links { max-width: 100%; }
+    }
+    .event-grid.single { grid-template-columns: 1fr; }
+    .event-card.wide { flex-direction: row; }
+    .event-card.wide .event-photo { flex: 0 0 40%; aspect-ratio: auto; min-height: 240px; background: var(--terracotta); }
+    .event-card.wide .event-body { justify-content: center; gap: 12px; padding: 22px 26px; }
+    .event-tip { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--ink); background: var(--parchment); border-radius: 8px; padding: 12px 14px; }
+    .event-tip-label { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+    @media (max-width: 768px) {
+      .event-card.wide { flex-direction: column; }
+      .event-card.wide .event-photo { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
+    }
   </style>
 </head>
 <body>
@@ -454,7 +492,7 @@
     <div class="page-hero-inner">
       <div class="eyebrow">Barcelona Life · Events</div>
       <h1 class="page-title">Barcelona, through the year</h1>
-      <p class="page-intro">The festivals and celebrations that fill the city's calendar, month by month, and which ones are worth planning a trip around.</p>
+      <p class="page-intro">The festivals worth planning a trip around.</p>
     </div>
   </div>
 
@@ -463,90 +501,103 @@
 
       <section class="content-section">
         <div class="body-text">
-          <p>Barcelona's calendar is built around festivals, and most of the best ones are free and happen in the street. This page is a month-by-month guide to the big annual ones, so you can see what is on when you plan a trip.</p>
-          <p>Dates for most of these move from year to year, so I give typical timing rather than exact days. Always check the organiser's or the city's official programme before you book anything around a date.</p>
+          <p>Barcelona's calendar is built around festivals, and most of the best ones are free and happen in the street. Pick a season to see what is on. Dates move from year to year, so I show typical timing. Check the organiser's or the city's official programme before you book around a date.</p>
           <p class="last-updated">Last updated: October 2026</p>
         </div>
       </section>
 
-      <section class="content-section" id="jan-mar" data-nav-label="Jan to Mar">
-        <h2 class="section-h2">January to March</h2>
-        <div class="event-entry">
-          <h3 class="section-h3">Three Kings Parade (Cavalcada de Reis)</h3>
-          <p class="event-when">Typically the evening of 5 January</p>
-          <div class="body-text"><p>The Three Kings arrive by sea at the port and parade through the city on the eve of Epiphany, throwing sweets to the crowds. It is free to watch, and for many Barcelona families it matters more than Christmas Day.</p></div>
-        </div>
-        <div class="event-entry">
-          <h3 class="section-h3">Carnival (Carnestoltes)</h3>
-          <p class="event-when">Typically February or early March, moves with Easter</p>
-          <div class="body-text"><p>The weeks before Lent bring costumes and parades in neighbourhoods across the city, closing on Ash Wednesday. The date shifts every year, so check the city's official programme.</p></div>
-        </div>
-      </section>
-
-      <section class="content-section" id="apr-jun" data-nav-label="Apr to Jun">
-        <h2 class="section-h2">April to June</h2>
-        <div class="event-entry">
-          <h3 class="section-h3">Sant Jordi</h3>
-          <p class="event-when">23 April</p>
-          <div class="body-text"><p>The Catalan answer to Valentine's Day. People give roses and books, and stalls fill the streets all day. It is a normal working day, but the city feels different from morning onwards.</p></div>
-        </div>
-        <div class="event-entry">
-          <h3 class="section-h3">Primavera Sound</h3>
-          <p class="event-when">Typically late May or early June</p>
-          <div class="body-text"><p>A major international music festival at Parc del Fòrum, with concerts around the city as well. Ticketed, and hotels fill up around it.</p></div>
-        </div>
-        <div class="event-entry">
-          <h3 class="section-h3">Sónar</h3>
-          <p class="event-when">Typically mid June</p>
-          <div class="body-text"><p>Electronic music and digital culture, split between daytime and night-time venues. Ticketed.</p></div>
-        </div>
-        <div class="event-entry">
-          <h3 class="section-h3">Sant Joan night</h3>
-          <p class="event-when">23 June</p>
-          <div class="body-text"><p>Bonfires, fireworks and firecrackers on the beaches and in the squares, with cava and coca de Sant Joan. It is free and it runs late. The next day is a public holiday in Catalonia.</p></div>
+      <section class="content-section" id="coming-up" data-nav-label="Coming Up">
+        <h2 class="section-h2">Coming up next</h2>
+        <div class="event-strip" id="coming-strip">
+        <article class="event-card" data-season="autumn" data-month="10" data-day="31">
+          <div class="event-photo"><img src="assets/images/events/castanyada-barcelona-yourlocal.webp" alt="Castanyada in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">31 Oct to 1 Nov</span></div>
+          <div class="event-body"><h3 class="event-title">Castanyada</h3><p class="event-line">Roasted chestnuts, sweet potatoes and panellets. 1 November is a public holiday.</p></div>
+        </article>
+        <a class="event-card has-link" href="christmas-barcelona.html" data-season="winter" data-month="12" data-day="1">
+          <div class="event-photo"><img src="assets/images/events/christmas-barcelona-yourlocal.webp" alt="Christmas in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">December</span></div>
+          <div class="event-body"><h3 class="event-title">Christmas</h3><p class="event-line">Markets, lights and traditions. Dates for this season to be confirmed.</p><span class="event-link">Full guide <span class="arrow">→</span></span></div>
+        </a>
+        <article class="event-card" data-season="winter" data-month="12" data-day="31">
+          <div class="event-photo"><img src="assets/images/events/new-years-eve-barcelona-yourlocal.webp" alt="New Year's Eve in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">31 Dec</span></div>
+          <div class="event-body"><h3 class="event-title">New Year's Eve</h3><p class="event-line">Twelve grapes at midnight, the Spanish tradition, plus public celebrations in the city.</p></div>
+        </article>
         </div>
       </section>
 
-      <section class="content-section" id="jul-sep" data-nav-label="Jul to Sep">
-        <h2 class="section-h2">July to September</h2>
-        <div class="event-entry">
-          <h3 class="section-h3">Grec Festival</h3>
-          <p class="event-when">Typically late June through July</p>
-          <div class="body-text"><p>Barcelona's summer performing arts festival, with theatre, dance, music and circus. Its home is the open-air Teatre Grec on Montjuïc, and shows also take place in venues across the city. Mostly ticketed.</p></div>
-        </div>
-        <div class="event-entry">
-          <h3 class="section-h3">Festa Major de Gràcia</h3>
-          <p class="event-when">Typically mid August, about a week</p>
-          <div class="body-text"><p>The streets of Gràcia decorate themselves and compete for the best design. Free to attend. I cover it in full on the <a href="gracia-barcelona.html#festa-major">Gràcia guide</a>, so I won't repeat it here.</p></div>
-        </div>
-        <div class="event-entry">
-          <h3 class="section-h3">Diada de Catalunya</h3>
-          <p class="event-when">11 September</p>
-          <div class="body-text"><p>Catalonia's national day and a public holiday. Expect organised marches and gatherings in the centre, and plan for some closures.</p></div>
-        </div>
-        <div class="event-entry">
-          <h3 class="section-h3">La Mercè</h3>
-          <p class="event-when">Typically around 24 September, running several days</p>
-          <div class="body-text"><p>The city's biggest street festival, held for the patron saint. Much of the programme is free, with concerts, giant figures, human towers and fire runs. Dates and the programme change every year.</p></div>
+      <section class="content-section" id="all-events" data-nav-label="All Events">
+        <h2 class="section-h2">Festivals through the year</h2>
+        <div class="season-chips" role="group" aria-label="Filter by season"><button type="button" class="season-chip" data-filter="all" aria-pressed="true">All</button><button type="button" class="season-chip" data-filter="winter" aria-pressed="false">Winter</button><button type="button" class="season-chip" data-filter="spring" aria-pressed="false">Spring</button><button type="button" class="season-chip" data-filter="summer" aria-pressed="false">Summer</button><button type="button" class="season-chip" data-filter="autumn" aria-pressed="false">Autumn</button></div>
+        <div class="event-grid" id="event-grid">
+        <article class="event-card" data-season="winter" data-month="1" data-day="5">
+          <div class="event-photo"><img src="assets/images/events/three-kings-parade-barcelona-yourlocal.webp" alt="Three Kings Parade in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">5 Jan</span></div>
+          <div class="event-body"><h3 class="event-title">Three Kings Parade</h3><p class="event-line">The Three Kings arrive by sea and parade through the city, throwing sweets to the crowds.</p></div>
+        </article>
+        <article class="event-card" data-season="winter">
+          <div class="event-photo"><img src="assets/images/events/carnival-barcelona-yourlocal.webp" alt="Carnival in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">Feb or early Mar</span></div>
+          <div class="event-body"><h3 class="event-title">Carnival</h3><p class="event-line">Costume parades in neighborhoods across the city in the weeks before Lent.</p></div>
+        </article>
+        <article class="event-card" data-season="spring" data-month="4" data-day="23">
+          <div class="event-photo"><img src="assets/images/events/sant-jordi-barcelona-yourlocal.webp" alt="Sant Jordi in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">23 Apr</span></div>
+          <div class="event-body"><h3 class="event-title">Sant Jordi</h3><p class="event-line">Roses and books exchanged on the streets, the Catalan take on Valentine's Day.</p></div>
+        </article>
+        <article class="event-card" data-season="spring">
+          <div class="event-photo"><img src="assets/images/events/primavera-sound-barcelona-yourlocal.webp" alt="Primavera Sound in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">Late May or early Jun</span></div>
+          <div class="event-body"><h3 class="event-title">Primavera Sound</h3><p class="event-line">A major international music festival at Parc del Fòrum. Ticketed.</p></div>
+        </article>
+        <article class="event-card" data-season="summer">
+          <div class="event-photo"><img src="assets/images/events/sonar-barcelona-yourlocal.webp" alt="Sónar in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">Mid Jun</span></div>
+          <div class="event-body"><h3 class="event-title">Sónar</h3><p class="event-line">Electronic music and digital culture, split between day and night venues. Ticketed.</p></div>
+        </article>
+        <article class="event-card" data-season="summer" data-month="6" data-day="23">
+          <div class="event-photo"><img src="assets/images/events/sant-joan-night-barcelona-yourlocal.webp" alt="Sant Joan night in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">23 Jun</span></div>
+          <div class="event-body"><h3 class="event-title">Sant Joan night</h3><p class="event-line">Bonfires and fireworks on the beaches and in the squares. Free, and it runs late.</p></div>
+        </article>
+        <article class="event-card" data-season="summer">
+          <div class="event-photo"><img src="assets/images/events/grec-festival-barcelona-yourlocal.webp" alt="Grec Festival in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">Late Jun to Jul</span></div>
+          <div class="event-body"><h3 class="event-title">Grec Festival</h3><p class="event-line">Summer theatre, dance and music, centered on the open-air Teatre Grec on Montjuïc.</p></div>
+        </article>
+        <a class="event-card has-link" href="gracia-barcelona.html#festa-major" data-season="summer">
+          <div class="event-photo"><img src="assets/images/events/festa-major-de-gracia-barcelona-yourlocal.webp" alt="Festa Major de Gràcia in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">Mid Aug</span></div>
+          <div class="event-body"><h3 class="event-title">Festa Major de Gràcia</h3><p class="event-line">Gràcia's streets are decorated and compete for the best design. Free to attend.</p><span class="event-link">Full guide <span class="arrow">→</span></span></div>
+        </a>
+        <article class="event-card" data-season="autumn" data-month="9" data-day="11">
+          <div class="event-photo"><img src="assets/images/events/diada-de-catalunya-barcelona-yourlocal.webp" alt="Diada de Catalunya in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">11 Sep</span></div>
+          <div class="event-body"><h3 class="event-title">Diada de Catalunya</h3><p class="event-line">Catalonia's national day and a public holiday, with marches in the city centre.</p></div>
+        </article>
+        <article class="event-card" data-season="autumn" data-month="9" data-day="24">
+          <div class="event-photo"><img src="assets/images/events/la-merce-barcelona-yourlocal.webp" alt="La Mercè in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">Around 24 Sep</span></div>
+          <div class="event-body"><h3 class="event-title">La Mercè</h3><p class="event-line">The city's biggest street festival, held for the patron saint. Much of it is free.</p></div>
+        </article>
+        <a class="event-card has-link" href="48h-open-house-barcelona.html" data-season="autumn" data-month="10" data-day="24">
+          <div class="event-photo"><img src="assets/images/events/48h-open-house-barcelona/48h-open-house-barcelona-torre-mapfre-sea-views-yourlocal.webp" alt="Sea views from Torre Mapfre in Barcelona" width="1200" height="900" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">Late Oct</span></div>
+          <div class="event-body"><h3 class="event-title">48h Open House Barcelona</h3><p class="event-line">More than 200 buildings in and around Barcelona open their doors for one weekend in October, many of them not normally open to visitors.</p><span class="event-link">Full guide <span class="arrow">→</span></span></div>
+        </a>
+        <article class="event-card" data-season="autumn" data-month="10" data-day="31">
+          <div class="event-photo"><img src="assets/images/events/castanyada-barcelona-yourlocal.webp" alt="Castanyada in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">31 Oct to 1 Nov</span></div>
+          <div class="event-body"><h3 class="event-title">Castanyada</h3><p class="event-line">Roasted chestnuts, sweet potatoes and panellets. 1 November is a public holiday.</p></div>
+        </article>
+        <a class="event-card has-link" href="christmas-barcelona.html" data-season="winter" data-month="12" data-day="1">
+          <div class="event-photo"><img src="assets/images/events/christmas-barcelona-yourlocal.webp" alt="Christmas in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">December</span></div>
+          <div class="event-body"><h3 class="event-title">Christmas</h3><p class="event-line">Markets, lights and traditions. Dates for this season to be confirmed.</p><span class="event-link">Full guide <span class="arrow">→</span></span></div>
+        </a>
+        <article class="event-card" data-season="winter" data-month="12" data-day="31">
+          <div class="event-photo"><img src="assets/images/events/new-years-eve-barcelona-yourlocal.webp" alt="New Year's Eve in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">31 Dec</span></div>
+          <div class="event-body"><h3 class="event-title">New Year's Eve</h3><p class="event-line">Twelve grapes at midnight, the Spanish tradition, plus public celebrations in the city.</p></div>
+        </article>
         </div>
       </section>
 
-      <section class="content-section" id="oct-dec" data-nav-label="Oct to Dec">
-        <h2 class="section-h2">October to December</h2>
-        <div class="event-entry">
-          <h3 class="section-h3">Castanyada</h3>
-          <p class="event-when">Typically 31 October to 1 November</p>
-          <div class="body-text"><p>Roasted chestnuts, sweet potatoes and panellets, the small almond sweets. 1 November is a public holiday, so some places close.</p></div>
-        </div>
-        <div class="event-entry">
-          <h3 class="section-h3">Christmas markets</h3>
-          <p class="event-when">December, dates to be confirmed</p>
-          <div class="body-text"><p>The best known is the Fira de Santa Llúcia, next to the cathedral. I will add my own notes and confirmed dates once the season's calendar is out.</p></div>
-        </div>
-        <div class="event-entry">
-          <h3 class="section-h3">New Year's Eve</h3>
-          <p class="event-when">31 December</p>
-          <div class="body-text"><p>The Spanish midnight tradition is twelve grapes, one for each chime of the clock. Public celebrations and fireworks take place in the city, with locations announced by the city each year.</p></div>
+      <section class="content-section" id="all-year" data-nav-label="All Year">
+        <h2 class="section-h2">Happening all year</h2>
+        <div class="event-grid single">
+          <article class="event-card wide">
+            <div class="event-photo"><img src="assets/images/events/candlelight-concerts-barcelona-yourlocal.webp" alt="Candlelight concert in a historic building in Barcelona" loading="lazy" onerror="this.style.display='none'" /><span class="event-badge">All year</span></div>
+            <div class="event-body">
+              <h3 class="event-title">Candlelight concerts</h3>
+              <p class="event-line">Live classical concerts by candlelight, often in historic buildings you rarely get inside.</p>
+              <p class="event-tip"><span class="event-tip-label">Local tip</span>I went to Halloween Classics at the University of Barcelona's Paraninfo: about an hour, relaxed, and a good way to start a night.</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -709,7 +760,6 @@
       const isOpen = btn.classList.contains('open');
       btn.classList.toggle('open', !isOpen);
       body.classList.toggle('open', !isOpen);
-      btn.querySelector('.faq-icon').textContent = !isOpen ? '×' : '+';
     }
 
     // Section Jump Nav
@@ -774,6 +824,34 @@
       }
       window.addEventListener('scroll', checkScroll, { passive: true });
       checkScroll();
+    })();
+  </script>
+  <script>
+    // Events: season chips + automatic "Coming up next" strip
+    (function () {
+      var grid = document.getElementById('event-grid');
+      var strip = document.getElementById('coming-strip');
+      if (!grid) return;
+      var cards = [].slice.call(grid.querySelectorAll('.event-card'));
+      var chips = [].slice.call(document.querySelectorAll('.season-chip'));
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var f = chip.getAttribute('data-filter');
+          chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+          cards.forEach(function (card) { card.hidden = !(f === 'all' || card.getAttribute('data-season') === f); });
+        });
+      });
+      if (!strip) return;
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var upcoming = cards.filter(function (c) { return c.hasAttribute('data-month'); }).map(function (c) {
+        var d = new Date(today.getFullYear(), +c.getAttribute('data-month') - 1, +c.getAttribute('data-day'));
+        if (d < today) d = new Date(today.getFullYear() + 1, d.getMonth(), d.getDate());
+        return { card: c, date: d };
+      }).sort(function (a, b) { return a.date - b.date; }).slice(0, 3);
+      if (upcoming.length < 3) return;
+      strip.innerHTML = '';
+      upcoming.forEach(function (u) { strip.appendChild(u.card.cloneNode(true)); });
     })();
   </script>
 </body>

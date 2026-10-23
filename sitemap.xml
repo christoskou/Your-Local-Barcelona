@@ -93,6 +93,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yourlocal.barcelona/events-barcelona.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yourlocal.barcelona/48h-open-house-barcelona.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yourlocal.barcelona/time-out-market-barcelona.html</loc>
     <priority>0.7</priority>
   </url>
