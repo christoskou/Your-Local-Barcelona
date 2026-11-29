@@ -131,7 +131,7 @@
   "headline": "Barcelona Transport Tickets: Every Ticket Explained",
   "description": "Barcelona transport tickets explained by a local: T-Casual, T-Dia, T-Familiar, T-usual, Hola BCN, single ticket and Aerobus, with a comparison table.",
   "image": "https://yourlocal.barcelona/logo.png",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-11-30",
   "author": {
     "@type": "Person",
     "name": "Christos",
@@ -149,33 +149,6 @@
 }
   </script>
 
-  <!-- Schema: BreadcrumbList -->
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://yourlocal.barcelona/index.html"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Getting Around",
-      "item": "https://yourlocal.barcelona/getting-around.html"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Transport Tickets",
-      "item": "https://yourlocal.barcelona/barcelona-transport-tickets.html"
-    }
-  ]
-}
-  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,7 +163,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; }
     body.modal-open { overflow: hidden; }
 
     /* NAV */
@@ -380,14 +353,16 @@
       .footer-links a { flex-shrink: 0; }
       .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
     }
-    /* BREADCRUMB */
-    .breadcrumb { max-width: 1060px; margin: 0 auto; padding: 22px 48px 0; }
-    .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); }
-    .breadcrumb li + li::before { content: '›'; margin-right: 8px; color: var(--sand); }
-    .breadcrumb a { color: var(--terracotta); text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; }
     /* LAST MODIFIED (PageFormat Section 34) */
     .last-modified { text-align: center; font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); padding: 28px 24px 8px; }
+    /* Section titles on one line at tablet and desktop widths (wrap only on phones) */
+    @media (min-width: 769px) { .section-h2, .section-h3 { white-space: nowrap; } }
+    /* Footer on phones: links stay inside the screen (sideways-shift fix, PageFormat Section 14) */
+    @media (max-width: 768px) {
+      .footer-inner { align-items: stretch; }
+      .footer-links { width: 100%; min-width: 0; }
+    }
+    html, body { overflow-x: clip; }
     /* Screen-reader only (table caption) */
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   </style>
@@ -497,15 +472,6 @@
     </div>
   </div>
 
-  <!-- BREADCRUMB -->
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="getting-around.html">Getting Around</a></li>
-      <li aria-current="page">Transport Tickets</li>
-    </ol>
-  </nav>
-
   <div class="tab-nav">
     <div class="tab-nav-inner">
       <a class="tab-btn" href="getting-around.html#walking">🚶 Walking</a>
@@ -520,26 +486,6 @@
 
   <main>
     <div class="content-wrap">
-
-      <!-- WHICH TICKET -->
-      <section class="content-section" id="which-ticket" data-nav-label="Which Ticket">
-        <h2 class="section-h2">Which Ticket Should You Buy?</h2>
-        <div class="body-text">
-          <p>Short answer first. The sections below explain each one.</p>
-          <ol>
-            <li>One ride only: the Single ticket.</li>
-            <li>A short stay, mostly on foot, with a handful of rides: the T-Casual.</li>
-            <li>A group sharing one card: the T-Familiar.</li>
-            <li>One heavy sightseeing day: the T-Dia.</li>
-            <li>Two to five days of regular use, with one airport metro trip each way: the Hola Barcelona card.</li>
-            <li>Four days or more: the T-usual.</li>
-            <li>The airport bus: the Aerobus, always bought separately.</li>
-          </ol>
-          <p>Flying in? The Single, T-Casual and T-Familiar don't work at the Aeroport T1 and T2 metro stations on L9 Sud.</p>
-        </div>
-      </section>
-
-      <div class="section-divider"></div>
 
       <!-- HOW TICKETING WORKS -->
       <section class="content-section" id="how-ticketing-works" data-nav-label="How Ticketing Works">
@@ -567,7 +513,7 @@
 
       <!-- T-CASUAL -->
       <section class="content-section" id="t-casual" data-nav-label="T-Casual">
-        <h2 class="section-h2">T-Casual Explained: Barcelona's 10-Trip Ticket</h2>
+        <h2 class="section-h2">T-Casual: 10-Trips</h2>
         <div class="body-text">
           <p>The T-Casual gives one traveller 10 trips and is the ticket most short-stay visitors end up buying. It isn't shareable, even between two people on the same journeys, because each validation covers one person. It's also not valid at the Aeroport T1/T2 stations on L9 Sud, so that airport leg needs something else.</p>
         </div>
@@ -664,7 +610,7 @@
 
       <!-- T-USUAL -->
       <section class="content-section" id="t-usual" data-nav-label="T-usual">
-        <h2 class="section-h2">T-usual (Formerly the T-Mes): The 30-Day Pass</h2>
+        <h2 class="section-h2">T-usual: The 30-Day Pass</h2>
         <div class="body-text">
           <p>The T-usual gives one traveller unlimited journeys for 30 consecutive days from the first validation, including the L9 Sud airport stations. It is personal and non-transferable, registered to one named holder (older guides call it the T-Mes), so it suits stays of four days or more, when it's worth comparing against the Hola BCN.</p>
         </div>
@@ -843,7 +789,7 @@
   </main>
 
   <!-- LAST MODIFIED + PROGRESS FOOTER -->
-  <p class="last-modified">Last modified: 29 November 2026</p>
+  <p class="last-modified">Last modified: 30 November 2026</p>
   <section class="progress-footer">
     <p>A work in progress since 2019. More local insights coming soon.</p>
   </section>
