@@ -9,14 +9,13 @@
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 
-  <!-- Google Analytics — ALWAYS FIRST, before OG tags -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Q2WR2FY18P');
-  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-55H4KCGW');</script>
+  <!-- End Google Tag Manager -->
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -86,7 +85,7 @@
     .body-text { font-size: 15px; font-weight: 300; color: var(--ink-soft); line-height: 1.85; margin-bottom: 18px; }
     .body-text strong { font-weight: 500; color: var(--ink); }
 
-    /* LOCAL TIP — all text forced white */
+    /* LOCAL TIP, all text forced white */
     .local-tip { background: var(--ink); border-radius: 4px; padding: 24px 28px; margin: 28px 0; display: flex; gap: 16px; align-items: flex-start; }
     .local-tip-icon { font-size: 22px; flex-shrink: 0; }
     .local-tip-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 6px; }
@@ -277,7 +276,7 @@
       .footer-bottom { flex-direction: column; gap: 8px; }
     }
 
-    /* Practical Info dropdown — desktop */
+    /* Practical Info dropdown, desktop */
     .nav-dropdown { position: relative; }
     .nav-dropdown-toggle { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; position: relative; transition: color 0.2s; }
     .nav-dropdown-toggle::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
@@ -293,7 +292,7 @@
     .nav-dropdown-menu a::after { display: none; }
     .nav-dropdown-menu a:hover, .nav-dropdown-menu a.active { background: var(--parchment); color: var(--terracotta); }
 
-    /* Practical Info dropdown — mobile expandable sub-list */
+    /* Practical Info dropdown, mobile expandable sub-list */
     .mobile-dropdown-toggle { width: 100%; background: none; border: none; padding: 14px 0; border-bottom: 1px solid var(--sand); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
     .mobile-dropdown-toggle:hover { color: var(--terracotta); }
     .mobile-dropdown.open .mobile-dropdown-toggle .dropdown-arrow { transform: rotate(180deg); }
@@ -321,14 +320,26 @@
     .footer-social-link { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(253,250,244,0.15); color: rgba(253,250,244,0.45); transition: all 0.2s; text-decoration: none; }
     .footer-social-link:hover { border-color: var(--terracotta); color: var(--terracotta); }
     .footer-social-link svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+    .last-modified { text-align: center; font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); padding: 28px 24px 8px; }
+      .faq-accordion { margin: 8px 0 0; border: 1px solid var(--sand); border-radius: 6px; overflow: hidden; }
+    .faq-item { border-bottom: 1px solid var(--sand); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; background: var(--parchment); border: none; cursor: pointer; text-align: left; transition: background 0.2s; }
+    .faq-btn:hover, .faq-btn.open { background: var(--white); }
+    .faq-question { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .faq-icon { font-size: 20px; color: var(--terracotta); transition: transform 0.3s; flex-shrink: 0; }
+    .faq-btn.open .faq-icon { transform: rotate(45deg); }
+    .faq-body { display: none; padding: 4px 24px 22px; background: var(--white); }
+    .faq-body.open { display: block; }
+    .faq-body p { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85; color: var(--ink-soft); font-weight: 300; }
   </style>
-  <!-- Schema: HowTo — upgraded from Article for richer Google results -->
+  <!-- Schema: HowTo, upgraded from Article for richer Google results -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "How to Get Around Barcelona — The Local Transport Guide",
-    "description": "A complete guide to Barcelona public transport, airport transfers, taxis, bikes and scooters — written by a resident.",
+    "name": "How to Get Around Barcelona: The Local Transport Guide",
+    "description": "A complete guide to Barcelona public transport, airport transfers, taxis, bikes and scooters: written by a resident.",
     "url": "https://yourlocal.barcelona/getting-around.html",
     "author": {
       "@type": "Person",
@@ -359,70 +370,73 @@
       {
         "@type": "HowToStep",
         "name": "Cycling and Scooters",
-        "text": "Barcelona has an extensive cycling network. Use Bicing for short trips or rental apps for longer rides. Never lock bikes to railings — fines apply."
+        "text": "Barcelona has an extensive cycling network. Use Bicing for short trips or rental apps for longer rides. Never lock bikes to railings. Fines apply."
       }
     ]
   }
   </script>
-  <!-- Schema: FAQPage — Common Mistakes -->
+  <!-- Schema: FAQPage. Common Mistakes -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is the most common ticket mistake tourists make in Barcelona?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The T-Casual does not cover the L9 Sud metro line to the airport. Buy a Hola BCN, T-Dia, or T-Mes if travelling by metro, or take the Aerobus which has its own separate ticket."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you need to tap your card at every Barcelona metro interchange?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Every time you change transport mode you must tap your card again. The system tracks your 75-minute window from your first tap — forgetting to tap on the second leg means you'll be charged a second journey or caught without a valid ticket."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can Barcelona taxi drivers refuse a street hail?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Barcelona taxis are required to pick up from official stands if one is within 200 metres. If a stand is nearby, the driver may legally refuse a street hail. Find the nearest stand on Google Maps or use a ride-hailing app instead."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the difference between the A1 and A2 Aerobus in Barcelona?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A1 goes to Terminal 1, A2 goes to Terminal 2. Check your terminal before you travel as they are in completely different parts of the airport. Your boarding pass will show T1 or T2."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Where can you legally lock a bike in Barcelona?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Only at official metal U-anchor points. Bikes locked to lampposts, trees or railings will be removed and impounded, and retrieving an impounded bike involves a fine and a trip to the pound."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you need to rent a car in Barcelona?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. The city is compact and well connected by public transport, parking is expensive and scarce, and the ZBE low emission zone means many rental cars trigger automatic fines in the city centre."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Buying the wrong airport ticket",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The T-Casual does not cover the L9 Sud metro line to the airport. Save yourself the queue, buy a Hola BCN, T-Dia, or T-usual if you're travelling by metro, or take the Aerobus which has its own separate ticket."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Not tapping in at every interchange",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every time you change transport mode you must tap your card again. The system tracks your 75-minute window from your first tap, forgetting to tap on the second leg means you'll be charged a second journey, or caught without a valid ticket."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The 200m taxi stand rule",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Barcelona taxis are required to pick up from official stands if one is within 200 metres. If you're trying to hail a cab and there's a stand nearby, the driver may refuse, and they're legally entitled to. Find the nearest stand on Google Maps or use a ride-hailing app instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Getting on the wrong Aerobus",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A1 goes to Terminal 1, A2 goes to Terminal 2. Check your terminal before you travel, they are in completely different parts of the airport. Your boarding pass will show T1 or T2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Locking your bike to a lamppost",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bikes locked to lampposts, trees, railings, or anything that isn't an official metal U-anchor point will be removed and impounded. Retrieving an impounded bike involves a fine and a trip to the pound, not the best way to spend an afternoon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Renting a car",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You do not need a car in Barcelona. The city is compact, beautifully connected, and parking is both expensive and scarce. The ZBE low emission zone also means many rental cars trigger automatic fines in the city centre. Save your money and your sanity."
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-55H4KCGW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
 <nav>
   <a href="index.html" class="nav-logo"><img src="logo.png" alt="Your Local Barcelona" /></a>
@@ -430,7 +444,7 @@
     <div class="nav-divider"></div>
     <ul class="nav-links" role="list">
         <li><a href="attractions.html">Attractions</a></li>
-        <li><a href="barcelona-neighborhoods.html">Neighborhoods</a></li>
+        <li><a href="barcelona-neighborhoods.html">Neighbourhoods</a></li>
         <li><a href="shopping-barcelona.html">Shopping</a></li>
         <li><a href="barcelona-life.html">Barcelona Life</a></li>
         <li class="nav-dropdown">
@@ -451,7 +465,7 @@
   <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobile-menu">
     <a href="attractions.html">Attractions</a>
-    <a href="barcelona-neighborhoods.html">Neighborhoods</a>
+    <a href="barcelona-neighborhoods.html">Neighbourhoods</a>
     <a href="shopping-barcelona.html">Shopping</a>
     <a href="barcelona-life.html">Barcelona Life</a>
     <div class="mobile-dropdown open" id="mobile-dropdown">
@@ -480,7 +494,7 @@
       });
     });
 
-    // Practical Info dropdown — desktop (hover handles most cases; click covers keyboard/touch)
+    // Practical Info dropdown, desktop (hover handles most cases; click covers keyboard/touch)
     function toggleDesktopDropdown(btn) {
       const item = btn.closest('.nav-dropdown');
       const expanded = btn.getAttribute('aria-expanded') === 'true';
@@ -496,7 +510,7 @@
       });
     });
 
-    // Practical Info dropdown — mobile expandable sub-list
+    // Practical Info dropdown, mobile expandable sub-list
     function toggleMobileDropdown(btn) {
       const wrap = btn.closest('.mobile-dropdown');
       const expanded = btn.getAttribute('aria-expanded') === 'true';
@@ -509,7 +523,7 @@
   <div class="page-hero-inner">
     <p class="eyebrow">The Local's Guide</p>
     <h1 class="page-title">Getting Around<br><em>Barcelona</em></h1>
-    <p class="intro">No rental car needed. No expensive transfers. Just the honest, practical knowledge of someone who navigates this city every single day — on foot, on the metro, and occasionally on a bike.</p>
+    <p class="intro">No rental car needed. No expensive transfers. Just the honest, practical knowledge of someone who navigates this city every single day: on foot, on the metro, and occasionally on a bike.</p>
   </div>
 </div>
 
@@ -517,7 +531,7 @@
   <div class="tab-nav-inner">
     <button class="tab-btn active" data-tab="walking" onclick="showTab(event,'walking')">🚶 Walking</button>
     <button class="tab-btn" data-tab="transport" onclick="showTab(event,'transport')">🚇 Public Transport</button>
-    <a class="tab-btn" href="barcelona-transport-tickets.html">🎫 Transport Tickets</a>
+    <a class="tab-btn" href="barcelona-transport-tickets.html">🎫 Transportation Tickets</a>
     <a class="tab-btn" href="airport-transfer-barcelona.html">✈️ Airport to City</a>
     <button class="tab-btn" data-tab="taxis" onclick="showTab(event,'taxis')">🚕 Taxis</button>
     <a class="tab-btn" href="hop-on-hop-off-bus-barcelona.html">🚌 Hop On Hop Off Bus</a>
@@ -528,10 +542,10 @@
 
 <!-- WALKING -->
 <div id="tab-walking" class="tab-content active">
-  <div class="section-header"><span class="section-icon">🚶</span><h2 class="section-title">Walking Around Barcelona — The Best Way to Feel the City</h2></div>
+  <div class="section-header"><span class="section-icon">🚶</span><h2 class="section-title">Walking Around Barcelona: The Best Way to Feel the City</h2></div>
   <p class="body-text">Honestly? Barcelona is one of the most walkable cities in Europe. You might clock up kilometres without even realising it, because the city just pulls you forward. The buildings never get tall enough to block the sun, the streets are lined with trees, and every corner has something worth stopping for.</p>
-  <p class="body-text">A walk from <strong>Plaça Espanya to the Sagrada Família</strong>, for example, is just beautiful from start to finish. And if you need a breather, there are drinking fountains dotted all over the city where you can stop, cool down, and refill your bottle — because yes, bring a water bottle. And if you're visiting in summer, a pocket fan is not a bad idea either.</p>
-  <p class="body-text">The old city neighbourhoods — <strong> Raval</strong>, <strong> Gòtic</strong>, and <strong> Born</strong> are almost entirely pedestrian. Cars only sneak through on a handful of roads. Same goes for <strong>Barceloneta</strong>, with its narrow winding streets that really do not lend themselves to anything with four wheels.</p>
+  <p class="body-text">A walk from <strong>Plaça Espanya to the Sagrada Família</strong>, for example, is just beautiful from start to finish. And if you need a breather, there are drinking fountains dotted all over the city where you can stop, cool down, and refill your bottle, because yes, bring a water bottle. And if you're visiting in summer, a pocket fan is not a bad idea either.</p>
+  <p class="body-text">The old city neighbourhoods, <strong> Raval</strong>, <strong> Gòtic</strong>, and <strong> Born</strong> are almost entirely pedestrian. Cars only sneak through on a handful of roads. Same goes for <strong>Barceloneta</strong>, with its narrow winding streets that really do not lend themselves to anything with four wheels.</p>
   <div class="section-photo">
     <img src="assets/images/Superilla_Consell.webp" alt="A Superilla pedestrian street in Barcelona, tree lined, car free, alive with people" loading="lazy">
     <div class="section-photo-caption">A Superilla street in the Eixample district</div>
@@ -540,7 +554,7 @@
   <div class="local-tip">
     <span class="local-tip-icon">💡</span>
     <div>
-      <div class="local-tip-label">Local Tip — Superilles</div>
+      <div class="local-tip-label">Local Tip: Superilles</div>
       <div class="local-tip-text">The city has been rolling out its <strong>Superilles (Superblocks)</strong> project which are clusters of nine city blocks where the streets in between are being pedestrianised. You will notice them as you explore: people spilling out onto the street, kids playing, neighbours chatting. It is one of those things that makes you feel like a local just by walking through them.</div>
     </div>
   </div>
@@ -548,16 +562,16 @@
 
 <!-- PUBLIC TRANSPORT -->
 <div id="tab-transport" class="tab-content">
-  <div class="section-header"><span class="section-icon">🚇</span><h2 class="section-title">Barcelona Public Transport — Thorough, Reliable, Easy</h2></div>
+  <div class="section-header"><span class="section-icon">🚇</span><h2 class="section-title">Barcelona Public Transport: Thorough, Reliable, Easy</h2></div>
   <div class="sub-tabs">
     <button class="sub-tab-btn active" onclick="showSubTab(event,'overview')">Overview</button>
     <button class="sub-tab-btn" onclick="showSubTab(event,'tickets')">Tickets & Fares</button>
   </div>
   <div id="sub-overview" class="sub-panel active">
     <p class="body-text">Barcelona's public transport system is one of those things that just <em>works</em>. Whether you're heading to the beach, a museum, or a neighbourhood you stumbled across on Instagram, chances are there's a metro stop or a bus that'll get you there without breaking a sweat.</p>
-    <p class="body-text">The network covers metro lines L1 through L8, plus L9 North, L9 South, L10 North, and L10 South — along with buses, trams, the Ferrocarril, and several train lines all folded into the same system. It's thorough, well-signed, and surprisingly easy to navigate even on your first day. Most bus stops display real-time arrival info, so you're never just standing there wondering.</p>
+    <p class="body-text">The network covers metro lines L1 through L8, plus L9 North, L9 South, L10 North, and L10 South, along with buses, trams, the Ferrocarril, and several train lines all folded into the same system. It's thorough, well-signed, and surprisingly easy to navigate even on your first day. Most bus stops display real-time arrival info, so you're never just standing there wondering.</p>
     <div class="map-vault">
-      <div class="map-vault-title">Barcelona Metro & Bus Map — Official TMB Source</div>
+      <div class="map-vault-title">Barcelona Metro & Bus Map: Official TMB Source</div>
       <p class="map-vault-text">Use these for a quick visual check, then click the open map image for the full high-resolution TMB source.</p>
       <div class="map-toggle-row" role="group" aria-label="Transport map options">
         <button class="map-toggle-btn" onclick="toggleMapVault(event,'metro')">🚇 View Metro Map</button>
@@ -590,14 +604,14 @@
       <span style="font-family:'DM Sans',sans-serif; font-size:14px; font-weight:300; color:var(--ink-soft);">Want the full picture on T-Casual, Hola Barcelona and Aerobus?</span>
       <a href="barcelona-transport-tickets.html" style="display:inline-flex; align-items:center; background:var(--terracotta); color:var(--white); padding:10px 20px; border-radius:2px; font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; white-space:nowrap; transition:background 0.2s;" onmouseover="this.style.background='#1C1A17'" onmouseout="this.style.background='#C4602A'">Every Barcelona transport ticket explained</a>
     </div>
-    <div class="warning-box"><p><strong>Airport L9 Sud:</strong> The metro line to the airport requires a ticket that includes it. The T-Casual does NOT cover this line — a very common and costly mistake.</p></div>
+    <div class="warning-box"><p><strong>Airport L9 Sud:</strong> The metro line to the airport requires a ticket that includes it. The T-Casual does NOT cover this line, a very common and costly mistake.</p></div>
     <div class="things-to-know">
       <div class="ttk-title">🎫 Where to Buy</div>
       <div class="ttk-item">
         <div class="ttk-icon">💻</div>
         <div>
           <div class="ttk-item-title">Online</div>
-          <div class="ttk-item-desc">Use the TMB website or app. Hola Barcelona, Bus Turístic, and Montjuïc Cable Car tickets usually carry a 10% online discount.</div>
+          <div class="ttk-item-desc">Use the TMB website or app.</div>
         </div>
       </div>
       <div class="ttk-item">
@@ -617,19 +631,19 @@
     </div>
     <div class="transfer-rule">
       <div class="transfer-rule-title">⏱ The 75-Minute Transfer Rule</div>
-      <div class="transfer-rule-text">All integrated tickets (except the Single) allow free transfers between metro, bus, tram and suburban trains within 75 minutes — counted as one journey. Always tap in at every interchange.</div>
+      <div class="transfer-rule-text">All integrated tickets (except the Single) allow free transfers between metro, bus, tram and suburban trains within 75 minutes, counted as one journey. Always tap in at every interchange.</div>
     </div>
   </div>
 </div>
 
 <!-- TAXIS -->
 <div id="tab-taxis" class="tab-content">
-  <div class="section-header"><span class="section-icon">🚕</span><h2 class="section-title">Taxis in Barcelona — The Old-Fashioned Way</h2></div>
+  <div class="section-header"><span class="section-icon">🚕</span><h2 class="section-title">Taxis in Barcelona: The Old-Fashioned Way</h2></div>
   <p class="body-text">Street taxis in Barcelona are everywhere and totally straightforward. Just wave one down. If the light on the roof is <strong>green</strong>, it's free and it will stop for you. They are reliable, easy, and in my experience they all take card payments without any fuss.</p>
   <div class="insider-grid">
     <div class="insider-card">
       <div class="insider-card-title">🟢 The Light System</div>
-      <div class="insider-card-body"><strong>Green light</strong> — taxi is available, wave it down.<br><br><strong>Yellow light</strong> — occupied or off duty, keep looking.</div>
+      <div class="insider-card-body"><strong>Green light</strong>, taxi is available, wave it down.<br><br><strong>Yellow light</strong>, occupied or off duty, keep looking.</div>
     </div>
     <div class="insider-card">
       <div class="insider-card-title">📍 The 200m Stand Rule</div>
@@ -649,7 +663,7 @@
     <div class="app-item"><span class="app-emoji">🔴</span><div class="app-name">FreeNow</div><div class="app-desc">Books licensed taxis via app. Best of both worlds.</div><a href="https://www.free-now.com/es/" target="_blank" rel="noopener" class="app-button freenow" aria-label="Open FreeNow app"></a></div>
     <div class="app-item"><span class="app-emoji">🟣</span><div class="app-name">Cabify</div><div class="app-desc">Popular locally, reliable drivers, competitive pricing.</div><a href="https://cabify.com/es" target="_blank" rel="noopener" class="app-button cabify" aria-label="Open Cabify app"></a></div>
     <div class="app-item"><span class="app-emoji">⚫️</span><div class="app-name">Uber</div><div class="app-desc">Widely available, familiar interface.</div><a href="https://www.uber.com/es/en/" target="_blank" rel="noopener" class="app-button uber" aria-label="Open Uber app"></a></div>
-    <div class="app-item"><span class="app-emoji">🟢</span><div class="app-name">Bolt</div><div class="app-desc">Often the cheapest — worth checking first.</div><a href="https://bolt.eu/en-es/" target="_blank" rel="noopener" class="app-button bolt" aria-label="Open Bolt app"></a></div>
+    <div class="app-item"><span class="app-emoji">🟢</span><div class="app-name">Bolt</div><div class="app-desc">Often the cheapest: worth checking first.</div><a href="https://bolt.eu/en-es/" target="_blank" rel="noopener" class="app-button bolt" aria-label="Open Bolt app"></a></div>
   </div>
   <div class="local-tip">
     <span class="local-tip-icon">💡</span>
@@ -683,7 +697,7 @@
   <!-- BIKE MAP LIGHTBOX -->
   <div id="bike-map-lightbox" onclick="closeBikeMap()" style="display:none; position:fixed; inset:0; z-index:1200; background:rgba(28,26,23,0.88); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:24px; cursor:zoom-out;">
     <div onclick="event.stopPropagation()" style="position:relative; max-width:1100px; width:100%;">
-      <img src="assets/images/bike-map-cover.webp" alt="Barcelona cycling network map — full view" style="width:100%; max-height:88vh; object-fit:contain; border-radius:4px; display:block; box-shadow:0 32px 80px rgba(0,0,0,0.5);">
+      <img src="assets/images/bike-map-cover.webp" alt="Barcelona cycling network map, full view" style="width:100%; max-height:88vh; object-fit:contain; border-radius:4px; display:block; box-shadow:0 32px 80px rgba(0,0,0,0.5);">
       <button onclick="closeBikeMap()" aria-label="Close map" style="position:absolute; top:-16px; right:-16px; width:40px; height:40px; border-radius:50%; background:var(--terracotta); border:none; color:#fff; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 16px rgba(0,0,0,0.3);">×</button>
     </div>
   </div>
@@ -702,8 +716,8 @@
   <div class="local-tip">
     <span class="local-tip-icon">🔒</span>
     <div>
-      <div class="local-tip-label">Parking Rules — Read This</div>
-      <div class="local-tip-text">Private and rental bikes must be locked to metal <strong>"U" anchor points</strong> only. Locking to lampposts, trees, or railings results in fines and your bike being impounded. The city is strict about this — don't learn it the expensive way.</div>
+      <div class="local-tip-label">Parking Rules: Read This</div>
+      <div class="local-tip-text">Private and rental bikes must be locked to metal <strong>"U" anchor points</strong> only. Locking to lampposts, trees, or railings results in fines and your bike being impounded. The city is strict about this, don't learn it the expensive way.</div>
     </div>
   </div>
   <div class="local-tip">
@@ -719,33 +733,53 @@
 <div id="tab-mistakes" class="tab-content">
   <div class="section-header"><span class="section-icon">⚠️</span><h2 class="section-title">Common Mistakes to Avoid in Barcelona</h2></div>
   <p class="body-text">These are the things I see visitors get wrong most often. All easily avoided once you know.</p>
-  <div class="accordion">
-    <div class="accordion-item">
-      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">✈️ Buying the wrong airport ticket</span><span class="accordion-icon">+</span></button>
-      <div class="accordion-body">The T-Casual does <strong>not</strong> cover the L9 Sud metro line to the airport. Save yourself the queue — buy a Hola BCN, T-Dia, or T-Mes if you're travelling by metro, or take the Aerobus which has its own separate ticket.</div>
+  <div class="faq-accordion">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-question">Buying the wrong airport ticket</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body"><p>The T-Casual does <strong>not</strong> cover the L9 Sud metro line to the airport. Save yourself the queue, buy a Hola BCN, T-Dia, or T-usual if you're travelling by metro, or take the Aerobus which has its own separate ticket.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-question">Not tapping in at every interchange</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body"><p>Every time you change transport mode you must tap your card again. The system tracks your 75-minute window from your first tap, forgetting to tap on the second leg means you'll be charged a second journey, or caught without a valid ticket.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-question">The 200m taxi stand rule</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body"><p>Barcelona taxis are required to pick up from official stands if one is within 200 metres. If you're trying to hail a cab and there's a stand nearby, the driver may refuse, and they're legally entitled to. Find the nearest stand on Google Maps or use a ride-hailing app instead.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-question">Getting on the wrong Aerobus</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body"><p>A1 goes to Terminal 1, A2 goes to Terminal 2. Check your terminal before you travel, they are in completely different parts of the airport. Your boarding pass will show T1 or T2.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-question">Locking your bike to a lamppost</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body"><p>Bikes locked to lampposts, trees, railings, or anything that isn't an official metal U-anchor point will be removed and impounded. Retrieving an impounded bike involves a fine and a trip to the pound, not the best way to spend an afternoon.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-question">Renting a car</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body"><p>You do not need a car in Barcelona. The city is compact, beautifully connected, and parking is both expensive and scarce. The ZBE low emission zone also means many rental cars trigger automatic fines in the city centre. Save your money and your sanity.</p></div>
+      </div>
     </div>
-    <div class="accordion-item">
-      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🚇 Not tapping in at every interchange</span><span class="accordion-icon">+</span></button>
-      <div class="accordion-body">Every time you change transport mode you must tap your card again. The system tracks your 75-minute window from your first tap — forgetting to tap on the second leg means you'll be charged a second journey, or caught without a valid ticket.</div>
-    </div>
-    <div class="accordion-item">
-      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🚕 The 200m taxi stand rule</span><span class="accordion-icon">+</span></button>
-      <div class="accordion-body">Barcelona taxis are required to pick up from official stands if one is within 200 metres. If you're trying to hail a cab and there's a stand nearby, the driver may refuse — and they're legally entitled to. Find the nearest stand on Google Maps or use a ride-hailing app instead.</div>
-    </div>
-    <div class="accordion-item">
-      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🛵 Getting on the wrong Aerobus</span><span class="accordion-icon">+</span></button>
-      <div class="accordion-body">A1 goes to Terminal 1, A2 goes to Terminal 2. Check your terminal before you travel — they are in completely different parts of the airport. Your boarding pass will show T1 or T2.</div>
-    </div>
-    <div class="accordion-item">
-      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🚲 Locking your bike to a lamppost</span><span class="accordion-icon">+</span></button>
-      <div class="accordion-body">Bikes locked to lampposts, trees, railings, or anything that isn't an official metal U-anchor point will be removed and impounded. Retrieving an impounded bike involves a fine and a trip to the pound — not the best way to spend an afternoon.</div>
-    </div>
-    <div class="accordion-item">
-      <button class="accordion-btn" onclick="toggleAccordion(this)"><span class="accordion-title">🚗 Renting a car</span><span class="accordion-icon">+</span></button>
-      <div class="accordion-body">You do not need a car in Barcelona. The city is compact, beautifully connected, and parking is both expensive and scarce. The ZBE low emission zone also means many rental cars trigger automatic fines in the city centre. Save your money and your sanity.</div>
-    </div>
-  </div>
 </div>
+
+<p class="last-modified">Last modified: 3 December 2026</p>
 
 <section class="progress-footer">
   <p>A work in progress since 2019. More local insights coming soon.</p>
@@ -758,7 +792,7 @@
       </div>
       <div class="footer-links">
         <a href="attractions.html">Attractions</a>
-        <a href="barcelona-neighborhoods.html">Neighborhoods</a>
+        <a href="barcelona-neighborhoods.html">Neighbourhoods</a>
         <a href="shopping-barcelona.html">Shopping</a>
         <a href="barcelona-life.html">Barcelona Life</a>
         <a href="getting-around.html">Getting Around</a>
@@ -841,6 +875,15 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeBikeMap();
   });
+</script>
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const body = item.querySelector('.faq-body');
+  const isOpen = btn.classList.contains('open');
+  btn.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
 </script>
 </body>
 </html>

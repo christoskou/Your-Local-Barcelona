@@ -9,14 +9,13 @@
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2WR2FY18P"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Q2WR2FY18P');
-  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-55H4KCGW');</script>
+  <!-- End Google Tag Manager -->
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
@@ -41,7 +40,7 @@
   "url": "https://yourlocal.barcelona/48h-open-house-barcelona.html",
   "mainEntityOfPage": "https://yourlocal.barcelona/48h-open-house-barcelona.html",
   "datePublished": "2026-10-23",
-  "dateModified": "2026-10-23",
+  "dateModified": "2026-12-03",
   "author": {
     "@type": "Person",
     "name": "Christos",
@@ -296,7 +295,7 @@
     .nearby-card.text-only .nearby-card-title { margin-bottom: 6px; }
     .nearby-card.text-only .nearby-card-distance { color: var(--ink-soft); }
 
-    /* FAQ — accordion variant, Section 11.1 */
+    /* FAQ, accordion variant, Section 11.1 */
     .faq-accordion { margin: 8px 0 0; border: 1px solid var(--sand); border-radius: 6px; overflow: hidden; }
     .faq-accordion .faq-item { border-bottom: 1px solid var(--sand); }
     .faq-accordion .faq-item:last-child { border-bottom: none; }
@@ -331,7 +330,7 @@
     .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
     .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
 
-    /* MOBILE — single 768px breakpoint per sitewide standard */
+    /* MOBILE, single 768px breakpoint per sitewide standard */
     @media (max-width: 768px) {
       nav { padding: 12px 16px; }
       .nav-logo img { height: 62px; width: 62px; }
@@ -389,9 +388,13 @@
       .lb-prev { left: 18px; } .lb-next { right: 18px; }
       .lb-fig img { max-height: 70vh; }
     }
+    .last-modified { text-align: center; font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); padding: 28px 24px 8px; }
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-55H4KCGW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <nav>
     <a href="index.html" class="nav-logo">
       <img src="logo.png" alt="Your Local Barcelona" />
@@ -400,7 +403,7 @@
       <div class="nav-divider"></div>
       <ul class="nav-links" role="list">
         <li><a href="attractions.html">Attractions</a></li>
-        <li><a href="barcelona-neighborhoods.html">Neighborhoods</a></li>
+        <li><a href="barcelona-neighborhoods.html">Neighbourhoods</a></li>
         <li><a href="shopping-barcelona.html">Shopping</a></li>
         <li><a href="barcelona-life.html" class="active">Barcelona Life</a></li>
         <li class="nav-dropdown">
@@ -421,7 +424,7 @@
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobile-menu">
     <a href="attractions.html">Attractions</a>
-    <a href="barcelona-neighborhoods.html">Neighborhoods</a>
+    <a href="barcelona-neighborhoods.html">Neighbourhoods</a>
     <a href="shopping-barcelona.html">Shopping</a>
     <a href="barcelona-life.html" class="active">Barcelona Life</a>
     <div class="mobile-dropdown" id="mobile-dropdown">
@@ -651,7 +654,9 @@
 </div>
 </main>
 
-  <section class="progress-footer">
+  <p class="last-modified">Last modified: 3 December 2026</p>
+
+<section class="progress-footer">
     <p>A work in progress since 2019. More local insights coming soon.</p>
   </section>
 
@@ -662,7 +667,7 @@
       </div>
       <div class="footer-links">
         <a href="attractions.html">Attractions</a>
-        <a href="barcelona-neighborhoods.html">Neighborhoods</a>
+        <a href="barcelona-neighborhoods.html">Neighbourhoods</a>
         <a href="shopping-barcelona.html">Shopping</a>
         <a href="barcelona-life.html">Barcelona Life</a>
         <a href="getting-around.html">Getting Around</a>
@@ -777,5 +782,14 @@
       }, { passive: true });
     })();
   </script>
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const body = item.querySelector('.faq-body');
+  const isOpen = btn.classList.contains('open');
+  btn.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+</script>
 </body>
 </html>
