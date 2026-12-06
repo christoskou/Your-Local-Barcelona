@@ -24,59 +24,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="styles.css">
   <style>
-    :root {
-      --terracotta: #C4602A;
-      --terracotta-light: #D97A45;
-      --cream: #F5EFE0;
-      --parchment: #EDE4CE;
-      --sand: #D9C9A8;
-      --ink: #1C1A17;
-      --ink-soft: #3D3830;
-      --white: #FDFAF4;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
-
-    /* ── NAV ── */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; justify-content: space-between; align-items: center; padding: 14px 48px; background: rgba(245,239,224,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--sand); }
-    .nav-logo img { height: 82px; width: 82px; display: block; object-fit: contain; }
-    .nav-right { display: flex; align-items: center; }
-    .nav-divider { width: 1px; height: 22px; background: var(--sand); margin: 0 24px; flex-shrink: 0; }
-    .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
-    .nav-links a { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; position: relative; transition: color 0.2s; white-space: nowrap; }
-    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terracotta); transition: width 0.3s; }
+    /* page-specific rules (shared rules live in styles.css) */
     .nav-links a:hover { color: var(--terracotta); }
     .nav-links a:hover::after { width: 100%; }
-    .nav-links a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 8px 20px; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; }
-    .nav-links a.nav-cta::after { display: none; }
-    .nav-links a.nav-cta:hover { background: var(--ink); }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; z-index: 1000; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s ease; }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 800; background: var(--cream); border-bottom: 1px solid var(--sand); padding: 100px 32px 32px; flex-direction: column; gap: 8px; transform: translateY(-100%); transition: transform 0.35s ease; }
-    .mobile-menu.open { transform: translateY(0); }
-    .mobile-menu a { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--sand); display: block; transition: color 0.2s; }
-    .mobile-menu a:hover { color: var(--terracotta); }
-    .mobile-menu a.nav-cta { background: var(--terracotta); color: var(--white) !important; padding: 14px 20px; border-radius: 2px; border: none; text-align: center; margin-top: 8px; }
-
-    /* ── PAGE HERO ── */
-    .page-hero { margin-top: 110px; background: var(--ink); padding: 72px 48px 62px; }
-    .page-hero-inner { max-width: 860px; margin: 0 auto; }
-    .eyebrow { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 18px; }
+    .page-hero { margin-top: 110px; background: var(--ink); padding: 72px 48px 62px; position: static; overflow: visible; min-height: 0; display: block; align-items: normal; }
+    .page-hero-inner { max-width: 860px; margin: 0 auto; position: static; z-index: auto; width: auto; padding: 0; }
     .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 5.5vw, 68px); font-weight: 300; line-height: 1.06; color: var(--white); margin-bottom: 22px; }
-    .page-intro { font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.8; color: rgba(253,250,244,0.7); max-width: 600px; font-weight: 300; }
-
-    /* ── CONTENT ── */
-    .content-wrap { max-width: 860px; margin: 0 auto; padding: 64px 48px 80px; }
     .section-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 46px); font-weight: 300; color: var(--ink); margin-bottom: 20px; line-height: 1.15; }
-    .body-text p { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85; color: var(--ink-soft); font-weight: 300; margin-bottom: 18px; }
-    .body-text p:last-child { margin-bottom: 0; }
-
-    /* ── TRIP CARDS ── */
     .trip-card { background: var(--white); border: 1px solid var(--sand); border-radius: 10px; padding: 36px 40px; margin-bottom: 32px; transition: box-shadow 0.22s; }
     .trip-card:hover { box-shadow: 0 8px 32px rgba(28,26,23,0.08); }
     .trip-card:last-child { margin-bottom: 0; }
@@ -91,48 +47,11 @@
     .btn-book { display: inline-flex; align-items: center; background: var(--terracotta); color: var(--white); padding: 14px 28px; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
     .btn-book:hover { background: var(--ink); }
     .affiliate-note { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 300; color: rgba(60,56,48,0.45); font-style: italic; margin-top: 12px; line-height: 1.6; }
-
-    /* ── SECTION DIVIDER ── */
     .section-divider { height: 1px; background: var(--sand); margin: 56px 0; }
-
-    /* ── WIP BANNER ── */
-    .progress-footer { background: var(--parchment); border-top: 1px solid var(--sand); padding: 26px 40px; text-align: center; }
-    .progress-footer p { font-size: 13px; font-weight: 300; letter-spacing: 0.06em; color: var(--ink-soft); text-transform: uppercase; }
-
-    /* ── FOOTER ── */
-    footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(253,250,244,0.08); }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .footer-logo img { height: 72px; width: 72px; object-fit: contain; filter: brightness(0) invert(1); }
-    .footer-links { display: flex; gap: 24px; align-items: center; flex-wrap: nowrap; }
-    .footer-links a { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(253,250,244,0.4); text-decoration: none; transition: color 0.2s; flex-shrink: 0; }
-    .footer-links a:hover { color: var(--terracotta); }
-    .footer-links a.footer-about { color: rgba(253,250,244,0.8); border: 1px solid rgba(253,250,244,0.2); padding: 6px 16px; border-radius: 2px; }
-    .footer-links a.footer-about:hover { border-color: var(--terracotta); color: var(--terracotta); }
-    .footer-social { display: flex; gap: 12px; align-items: center; justify-content: flex-end; padding: 5px 0 10px; }
-    .footer-social-link { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(253,250,244,0.15); color: rgba(253,250,244,0.45); transition: all 0.2s; text-decoration: none; }
-    .footer-social-link:hover { border-color: var(--terracotta); color: var(--terracotta); }
-    .footer-social-link svg { width: 18px; height: 18px; fill: currentColor; display: block; }
-    .footer-divider { height: 1px; background: rgba(253,250,244,0.08); margin-bottom: 20px; }
-    .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
-    .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
-    .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
-
-    /* ── MOBILE ── */
     @media (max-width: 768px) {
-      nav { padding: 12px 16px; }
-      .nav-logo img { height: 62px; width: 62px; }
-      .nav-right { display: none; }
-      .hamburger { display: flex; }
-      .mobile-menu { display: flex; }
       .page-hero { margin-top: 88px; padding: 52px 24px 44px; }
-      .content-wrap { padding: 44px 24px 60px; }
       .trip-card { padding: 28px 24px; }
       .trip-meta { flex-direction: column; gap: 14px; }
-      footer { padding: 28px 20px; }
-      .footer-inner { flex-direction: column; gap: 20px; }
-      .footer-links { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 4px; justify-content: flex-start; gap: 16px; }
-      .footer-links a { flex-shrink: 0; }
-      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
 </head>

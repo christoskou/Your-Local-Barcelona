@@ -81,6 +81,10 @@ footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(
 .footer-tagline { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; font-style: italic; }
 .footer-copy { font-size: 11px; color: rgba(253,250,244,0.25); font-weight: 300; }
 
+.back-float .back-label { display: none; }
+html, body { overflow-x: clip; }
+body.modal-open { overflow: hidden; }
+
 /* ── HERO VARIANTS (modifier classes added to the hero element) ──
    default = Option A photo hero. .page-hero--hub = no-photo hub hero (Option B).
    .page-hero--simple = no-photo simple page hero (about). */
@@ -107,4 +111,9 @@ footer { background: var(--ink); padding: 28px 48px; border-top: 1px solid rgba(
   .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
   .page-hero--hub { margin-top: 77px; padding: 54px 24px 46px; }
   .page-hero--simple { margin-top: 92px; }
+}
+
+@media (min-width: 861px) {
+  .back-float { left: 32px; width: auto; height: auto; padding: 10px 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+  .back-float .back-label { display: inline; }
 }
