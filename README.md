@@ -1,0 +1,1 @@
+yourlocal.barcelona is an independent travel platform for Barcelona with 30+ live pages. It is a framework-free static site built with AI tools and deployed from GitHub to Netlify. It focuses on SEO content with structured metadata and schema markup, and includes affiliate widgets for GetYourGuide, Booking.com and Fever.
