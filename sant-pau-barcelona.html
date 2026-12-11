@@ -62,7 +62,7 @@
     "url": "https://yourlocal.barcelona/sant-pau-barcelona.html",
     "image": "https://yourlocal.barcelona/assets/images/landmarks/sant-pau-barcelona-exterior-yourlocal.webp",
     "datePublished": "[INSERT DATE ON DEPLOY]",
-    "dateModified": "2026-10-18",
+    "dateModified": "2026-12-11",
     "author": {
       "@type": "Person",
       "name": "Christos",
@@ -211,6 +211,9 @@
     .nearby-card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
     .nearby-card-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--ink); }
     .nearby-card-distance { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 300; color: var(--ink-soft); }
+    .nearby-card.text-only { padding: 22px 20px; justify-content: center; }
+    .nearby-card.text-only .nearby-card-title { margin-bottom: 6px; }
+    .last-modified { text-align: center; font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); padding: 28px 24px 8px; }
     .practical-block { background: var(--parchment); border: 1px solid var(--sand); border-radius: 6px; padding: 32px 36px; margin: 32px 0; }
     .practical-row { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--sand); align-items: flex-start; }
     .practical-row:first-child { padding-top: 0; }
@@ -585,7 +588,7 @@
       <section class="content-section" id="nearby" data-nav-label="Nearby">
         <h2 class="section-h2">What's Nearby</h2>
         <div class="nearby-grid">
-          <!-- VERIFY before deploy: hrefs and image filenames below are NOT confirmed (only sagrada-familia.html href is from the old page). Distance lines for Hop On Hop Off and Park Güell are also unconfirmed. -->
+          <!-- VERIFY before deploy: hrefs and image filenames below are NOT confirmed (only sagrada-familia.html href is from the old page). Distance line for Hop On Hop Off is also unconfirmed. -->
           <a class="nearby-card" href="sagrada-familia.html">
             <div class="nearby-card-img"><img src="assets/images/landmarks/sagrada-familia-barcelona-exterior-yourlocal.webp" alt="Sagrada Família, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'" loading="lazy" /></div>
             <div class="nearby-card-body">
@@ -600,15 +603,15 @@
               <span class="nearby-card-distance">Hop on at Sagrada Família · 10 min walk</span>
             </div>
           </a>
-          <a class="nearby-card" href="park-guell-barcelona.html">
-            <div class="nearby-card-img"><img src="assets/images/landmarks/guell-1.webp" alt="Park Güell, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'" loading="lazy" /></div>
+          <a class="nearby-card text-only" href="getting-around.html">
             <div class="nearby-card-body">
-              <span class="nearby-card-title">Park Güell</span>
-              <span class="nearby-card-distance">Gràcia · about 30 min walk</span>
+              <span class="nearby-card-title">Getting Around</span>
             </div>
           </a>
         </div>
       </section>
+
+      <p class="last-modified">Last modified: 11 December 2026</p>
 
     </div>
   </main>
