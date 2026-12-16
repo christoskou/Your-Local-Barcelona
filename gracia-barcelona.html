@@ -247,7 +247,64 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-55H4KCGW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <div class="page-hero">
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Your Local Barcelona" />
+    </a>
+    <div class="nav-right">
+      <div class="nav-divider"></div>
+      <ul class="nav-links" role="list">
+        <li><a href="attractions.html">Attractions</a></li>
+        <li><a href="barcelona-neighborhoods.html" class="active">Neighborhoods</a></li>
+        <li><a href="shopping-barcelona.html">Shopping</a></li>
+        <li><a href="barcelona-life.html">Barcelona Life</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false" onclick="toggleDesktopDropdown(this)">Practical Info <span class="dropdown-arrow">▾</span></button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="getting-around.html">Getting Around</a></li>
+            <li><a href="stay-safe.html">Stay Safe</a></li>
+          </ul>
+        </li>
+        <li><a href="work-with-me.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+    </div>
+    <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile menu">
+    <a href="attractions.html">Attractions</a>
+    <a href="barcelona-neighborhoods.html" class="active">Neighborhoods</a>
+    <a href="shopping-barcelona.html">Shopping</a>
+    <a href="barcelona-life.html">Barcelona Life</a>
+    <div class="mobile-dropdown" id="mobile-dropdown">
+      <button type="button" class="mobile-dropdown-toggle" aria-expanded="false" onclick="toggleMobileDropdown(this)">
+        Practical Info <span class="dropdown-arrow">▾</span>
+      </button>
+      <div class="mobile-dropdown-menu">
+        <a href="getting-around.html">Getting Around</a>
+        <a href="stay-safe.html">Stay Safe</a>
+      </div>
+    </div>
+    <a href="work-with-me.html" class="nav-cta">Work With Me</a>
+  </div>
+
+  <a href="barcelona-neighborhoods.html" class="back-float" aria-label="Back to Neighborhoods">
+    <span aria-hidden="true">←</span><span class="back-label">Neighborhoods</span>
+  </a>
+
+  <div class="section-nav with-back-float" id="section-nav">
+    <div class="section-nav-eyebrow">On This Page</div>
+  </div>
+  <button class="section-nav-trigger" id="section-nav-trigger" aria-label="Jump to section">Sections</button>
+  <div class="section-nav-backdrop" id="section-nav-backdrop"></div>
+  <div class="section-nav-drawer" id="section-nav-drawer">
+    <div class="section-nav-drawer-handle"></div>
+  </div>
+
+    <div class="page-hero">
     <div class="page-hero-bg">
       <img src="assets/images/landmarks/gracia-barcelona-yourlocal.webp" alt="Plaça del Sol in Gràcia, Barcelona" width="1200" loading="eager" />
     </div>
@@ -460,7 +517,7 @@
             </div>
           </a>
           <a class="nearby-card" href="la-pedrera-barcelona.html">
-            <div class="nearby-card-img"><img src="assets/images/landmarks/la-pedrera-0.webp" alt="La Pedrera, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'" loading="lazy" /></div>
+            <div class="nearby-card-img"><img src="assets/images/attractions/la_pedrera/la-pedrera-barcelona-exterior-yourlocal.webp" alt="La Pedrera, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'" loading="lazy" /></div>
             <div class="nearby-card-body">
               <span class="nearby-card-title">La Pedrera</span>
               <span class="nearby-card-distance">~10 min walk from Plaça de la Vila de Gràcia</span>

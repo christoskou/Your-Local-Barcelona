@@ -100,7 +100,7 @@
     .unesco-badge::before { content: '🏛'; font-size: 11px; }
     .results-count { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; color: var(--ink-soft); letter-spacing: 0.06em; margin-bottom: 24px; opacity: 0.65; min-height: 18px; }
     .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
-    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 29px; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.08; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .card-title { font-family: 'Cormorant Garamond', serif; font-size: 29px; font-weight: 600; color: var(--ink); margin-bottom: 10px; line-height: 1.08; text-align: center; width: 100%; max-height: 2.16em; overflow: hidden; }
     .card-summary { font-size: 14px; font-weight: 300; color: var(--ink-soft); line-height: 1.65; margin-bottom: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .strategy-link { margin-top: auto; align-self: center; border: 0; background: transparent; color: var(--terracotta); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; cursor: pointer; padding: 6px 0 2px; }
     .strategy-link .arrow { display: inline-block; transition: transform 0.22s ease; }
@@ -465,7 +465,17 @@
           </div>
         </article>
 
-        <!-- 14. Font Màgica de Montjuïc -->
+                        <!-- 14. MNAC -->
+        <article class="landmark-card" role="button" tabindex="0" data-category="art museums gaudi architecture" onclick="window.location.href='mnac-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='mnac-barcelona.html'}">
+          <div class="card-image"><img src="assets/images/attractions/mnac/mnac-palau-nacional-barcelona-yourlocal.webp" alt="Palau Nacional, home of MNAC, at dusk, seen up the steps and lit cascades of the Magic Fountain" onerror="this.parentElement.style.background='#EDE4CE'"></div>
+          <div class="card-body">
+            <h3 class="card-title">Museu Nacional d'Art de Catalunya (MNAC)</h3>
+            <p class="card-summary">Catalan art from Romanesque murals to modern work, in the 1929 Exposition palace on Montjuïc. Gaudí furniture and a roof terrace view.</p>
+            <span class="strategy-link"><a href="mnac-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
+          </div>
+        </article>
+
+        <!-- 15. Font Màgica de Montjuïc -->
         <article class="landmark-card" role="button" tabindex="0" data-category="free-outdoors activities" onclick="window.location.href='font-magica-montjuic-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='font-magica-montjuic-barcelona.html'">
           <div class="card-image"><img src="assets/images/landmarks/font-magica-montjuic-show-barcelona-yourlocal.webp" alt="Font Màgica de Montjuïc water and light show at night, Barcelona" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
@@ -475,7 +485,7 @@
           </div>
         </article>
 
-        <!-- 15. La Rambla -->
+        <!-- 16. La Rambla -->
         <article class="landmark-card" role="button" tabindex="0" data-category="free-outdoors" onclick="window.location.href='la-rambla-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='la-rambla-barcelona.html'">
           <div class="card-image"><img src="assets/images/landmarks/la-rambla-barcelona-2026-yourlocal.webp" alt="La Rambla in Barcelona, tree-lined and busy with pedestrians" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
@@ -485,7 +495,7 @@
           </div>
         </article>
 
-        <!-- 16. Hop On Hop Off Bus -->
+        <!-- 17. Hop On Hop Off Bus -->
         <article class="landmark-card" role="button" tabindex="0" data-category="activities" onclick="window.location.href='hop-on-hop-off-bus-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' ')window.location.href='hop-on-hop-off-bus-barcelona.html'">
           <div class="card-image"><img src="assets/images/landmarks/hop-on-hop-off-bus-barcelona-yourlocal.webp" alt="Open top hop on hop off bus in Barcelona city centre" onerror="this.parentElement.style.background='#EDE4CE'"></div>
           <div class="card-body">
@@ -502,16 +512,6 @@
             <h3 class="card-title">Mercat de Sant Antoni</h3>
             <p class="card-summary">Where Barcelona actually does its shopping. Iron architecture, daily market life and the Sunday second-hand book market.</p>
             <span class="strategy-link"><a href="sant-antoni-market-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
-          </div>
-        </article>
-
-        <!-- MNAC -->
-        <article class="landmark-card" role="button" tabindex="0" data-category="art museums gaudi architecture" onclick="window.location.href='mnac-barcelona.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='mnac-barcelona.html'}">
-          <div class="card-image"><img src="assets/images/attractions/mnac/mnac-palau-nacional-barcelona-yourlocal.webp" alt="Palau Nacional, home of MNAC, at dusk, seen up the steps and lit cascades of the Magic Fountain" onerror="this.parentElement.style.background='#EDE4CE'"></div>
-          <div class="card-body">
-            <h3 class="card-title">MNAC</h3>
-            <p class="card-summary">Catalan art from Romanesque murals to modern work, in the 1929 Exposition palace on Montjuïc. Gaudí furniture and a roof terrace view.</p>
-            <span class="strategy-link"><a href="mnac-barcelona.html" style="color:inherit;text-decoration:none;">Read the full guide <span class="arrow">→</span></a></span>
           </div>
         </article>
 
